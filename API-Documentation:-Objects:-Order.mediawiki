@@ -214,7 +214,7 @@ All responses return the Transaction Type & Transaction ID in a JSON formatted S
 | Root node for the response to the API Interaction
 |-
 | Result/StatusCode
-| Integer
+| String
 | Status Code for whether Order was successfully posted to Accounting System or not 
 <br>(0 for Success, -1 for Failure)</br>
 |-
@@ -223,27 +223,31 @@ All responses return the Transaction Type & Transaction ID in a JSON formatted S
 | Status Message for whether Order was successfully posted to Accounting System or not 
 <br>('Success', 'Error')</br>
 |-
-| Result/Message
-| String
-| Detailed Message giving the transaction status
-|-
-| Result/AcTxnType
-| String
-| Type of Transaction created in the Accounting System (Sales Receipt, Invoice, NA)
-|-
-| Result/AcTxnNo
-| String
-| Sales Receipt Number or Sales Invoice Number if Transaction is successful, else it is blank
+| Result/ProfileID
+| Integer
+| Profile ID linked with each order
 |-
 | Result/OrderID
 | String
 | Unique ID for the order received as input parameter
 |-
-| Result/AcStatus
+| Result/ACCStatus
 | String
 | Status of the order in Accounting System (Posted, Pending, Not Posted)
 |-
-| Result/AcPostedDate
+| Result/Message
+| String
+| Detailed Message giving the transaction status
+|-
+| Result/ACCTxnNo
+| String
+| Sales Receipt Number or Sales Invoice Number if Transaction is successful, else it is blank
+|-
+| Result/ACCTxnType
+| String
+| Type of Transaction created in the Accounting System (Sales Receipt, Invoice, NA)
+|-
+| Result/ACCPostedDate
 | String
 | Date of posting the order to Accounting System (Format: mmddyyyy)
 |}
@@ -255,12 +259,13 @@ All responses return the Transaction Type & Transaction ID in a JSON formatted S
   "Result": 
    {"StatusCode": "0",
     "StatusMessage": "Success",
+    "ProfileID": "1",
+    "OrderID": "11",   
+    "ACCStatus": "Posted",
     "Message": "Order successfully posted to Accounting System",
-    "AcTxnType": "Invoice",
-    "AcTxnNo": "1034",
-    "OrderID": "11",
-    "AcStatus": "Posted",
-    "AcPostedDate": "08302013"
+    "ACCTxnNo": "1034",
+    "ACCTxnType": "Invoice",   
+    "ACCPostedDate": "08302013"
     }
   }
 
@@ -272,9 +277,9 @@ The various usecases and the possible output values passed in the response strin
 ! scope="col" |''' StatusCode '''
 ! scope="col" |''' StatusMessage'''
 ! scope="col" width="300pt"|''' Message '''
-! scope="col" |''' AcTxnType'''
-! scope="col" |''' AcTxnNo'''
-! scope="col" |''' AcStatus'''
+! scope="col" |''' ACCTxnType'''
+! scope="col" |''' ACCTxnNo'''
+! scope="col" |''' ACCStatus'''
 |-
 |align="left"|'''Order is successfully posted & an Invoice is created in Accounting System'''
 |align="center"| 0
