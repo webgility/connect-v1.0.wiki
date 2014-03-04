@@ -10,7 +10,7 @@ An Order is a sale transaction of products or services from a seller to a buyer 
 The API interaction is used to post the order(s) to an Accounting System and create Sales Invoice or Sales Receipt. It returns the Transaction ID and Transaction Type in response and if the order(s) is already posted to the Accounting System, it would return the latest Transaction IDs of the order(s).
 
 <b>Request</b><br>
- POST sandbox.connect.webgility.com/api/alpha/order
+ POST connect.webgility.com/api/alpha/order
 
 <b>Request Format</b><br>
 As request parameter, the details of order(s) that need to be posted to Accounting System should be sent in JSON format. 
