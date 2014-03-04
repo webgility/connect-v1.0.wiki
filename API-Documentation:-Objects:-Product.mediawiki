@@ -24,7 +24,7 @@ There are no Request parameters needed for Product API as it retrieves the entir
 | Description
 |-
 | width="200pt"| StatusCode
-| width="70pt"| Integer
+| width="70pt"| String
 | width="320pt"| Response code from API call
 |-
 | StatusMessage
@@ -129,14 +129,14 @@ There are no Request parameters needed for Product API as it retrieves the entir
 |-
 | Result/ MetaData
 | String
-| Token representing number of operations performed on the entity
+| Root node for Metadata
 |-
 | Result/ MetaData/ CreateTime
-| String
+| Date
 | Date and Time of creation of product in Accounting software(Format: yyyy-mm-ddThh:mm:ssTimezone)
 |-
 | Result/ MetaData/ LastUpdatedTime
-| String
+| Date
 | Date and Time of last update for product in Accounting software(Format: yyyy-mm-ddThh:mm:ssTimezone)
 |-
 |} 
