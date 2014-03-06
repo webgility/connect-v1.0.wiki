@@ -141,11 +141,11 @@ There are no Request parameters needed for Customer API as it retrieves the enti
 |-
 | Result/ Job
 | Boolean
-| If a Job is linked with the customer
+| If there are any sub-customers associated with customer
 |-
 | Result/ BillWithParent
 | Boolean
-| If Bill with Parent is selected for the customer
+| If 'Bill with Parent' option is selected for the customer
 |-
 | Result/ SalesTermRef
 | String
@@ -161,7 +161,7 @@ There are no Request parameters needed for Customer API as it retrieves the enti
 |-
 | Result/ BalanceWithJob
 | Double
-| Total of Open Balance of the customer and the contacts linked with it
+| Total of Open Balance of the customer and the sub-customers associated with it
 |-
 | Result/ PreferredDeliveryMethod 
 | String
