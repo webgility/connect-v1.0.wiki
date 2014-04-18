@@ -1,2 +1,700 @@
 <h3>Object name</h3> 
  invoice
+
+<h3>Object Description</h3>
+An Invoice is a commercial document that is issued by a seller to a buyer specifying the quantity, amount and cost of products or services rendered.
+
+<h2> Available API Interactions </h2>
+
+<h3> Get Invoices </h3>
+The API interaction is used to get the details of all invoices from the Accounting Software.
+
+<b>Request</b><br>
+ GET connect.webgility.com/api/alpha/invoice
+
+<b>Request Format</b><br>
+There are no Request parameters needed for Invoice API as it retrieves the entire list of existing customers from the Accounting System.
+
+<b>Response Format</b><br>
+
+{| class="wikitable"
+|-
+| Field
+| Type
+| Description
+|-
+| width="200pt"| StatusCode
+| width="70pt"| String
+| width="320pt"| Response code from API call
+|-
+| StatusMessage
+| String
+| Response message for API call
+|-
+| Result
+| String
+| Root node for the Invoice
+|-
+| InvoiceNumber
+| String
+| Invoice Number as assigned in Accounting system
+|-
+| DueDate
+| Date
+| Due Date for the Invoice
+|-
+| InvoiceType
+| String
+| Type of Invoice
+|-
+| InvoiceID
+| String
+| Unique ID associated with Invoice
+|-
+| TxnDate
+| Date
+| Date of transaction
+|-
+| CurrencyRef
+| String
+| Root node for the Currency
+|-
+| CurrencyRef/ value
+| String
+| Currency Code for the Invoice
+|-
+| CurrencyRef/ name
+| String
+| Currency Name for the Invoice
+|-
+| InvoiceReference
+| String
+| Reference note for the Invoice
+|-
+| PrivateNote
+| String
+| Private note for the Invoice
+|-
+| CustomerMemo
+| String
+| Customer Memo for the Invoice
+|-
+| BrandingThemeID
+| String
+| ID associated with the Branding theme of Invoice
+|-
+| InvoiceStatus
+| String
+| Whether Invoice is draft or awaiting approval or awaiting payment or paid or deleted
+|-
+| TaxType
+| String
+| Whether tax is Inclusive or Exclusive or No tax
+|-
+| CurrencyRate
+| String
+| Currency rate applicable to Invoice
+|-
+| HasAttachmments
+| Boolean
+| Whether Invoice has any attachments
+|-
+| CreditNotes
+| String
+| Root note for all Credit notes
+|-
+| CreditNotes/ CreditNote
+| String
+| Root node for each Credit note
+|-
+| CreditNotes/ CreditNote/ Date
+| Date
+| Date for the creditnote
+|-
+| CreditNotes/ CreditNote/ Total
+| String
+| Total for the credit note
+|-
+| CreditNotes/ CreditNote/ CreditNoteID
+| String
+| ID associated with the credit note
+|-
+| CreditNotes/ CreditNote/ CreditNoteNumber
+| String
+| Credit code number
+|-
+| CreditNotes/ CreditNote/ AppliedAmount
+| String
+| Applied amount for the credit note
+|-
+| SentToContact
+| Boolean
+| Whether invoice is sent to the contact or not
+|-
+| HasErrors
+| Boolean
+| Whether there are any errors or not
+|-
+| IsDiscounted
+| Boolean
+| Whether invoice is discounted or not
+|-
+| LinkedTxn
+| String
+| Root node for linked transactions
+|-
+| LinkedTxn/ TxnID
+| String
+| Transaction ID for linked transactions
+|-
+| LinkedTxn/ TxnType
+| String
+| Transaction Type for linked transactions
+|-
+| SalesTermRef
+| String
+| Root node for the Sales terms reference
+|-
+| SalesTermRef/ value
+| String
+| Value linked with the Sales terms reference
+|-
+| ShipMethodRef
+| String
+| Root node for the Shipping method reference
+|-
+| ShipMethodRef/ value
+| String
+| Value linked with the shipping method used
+|-
+| ShipMethodRef/ name
+| String
+| Name of the shipping method used
+|-
+| ShipDate
+| Date
+| Rate of shipping
+|-
+| TrackingNum
+| String
+| Tracking number of Invoice
+|-
+| PrintStatus
+| String
+| Status set for printing of Invoice
+|-
+| EmailStatus
+| String
+| Status set for emailing Invoice
+|-
+| Contact
+| String
+| Root node for the contact to whom Invoice is sent
+|-
+| Contact/ ContactID
+| String
+| Contact ID
+|-
+| Contact/ Name
+| String
+| Name of the contact to whom Invoice is sent
+|-
+| Contact/ EmailAddress
+| String
+| Email Address of the contact to whom Invoice is sent
+|-
+| ContactOtherDetails
+| String
+| Root node for Other details of the contact to whom Invoice is sent
+|-
+| ContactOtherDetails/ ContactStatus
+| String
+| Contact status
+|-
+| ContactOtherDetails/ FirstName
+| String
+| First name of the contact
+|-
+| ContactOtherDetails/ LastName
+| String
+| Last name of the contact
+|-
+| ContactOtherDetails/ BankAccountDetails
+| String
+| Bank Account details of the contact
+|-
+| ContactOtherDetails/ LastUpdated
+| String
+| Date & Time for last update of the contact
+|-
+| ContactOtherDetails/ IsSupplier
+| Boolean
+| Is contact a supplier or not
+|-
+| ContactOtherDetails/ IsCustomer
+| Boolean
+| Is contact a customer or not
+|-
+| ContactOtherDetails/ DefaultCurrency
+| String
+| Default currency for the transaction
+|-
+| ContactGroups
+| String
+| The root node of groups to which contact belongs
+|-
+| ContactGroups/ ContactGroupID
+| String
+| Id for the contact group
+|-
+| ContactGroups/ Name
+| String
+| Name of the group to which contact belongs
+|-
+| ContactGroups/ Status
+| String
+| Status of the group to which contact belongs
+|-
+| ContactGroups/ Contacts
+| String
+| Contacts 
+|-
+| ContactPersons
+| String
+| Contact Persons
+|-
+| Addresses
+| String
+| Root node for the Address
+|-
+| Addresses/ id
+| String
+| Unique ID associated with the Address
+|-
+| Addresses/ AddressType
+| String
+| Type of Address
+|-
+| Addresses/ Line1
+| String
+| Line 1 of the Address
+|-
+| Addresses/ Line2
+| String
+| Line 2 of the Address
+|-
+| Addresses/ Line3
+| String
+| Line 3 of the Address
+|-
+| Addresses/ Line4
+| String
+| Line 4 of the Address
+|-
+| Addresses/ Line5
+| String
+| Line 5 of the Address
+|-
+| Addresses/ City
+| String
+| City
+|-
+| Addresses/ Country
+| String
+| Country
+|-
+| Addresses/ Region
+| String
+| Region or State
+|-
+| Addresses/ PostalCode
+| String
+| Postal Code
+|-
+| Addresses/ Latitude
+| String
+| Latitude details
+|-
+| Addresses/ Longitude
+| String
+| Longitude details
+|-
+| Phones
+| String
+| Root node for the Phone number of contact
+|-
+| Phones/ PhoneNumber
+| String
+| Primary phone number
+|-
+| Phones/ Fax
+| String
+| Fax number
+|-
+| Phones/ Mobile
+| String
+| Mobile number
+|-
+| Phones/ DirectDial
+| String
+| Direct Dial number
+|-
+| Phones/ Others
+| String
+| Other phone numbers
+|-
+| LineItems
+| String
+| Root node for the Line items
+|-
+| LineItems/ Id
+| String
+| Unique ID linked with the line item
+|-
+| LineItems/ LineNum
+| String
+| Line number for the item (in case of QuickBooks)
+|-
+| LineItems/ DetailType
+| String
+| Type of line item
+|-
+| LineItems/ SalesItemLineDetail
+| String
+| Root node for the Sales line items
+|-
+| LineItems/ SalesItemLineDetail/ ItemName
+| String
+| Name of the sales item
+|-
+| LineItems/ SalesItemLineDetail/ Description
+| String
+| Description for the sales item
+|-
+| LineItems/ SalesItemLineDetail/ UnitPrice
+| String
+| Unit price for the sales item
+|-
+| LineItems/ SalesItemLineDetail/ Quantity
+| Integer
+| Quantity for the sales item
+|-
+| LineItems/ SalesItemLineDetail/ TaxType
+| String
+| Type of tax for the sales item
+|-
+| LineItems/ SalesItemLineDetail/ TaxAmount
+| String
+| Tax amount charged on the sales item
+|-
+| LineItems/ SalesItemLineDetail/ LineAmount
+| String
+| Total amount charged for the sales item
+|-
+| LineItems/ SalesItemLineDetail/ AccountCode
+| String
+| Account code linked for the sales item
+|-
+| LineItems/ SalesItemLineDetail/ Tracking
+| String
+| Root node for Tracking category
+|-
+| LineItems/ SalesItemLineDetail/ Tracking/ name
+| String
+| Name of the tracking category
+|-
+| LineItems/ SalesItemLineDetail/ Tracking/ Option
+| String
+| Tracking option assigned to the sales item
+|-
+| LineItems/ SalesItemLineDetail/ Tracking/ TrackingCategoryID
+| String
+| Tracking category ID for the sales item
+|-
+| LineItems/ SalesItemLineDetail/ DiscountRate
+| String
+| Discount % rate assigned to the sales item
+|-
+| LineItems/ SalesItemLineDetail/ ValidationErrors
+| String
+| Validation errors for the sales item
+|-
+| TransactionTaxDetail
+| String
+| Root node for the Transaction Tax Detail
+|-
+| TransactionTaxDetail/ TaxLine
+| String
+| Root node for the Tax charged
+|-
+| TransactionTaxDetail/ TaxLine/ Amount
+| String
+| Amount of tax charged
+|-
+| TransactionTaxDetail/ TaxLine/ DetailType
+| String
+| Detail type for tax 
+|-
+| TransactionTaxDetail/ TaxLine/ TaxLineDetail
+| String
+| Root node for the Tax details
+|-
+| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ TaxRateRef 
+| String
+| Root node for the Tax rate ref 
+|-
+| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ TaxRateRef/ value
+| String
+| Value for the Tax rate ref
+|-
+| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ PercentBased
+| Boolean
+| Is tax percent based
+|-
+| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ TaxPercent
+| String
+| Percentage for tax charged
+|-
+| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ NetAmountTaxable
+| String
+| Total amount of taxes charged
+|-
+| SubTotal
+| String
+| Subtotal for the invoice
+|-
+| Discount
+| String
+| Root node for the Discount details
+|-
+| Discount/ Amount
+| String
+| Discount Amount for the Invoice
+|-
+| Discount/ PercentBased
+| Boolean
+| Is Discount percent based or not
+|-
+| Discount/ DiscountPercent
+| String
+| Discount percentage
+|-
+| Discount/ DiscountAccountRef
+| String
+| Root node for Discount Account Ref
+|-
+| Discount/ DiscountAccountRef/ value
+| String
+| Value for the discount account
+|-
+| Discount/ DiscountAccountRef/ name
+| String
+| Name for the discount account
+|-
+| ShippingCharges
+| String
+| Total Shipping charges
+|-
+| TotalTax
+| String
+| Total tax amount
+|-
+| TotalAmount
+| String
+| Total amount charged in the invoice
+|-
+| ApplyTaxAfterDiscount
+| Boolean
+| Is tax applied after discount or not
+|-
+| AllowIPNPayment
+| Boolean
+| Is IPN payment allowed
+|-
+| AllowOnlinePayment
+| Boolean
+| Is online payment allowed
+|-
+| AllowOnlineCreditCardPayment
+| Boolean
+| Is credit card payment allowed
+|-
+| AllowOnlineACHPayment
+| Boolean
+| Is Online ACH Payment allowed
+|-
+| Payments
+| String
+| Root node for the Payments made for the invoice
+|-
+| Payments/ PaymentID
+| String
+| Payment ID
+|-
+| Payments/ Date
+| String
+| Date of payment
+|-
+| Payments/ Amount
+| String
+| Amount of payment done
+|-
+| Payments/ Reference
+| String
+| Payment reference
+|-
+| Payments/ CurrencyRate
+| String
+| Currency rate while making payment
+|-
+| Payments/ HasAccount
+| Boolean
+| Is there any payment account
+|-
+| Payments/ HasValidationErrors
+| Boolean
+| Is there any validation errors
+|-
+| BalanceDue
+| String
+| Balance due for the invoice
+|-
+| ExpectedPaymentDate
+| Date
+| Expected date for the payment
+|-
+| FullyPaidOnDate
+| Date
+| Date of full payment
+|-
+| PaymentMethodRef
+| String
+| Root node for the Payment method used
+|-
+| PaymentMethodRef/ value
+| String
+| Value assigned to payment method
+|-
+| PaymentMethodRef/ name
+| String
+| Name of payment method used
+|-
+| DepositToAccountRef
+| String
+| Root node for the Deposit account
+|-
+| DepositToAccountRef/ value
+| String
+| Value assigned to the Deposit account
+|-
+| DepositToAccountRef/ name
+| String
+| Name of the Deposit account
+|-
+| Result/ Domain
+| String
+| Name of the Accounting Software 
+|-
+| Result/ SyncToken
+| String
+| Token representing number of operations performed on the entity
+|-
+| Result/ MetaData
+| String
+| Root node for Metadata
+|-
+| Result/ MetaData/ CreateTime
+| Date
+| Date and Time of creation of account in Accounting system (Format: yyyy-mm-ddThh:mm:ssTimezone)
+|-
+| Result/ MetaData/ LastUpdatedTime
+| Date
+| Date and Time of last update for account in Accounting system(Format: yyyy-mm-ddThh:mm:ssTimezone)
+|-
+|} 
+
+<b>Sample Response</b><br>
+ {
+  "StatusCode": "0",
+  "StatusMessage": "1 QuickBooks Invoice(s) are downloaded successfully",
+  "Result": {
+    { "InvoiceNumber": "1011",
+      "DueDate": "2014-03-12T00:00:00",
+      "InvoiceType": "Invoice",
+      "InvoiceID": "11",
+      "TxnDate": "2014-03-12T00:00:00",
+      "PrivateNote": "03/12/14 18:37 Order posted to Xero Company File as  Invoice-Awaiting Approval",
+      "LinkedTxn": [],
+      "SalesTermRef": {
+        "Value": "1"
+      },
+      "ShipDate": "2014-03-12T00:00:00",
+      "TrackingNum": "420940869405501699320017922220",
+      "PrintStatus": "NotSet",
+      "EmailStatus": "NotSet",
+      "Contact": {
+        "ContactID": "2",
+        "Name": "Preeti H",
+        "EmailAddress": "preetih@webgility.com"
+      },
+      "Addresses": {
+        { "id": "28",
+          "AddressType": "BillingAddress",
+          "Line1": "Preeti H",
+          "Line2": "Webgility",
+          "Line3": "2703 Town Center Lane",
+          "City": "Sunnyvale",
+          "Country": "United States",
+          "Region": "CA",
+          "PostalCode": "94086",
+          "Latitude": "37.374846",
+          "Longitude": "-122.030573"
+        },
+        { "id": "29",
+          "AddressType": "ShippingAddress",
+          "Line1": "Preeti H",
+          "Line2": "Webgility",
+          "Line3": "2703 Town Center Lane",
+          "City": "Sunnyvale",
+          "Country": "United States",
+          "Region": "CA",
+          "PostalCode": "94086",
+          "Latitude": "37.374846",
+          "Longitude": "-122.030573"
+        }
+      },
+      "LineItems": {       
+        {   "id": "1",
+            "LineNum": "1",
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+            "ItemName": "1004W",
+            "Description": "1004W",
+            "UnitPrice": "45",
+            "Quantity": "2",
+            "TaxType": "NON",
+            "LineAmount": "90"
+          }
+        }
+      },
+      "SubTotal": "90",
+      "TotalAmount": "90",
+      "ApplyTaxAfterDiscount": false,
+      "AllowOnlinePayment": false,
+      "AllowOnlineCreditCardPayment": false,
+      "AllowOnlineACHPayment": false,
+      "Payments": {
+        {"Amount":"0",
+         "CurrencyRate":0
+        }
+      },      
+      "BalanceDue": "90",
+      "Domain": "QBO",
+      "SyncToken": "0",
+      "MetaData": {
+       "CreateTime": "2014-04-05T03:34:43",
+       "LastUpdatedTime": "2014-04-05T03:34:43"
+      }
+    }
+ }
+}
