@@ -3,9 +3,9 @@
 
 <h3>Object Description</h3>
 
-Items is a collection of products and/or services that a company buys, sells, or resells. 
+Items is a thing that a company buys, sells, or resells such as a product or service
 
-The provided response fields are:
+Elements for Items:
 
 {| class="wikitable"
 |-
@@ -60,7 +60,7 @@ The provided response fields are:
 |-
 | <code>QBAssetAccountCode</code>
 | string
-| Reference to the Inventory Asset account that tracks the current value of the inventory. If the same account is used for all inventory items, the current balance of this account will represent the current total value of the inventory. <br/> Validation Rules: Required if Inventory Item
+| Reference to the Inventory Asset account that tracks the current value of the inventory. If the same account is used for all inventory items, the current balance of this account will represent the current total value of the inventory. <br/> Validation Rules: Required if Inventory ItemType
 |-
 | <code>QBPurchaseDescription</code>
 | string
@@ -122,7 +122,7 @@ The provided response fields are:
 
 <h1> Available API Interactions </h1>
 
-<h2> Get all items </h2>
+<h2> GET ALL items </h2>
 
 The API interaction is used to get list of all the items from an Accounting System.
 
@@ -142,21 +142,21 @@ The API interaction is used to get list of all the items from an Accounting Syst
       "ItemId": "19",
       "ItemName": "Merino-2011-L",
       "Description": "2011 Merino Sweater - LARGE",
-      "IsActive": true,
-      "IsTaxable": false,
+      "IsActive": "true",
+      "IsTaxable": "false",
       "SalesDetails":
          {
-          "UnitPrice": 45,
+          "UnitPrice": "45.00",
           "AccountCode":"63"
          },
       "PurchaseDetails":
          {
-          "UnitPrice": 32,
+          "UnitPrice": "32.22",
           "AccountCode":"62"
          },
       "ItemType": "Inventory",
-      "TrackInventory": true,
-      "QBQtyOnHand": 12,
+      "TrackInventory": "true",
+      "QBQtyOnHand": "12",
       "QBAssetAccountCode": "41",
       "QBPurchaseDescription": "This is the purchasing description",
       "QBSyncToken": "0",
@@ -166,7 +166,7 @@ The API interaction is used to get list of all the items from an Accounting Syst
     }
  }
 
-<h2> Get an item by id </h2>
+<h2> GET item by id </h2>
 
 The API interaction is used to get an item by ItemId from the Accounting System.
 
@@ -186,21 +186,21 @@ The API interaction is used to get an item by ItemId from the Accounting System.
       "ItemId": "19",
       "ItemName": "Merino-2011-L",
       "Description": "2011 Merino Sweater - LARGE",
-      "IsActive": true,
-      "IsTaxable": false,
+      "IsActive": "true",
+      "IsTaxable": "false",
       "SalesDetails":
          {
-          "UnitPrice": 45,
+          "UnitPrice": "45.00",
           "AccountCode":"63"
          },
       "PurchaseDetails":
          {
-          "UnitPrice": 32,
+          "UnitPrice": "32.00",
           "AccountCode":"62"
          },
       "ItemType": "Inventory",
-      "TrackInventory": true,
-      "QBQtyOnHand": 12,
+      "TrackInventory": "true",
+      "QBQtyOnHand": "12",
       "QBAssetAccountCode": "41",
       "QBPurchaseDescription": "This is the purchasing description",
       "QBSyncToken": "0",
@@ -210,7 +210,7 @@ The API interaction is used to get an item by ItemId from the Accounting System.
      }
  }
 
-<h2> Count items </h2>
+<h2> COUNT items </h2>
 The API interaction is used to get the count of all items in an Accounting System.
 
 '''Request'''
@@ -224,5 +224,5 @@ The API interaction is used to get the count of all items in an Accounting Syste
  HTTP/1.1 200 OK
   
   {
-    "count": 101
+    "count": "101"
   }
