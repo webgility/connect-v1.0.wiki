@@ -6,13 +6,15 @@ Since our REST APIs are based on open standards, you can use any programming lan
 
 The Connect REST APIs provide access to resources (data entities) via URI paths. To use our REST APIs, your application will make HTTP requests and parse the responses. The Connect REST APIs use JSON as their communication format, and the standard HTTP methods like GET, PUT, POST and DELETE.
 
+***
+
 Read the documentation for individual objects made available in the API:
 
-[API Documentation: Objects: Customer](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)
-[API Documentation: Objects: Product](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)
-[API Documentation: Objects: Account](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-accounts)
-[API Documentation: Objects: Order DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Order-DRAFT)
-[API Documentation: Objects: Invoice](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice-DRAFT)
+[API Documentation: Objects: Customer](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
+[API Documentation: Objects: Product](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
+[API Documentation: Objects: Account](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-accounts)<BR />
+[API Documentation: Objects: Order DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Order-DRAFT)<BR />
+[API Documentation: Objects: Invoice](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice-DRAFT)<BR />
 API Documentation: Objects: Sales Receipt  (coming soon)
 
 More objects coming soon.
