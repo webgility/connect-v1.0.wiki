@@ -2,9 +2,9 @@
  vendors
 
 <h3>Object Description</h3>
-Vendors is a collection of people and/or organizations that sell goods or services to any business.
+A vendor represents the seller from whom the business purchases a service or products
 
-The provided response fields are:
+Elements for vendors:
 
 {| class="wikitable"
 |-
@@ -62,7 +62,7 @@ The provided response fields are:
 |-
 | <code>TaxId</code>
 | string
-| TaxIdentifier
+| Tax Identifier
 |-
 | <code>QBSyncToken</code>
 | integer
@@ -96,7 +96,7 @@ The provided response fields are:
 |-
 | <code>FullPhoneNumber</code>
 | string
-| Complete phone number 
+| Complete phone number including country code and area code
 |-
 |}
 
@@ -114,19 +114,19 @@ The provided response fields are:
 |-
 | <code>AddressLine1</code>
 | string
-| AddressLine1
+| Address Line1
 |-
 | <code>AddressLine2</code>
 | string
-| AddressLine2
+| Address Line2
 |-
 | <code>AddressLine3</code>
 | string
-| AddressLine3
+| Address Line3
 |-
 | <code>AddressLine4</code>
 | string
-| AddressLine4
+| Address Line4
 |-
 | <code>City</code>
 | string
@@ -134,11 +134,11 @@ The provided response fields are:
 |-
 | <code>Region</code>
 | string
-| Region
+| Region/State/Province
 |-
 | <code>PostalCode</code>
 | string
-| PostalCode
+| Postal Code
 |-
 | <code>Country</code>
 | string
@@ -146,13 +146,13 @@ The provided response fields are:
 |-
 | <code>AttentionTo</code>
 | string
-| AttentionTo
+| Attention To
 |-
 |}
 
 <h1> Available API Interactions </h1>
 
-<h2> Get all vendors </h2>
+<h2> GET all vendors </h2>
 The API interaction is used to get list of all the vendors from an Accounting System.
 
 '''Request'''
@@ -173,7 +173,7 @@ The API interaction is used to get list of all the vendors from an Accounting Sy
       "MiddleName": "N",
       "LastName": "Williams",
       "CompanyName": "ABC Pvt Ltd",
-      "IsActive": true,
+      "IsActive": "true",
       "Phones": [
         {
         "PhoneType": "PrimaryPhone",
@@ -208,7 +208,7 @@ The API interaction is used to get list of all the vendors from an Accounting Sy
         "AttentionTo": "Andrea",
         }  
       ],
-      "Balance": 5000.51,
+      "Balance": "5000.51",
       "TaxId": "99-5688293",
       "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
@@ -217,7 +217,7 @@ The API interaction is used to get list of all the vendors from an Accounting Sy
     }
   }
 
-<h2> Get a vendor by id </h2>
+<h2> GET a vendor </h2>
 The API interaction is used to get a vendor by a unique identifier from an Accounting System. The unique identifier can be either VendorId field or EmailAddress field.
 
 '''Request'''
@@ -238,7 +238,7 @@ The API interaction is used to get a vendor by a unique identifier from an Accou
       "MiddleName": "N",
       "LastName": "Williams",
       "CompanyName": "ABC Pvt Ltd",
-      "IsActive": true,
+      "IsActive": "true",
       "Phones": [
         {
         "PhoneType": "PrimaryPhone",
@@ -273,7 +273,7 @@ The API interaction is used to get a vendor by a unique identifier from an Accou
         "AttentionTo": "Andrea",
         }  
       ],
-      "Balance": 5000.51,
+      "Balance": "5000.51",
       "TaxId": "99-5688293",
       "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
@@ -282,7 +282,7 @@ The API interaction is used to get a vendor by a unique identifier from an Accou
     }
   }
 
-<h2> Count vendors </h2>
+<h2> COUNT vendors </h2>
 The API interaction is used to get the count of all vendors in an Accounting System.
 
 '''Request'''
@@ -296,5 +296,5 @@ The API interaction is used to get the count of all vendors in an Accounting Sys
  HTTP/1.1 200 OK
   
   {
-    "count": 57
+    "count": "57"
   }
