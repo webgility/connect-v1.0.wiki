@@ -1,0 +1,300 @@
+<h3>Object name</h3> 
+ vendors
+
+<h3>Object Description</h3>
+Vendors is a collection of people and/or organizations that sell goods or services to any business.
+
+The provided response fields are:
+
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>VendorId</code>
+| string
+| Vendor Identifier
+|-
+| <code>FirstName</code>
+| string
+| First name of vendor (max length = 255)
+|-
+| <code>MiddleName</code>
+| string
+| Middle name of vendor (max length = 255)
+|-
+| <code>LastName</code>
+| string
+| Last Name of vendor (max length = 255)
+|-
+| <code>CompanyName</code>
+| string
+| Name of vendor organisation (max length = 500)
+|-
+| <code>IsActive</code>
+| boolean
+| If true, the vendor is Active for use. Default Value:true
+|-
+| <code>Phones</code>
+| reference type
+| An array of phone numbers. See below for the layout of phone numbers
+|-
+| <code>EmailAddress</code>
+| string
+| Email address of vendor (umlauts not supported) (max length = 500)
+|-
+| <code>Website</code>
+| string
+| Website address for vendor
+|-
+| <code>BankAccountNumber</code>
+| integer
+| Bank account number of vendor
+|-
+| <code>Addresses</code>
+| reference type
+| Addresses for the vendor. See below for the layout of an address
+|-
+| <code>Balance</code>
+| double
+| Specifies the amount the company owes to this vendor. For the create operation, this represents the opening balance for the vendor. When returned in response to the query request it represents the current open balance (unpaid amount) for that vendor.
+|-
+| <code>TaxId</code>
+| string
+| TaxIdentifier
+|-
+| <code>QBSyncToken</code>
+| integer
+| Version number of the entity.  Required for the update operation.
+|-
+| <code>ResponseAt</code>
+| datetime
+| UTC timestamp when the response is sent by the server
+|-
+| <code>CreatedAt</code>
+| datetime
+| UTC timestamp of created date of vendor
+|-
+| <code>UpdatedAt</code>
+| datetime
+| UTC timestamp of last update to vendor
+|-
+|} 
+
+<br/>The <code>Phones</code> field: <code>Phones</code> lists all the phone numbers for the vendor. It is an array of phone numbers, each with the following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>PhoneType</code>
+| string
+| Type of Phone number. Possible values = PrimaryPhone, Default, DDI, AlternatePhone, Fax, Mobile
+|-
+| <code>FullPhoneNumber</code>
+| string
+| Complete phone number 
+|-
+|}
+
+<br/>The <code>Addresses</code> field: <code>Addresses</code> gives the details of addresses for the vendor. It is an array of addresses, each with the following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>AddressType</code>
+| string
+| AddressType
+|-
+| <code>AddressLine1</code>
+| string
+| AddressLine1
+|-
+| <code>AddressLine2</code>
+| string
+| AddressLine2
+|-
+| <code>AddressLine3</code>
+| string
+| AddressLine3
+|-
+| <code>AddressLine4</code>
+| string
+| AddressLine4
+|-
+| <code>City</code>
+| string
+| City
+|-
+| <code>Region</code>
+| string
+| Region
+|-
+| <code>PostalCode</code>
+| string
+| PostalCode
+|-
+| <code>Country</code>
+| string
+| Country
+|-
+| <code>AttentionTo</code>
+| string
+| AttentionTo
+|-
+|}
+
+<h1> Available API Interactions </h1>
+
+<h2> Get all vendors </h2>
+The API interaction is used to get list of all the vendors from an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/vendors
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "vendors":
+     { 
+      "VendorId": "1",
+      "FirstName": "John",
+      "MiddleName": "N",
+      "LastName": "Williams",
+      "CompanyName": "ABC Pvt Ltd",
+      "IsActive": true,
+      "Phones": [
+        {
+        "PhoneType": "PrimaryPhone",
+        "FullPhoneNumber": "123456789012345678901"
+         },
+        {
+        "PhoneType": "AlternatePhone",
+        "FullPhoneNumber": "234567890123456789012"
+         },
+        {
+        "PhoneType": "Mobile",
+        "FullPhoneNumber": "685438901234567896941"
+         },
+        {
+        "PhoneType": "Fax",
+        "FullPhoneNumber": "345678901234567890123"
+         }
+       ],    
+      "EmailAddress": "abc@pqr.com",
+      "Website": "www.abc-corp.com",
+      "Addresses": [   
+        {
+        "AddressType": "Billing",
+        "AddressLine1": "516-520",
+        "AddressLine2": "Main Street",
+        "AddressLine3": "Near Central Park",
+        "AddressLine4": "Opposite Rio Cafe",
+        "City": "NYC",
+        "Region": "NY",
+        "PostalCode": "52010",
+        "Country": "USA",
+        "AttentionTo": "Andrea",
+        }  
+      ],
+      "Balance": 5000.51,
+      "TaxId": "99-5688293",
+      "QBSyncToken": "1",
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+    }
+  }
+
+<h2> Get a vendor by id </h2>
+The API interaction is used to get a vendor by a unique identifier from an Accounting System. The unique identifier can be either VendorId field or EmailAddress field.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/vendors/{id}
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "vendor":
+     { 
+      "VendorId": "21",
+      "FirstName": "John",
+      "MiddleName": "N",
+      "LastName": "Williams",
+      "CompanyName": "ABC Pvt Ltd",
+      "IsActive": true,
+      "Phones": [
+        {
+        "PhoneType": "PrimaryPhone",
+        "FullPhoneNumber": "123456789012345678901"
+         },
+        {
+        "PhoneType": "AlternatePhone",
+        "FullPhoneNumber": "234567890123456789012"
+         },
+        {
+        "PhoneType": "Mobile",
+        "FullPhoneNumber": "685438901234567896941"
+         },
+        {
+        "PhoneType": "Fax",
+        "FullPhoneNumber": "345678901234567890123"
+         }
+       ],    
+      "EmailAddress": "abc@pqr.com",
+      "Website": "www.abc-corp.com",
+      "Addresses": [   
+        {
+        "AddressType": "Billing",
+        "AddressLine1": "516-520",
+        "AddressLine2": "Main Street",
+        "AddressLine3": "Near Central Park",
+        "AddressLine4": "Opposite Rio Cafe",
+        "City": "NYC",
+        "Region": "NY",
+        "PostalCode": "52010",
+        "Country": "USA",
+        "AttentionTo": "Andrea",
+        }  
+      ],
+      "Balance": 5000.51,
+      "TaxId": "99-5688293",
+      "QBSyncToken": "1",
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+    }
+  }
+
+<h2> Count vendors </h2>
+The API interaction is used to get the count of all vendors in an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/vendors/count
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "count": 57
+  }
