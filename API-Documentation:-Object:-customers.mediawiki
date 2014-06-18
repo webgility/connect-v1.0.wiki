@@ -2,9 +2,9 @@
  customers
 
 <h3>Object Description</h3>
-Customers is a collection of people and/or organizations that buy goods or services from any business.
+A customer is a consumer of the service or product that your business offers. 
 
-The provided response fields are:
+Elements for customers:
 
 {| class="wikitable"
 |-
@@ -70,7 +70,7 @@ The provided response fields are:
 |-
 | <code>TaxId</code>
 | string
-| TaxIdentifier
+| TaxIdentifier. Only for Xero.
 |-
 | <code>QBSyncToken</code>
 | integer
@@ -104,7 +104,7 @@ The provided response fields are:
 |-
 | <code>FullPhoneNumber</code>
 | string
-| Complete phone number 
+| Complete phone number including country code and area code.
 |-
 |}
 
@@ -118,23 +118,23 @@ The provided response fields are:
 |-
 | <code>AddressType</code>
 | string
-| AddressType
+| Address Type like POBOX, STREET, DELIVERY, BILLING, SHIPPING
 |-
 | <code>AddressLine1</code>
 | string
-| AddressLine1
+| Address Line1
 |-
 | <code>AddressLine2</code>
 | string
-| AddressLine2
+| Address Line2
 |-
 | <code>AddressLine3</code>
 | string
-| AddressLine3
+| Address Line3
 |-
 | <code>AddressLine4</code>
 | string
-| AddressLine4
+| Address Line4
 |-
 | <code>City</code>
 | string
@@ -142,7 +142,7 @@ The provided response fields are:
 |-
 | <code>Region</code>
 | string
-| Region
+| Region/State/Province
 |-
 | <code>PostalCode</code>
 | string
@@ -154,14 +154,14 @@ The provided response fields are:
 |-
 | <code>AttentionTo</code>
 | string
-| AttentionTo
+| Attention To
 |-
 |}
 
 <h1> Available API Interactions </h1>
 
-<h2> Get all customers </h2>
-The API interaction is used to get list of all the customers from an Accounting System.
+<h2> GET all customers </h2>
+The API interaction is used to get all the customers from an Accounting System.
 
 '''Request'''
  GET api.connect.webgility.com/v1/customers
@@ -181,7 +181,7 @@ The API interaction is used to get list of all the customers from an Accounting 
       "MiddleName": "N",
       "LastName": "Williams",
       "CompanyName": "ABC Pvt Ltd",
-      "IsActive": true,
+      "IsActive": "true",
       "Phones": [
         {
         "PhoneType": "PrimaryPhone",
@@ -209,7 +209,7 @@ The API interaction is used to get list of all the customers from an Accounting 
         "AddressLine2": "Main Street",
         "AddressLine3": "Near Central Park",
         "AddressLine4": "Opposite Rio Cafe",
-        "City": "NYC",
+        "City": "New York",
         "Region": "NY",
         "PostalCode": "52010",
         "Country": "USA",
@@ -229,8 +229,8 @@ The API interaction is used to get list of all the customers from an Accounting 
         }
       ],
       "Notes": "test notes for reference",
-      "Balance": 5000.51,
-      "IsTaxable": false,
+      "Balance": "5000.51",
+      "IsTaxable": "false",
       "TaxId": null,
       "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
@@ -239,7 +239,7 @@ The API interaction is used to get list of all the customers from an Accounting 
     }
   }
 
-<h2> Get a customer by id </h2>
+<h2> GET a customer by id </h2>
 The API interaction is used to get a customer by a unique identifier from an Accounting System. The unique identifier can be either CustomerId field or EmailAddress field.
 
 '''Request'''
@@ -260,7 +260,7 @@ The API interaction is used to get a customer by a unique identifier from an Acc
       "MiddleName": "N",
       "LastName": "Williams",
       "CompanyName": "ABC Pvt Ltd",
-      "IsActive": true,
+      "IsActive": "true",
       "Phones": [
         {
         "PhoneType": "PrimaryPhone",
@@ -288,7 +288,7 @@ The API interaction is used to get a customer by a unique identifier from an Acc
         "AddressLine2": "Main Street",
         "AddressLine3": "Near Central Park",
         "AddressLine4": "Opposite Rio Cafe",
-        "City": "NYC",
+        "City": "New York",
         "Region": "NY",
         "PostalCode": "52010",
         "Country": "USA",
@@ -318,7 +318,7 @@ The API interaction is used to get a customer by a unique identifier from an Acc
     }
   }
 
-<h2> Count customers </h2>
+<h2> COUNT customers </h2>
 The API interaction is used to get the count of all customers in an Accounting System.
 
 '''Request'''
@@ -332,5 +332,5 @@ The API interaction is used to get the count of all customers in an Accounting S
  HTTP/1.1 200 OK
   
   {
-    "count": 57
+    "count": "57"
   }
