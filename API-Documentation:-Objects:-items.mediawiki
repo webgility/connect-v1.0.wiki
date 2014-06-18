@@ -1,0 +1,228 @@
+<h3>Object name</h3> 
+ items
+
+<h3>Object Description</h3>
+
+Items is a collection of products and/or services that a company buys, sells, or resells. 
+
+The provided response fields are:
+
+{| class="wikitable"
+|-
+| Field
+| Type
+| Description
+|-
+| <code>ItemId</code>
+| string
+| Item identifier
+|-
+| <code>ItemCode</code>
+| string
+| User defined item code (max length = 30). Only for Xero
+|-
+| <code>ItemName</code>
+| string
+| User defined item name (max length = 100). Only for QBO
+|-
+| <code>Description</code>
+| string
+| Description of item
+|-
+| <code>IsActive</code>
+| boolean
+| If true, the item is Active for use. Default Value:true
+|-
+| <code>IsTaxable</code>
+| boolean
+| If true, the item is Taxable. Default Value:true
+|-
+| <code>SalesDetails</code>
+| reference type
+| Sales details for the item. See below for the layout.
+|-
+| <code>PurchaseDetails</code>
+| reference type
+| Purchase details for the item. See below for the layout.
+|-
+| <code>ItemType</code>
+| string
+| Classification that specifies the use of this item. <br/> Valid values: Inventory,  Non Inventory, null
+|-
+| <code>TrackInventory</code>
+| boolean
+| True if there is quantity on hand to be tracked. Default Value: false
+<br/> ​Constraints: Once this value is true, it cannot be updated to false.
+|-
+| <code>QBQtyOnHand</code>
+| integer
+| Current quantity of the inventory items available for sale. <br/> Validation Rules: Non-Negative value.
+|-
+| <code>QBAssetAccountCode</code>
+| string
+| Reference to the Inventory Asset account that tracks the current value of the inventory. If the same account is used for all inventory items, the current balance of this account will represent the current total value of the inventory. <br/> Validation Rules: Required if Inventory Item
+|-
+| <code>QBPurchaseDescription</code>
+| string
+| User entered purchase description for the item.
+|-
+| <code>QBSyncToken</code>
+| string
+| Version number of the entity. Required for the update operation.
+|-
+| <code>ResponseAt</code>
+| datetime
+| UTC timestamp when the response is sent by the server
+|-
+| <code>CreatedAt</code>
+| datetime
+| UTC timestamp of created date of item
+|-
+| <code>UpdatedAt</code>
+| datetime
+| UTC timestamp of last update to item
+|-
+|} 
+
+<br/>The <code>SalesDetails</code> field gives the sales details for the item and has following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>UnitPrice</code>
+| double
+| Sales Unit Price of item
+|-
+| <code>AccountCode</code>
+| string
+| Sales Account code to be used for item
+|-
+|}
+
+<br/> The <code>PurchaseDetails</code> field gives the purchase details for the item and has following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>UnitPrice</code>
+| double
+| Purchase Unit Price of item
+|-
+| <code>AccountCode</code>
+| string
+| Purchase Account code to be used for item
+|-
+|}
+
+<h1> Available API Interactions </h1>
+
+<h2> Get all items </h2>
+
+The API interaction is used to get list of all the items from an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/items
+
+'''Request data'''
+ (empty) 
+
+'''Sample Response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "items":
+     { 
+      "ItemId": "19",
+      "ItemName": "Merino-2011-L",
+      "Description": "2011 Merino Sweater - LARGE",
+      "IsActive": true,
+      "IsTaxable": false,
+      "SalesDetails":
+         {
+          "UnitPrice": 45,
+          "AccountCode":"63"
+         },
+      "PurchaseDetails":
+         {
+          "UnitPrice": 32,
+          "AccountCode":"62"
+         },
+      "ItemType": "Inventory",
+      "TrackInventory": true,
+      "QBQtyOnHand": 12,
+      "QBAssetAccountCode": "41",
+      "QBPurchaseDescription": "This is the purchasing description",
+      "QBSyncToken": "0",
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+    }
+ }
+
+<h2> Get an item by id </h2>
+
+The API interaction is used to get an item by ItemId from the Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/items/{ItemId}
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "item":
+     { 
+      "ItemId": "19",
+      "ItemName": "Merino-2011-L",
+      "Description": "2011 Merino Sweater - LARGE",
+      "IsActive": true,
+      "IsTaxable": false,
+      "SalesDetails":
+         {
+          "UnitPrice": 45,
+          "AccountCode":"63"
+         },
+      "PurchaseDetails":
+         {
+          "UnitPrice": 32,
+          "AccountCode":"62"
+         },
+      "ItemType": "Inventory",
+      "TrackInventory": true,
+      "QBQtyOnHand": 12,
+      "QBAssetAccountCode": "41",
+      "QBPurchaseDescription": "This is the purchasing description",
+      "QBSyncToken": "0",
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+     }
+ }
+
+<h2> Count items </h2>
+The API interaction is used to get the count of all items in an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/items/count
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "count": 101
+  }
