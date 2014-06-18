@@ -14,7 +14,7 @@ Read the documentation for individual objects made available in the API:
 [API Documentation: Objects: Product](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
 [API Documentation: Objects: Account](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-accounts)<BR />
 [API Documentation: Objects: Order DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Order-DRAFT)<BR />
-[API Documentation: Objects: Invoice](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice-DRAFT)<BR />
+[API Documentation: Objects: Invoice DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice-DRAFT)<BR />
 API Documentation: Objects: Sales Receipt  (coming soon)
 
 More objects coming soon.
