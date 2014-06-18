@@ -1,0 +1,232 @@
+<h3>Object name</h3> 
+ journals
+
+<h3>Object Description</h3>
+
+Journals is a collection of journal entries created in an Accounting System. Each Journal Entry is a transaction in which there are at least two parts—a Debit and a Credit—called distribution lines. Each distribution line has an account from the Chart of Accounts. The total of the Debit column equals the total of the Credit column.
+
+The provided response fields are:
+
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>JournalId</code>
+| string
+| Journal Identifier
+|-
+| <code>JournalNumber</code>
+| string
+| Journal Number 
+|-
+| <code>JournalDate</code>
+| datetime
+| Date entered when the transaction occurred
+|-
+| <code>PrivateNote</code>
+| string
+| User entered note or reference about the transaction
+|-
+| <code>JournalLines</code>
+| reference type
+| An array of Journal lines. See below for the layout of Journal lines.
+|-
+| <code>TaxAmount</code>
+| double
+| Total tax on journal entry
+|-
+| <code>TaxName</code>
+| string
+| Tax name for the journal entry
+|-
+| <code>QBSyncToken</code>
+| integer
+| Version number of the entity.  Required for the update operation.
+|-
+| <code>ResponseAt</code>
+| datetime
+| UTC timestamp when the response is sent by the server
+|-
+| <code>CreatedAt</code>
+| datetime
+| UTC timestamp of created date of journal
+|-
+| <code>UpdatedAt</code>
+| datetime
+| UTC timestamp of last update to journal
+|-
+|} 
+
+<br/>The <code>JournalLines</code> field: <code>JournalLines</code> lists all journal lines for a journal in the form of an array, with each journal line having following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>Id</code>
+| string
+| Identifier for journal line
+|-
+| <code>Description</code>
+| string
+| Free form text description of journal line
+|-
+| <code>NetAmount</code>
+| double
+| Net amount of journal line. This will be a positive value for a debit and negative for a credit
+|-
+| <code>PostingType</code>
+| string
+| Indicates whether journal line is a Debit or Credit. <br/>Valid values: Credit, Debit
+|-
+| <code>AccountCode</code>
+| string
+| Code of the Account associated with the journal line
+|-
+| <code>AccountName</code>
+| string
+| Name of the Account associated with the journal line
+|-
+| <code>TaxAmount</code>
+| double
+| Total tax on a journal line
+|-
+| <code>TaxType</code>
+| string
+| Tax type for the  journal line. <br/>Valid values = INPUT, OUTPUT, NONE, GSTONIMPORTS
+|-
+| <code>TaxName</code>
+| string
+| Tax name for the  journal line
+|-
+|}
+
+<h1> Available API Interactions </h1>
+
+<h2> Get all journals </h2>
+The API interaction is used to get list of all the journals from an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/journals
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "journals":
+     {"JournalId": "842",
+      "JournalNumber": "A108", 
+      "JournalDate": "2013-06-29T00:00:00", 
+      "PrivateNote": "General Journal", 
+      "JournalLines":[
+         {
+           "Id": "0", 
+           "Description ": "test line 1", 
+           "NetAmount": 100.0,
+           "PostingType ": "Debit", 
+           "AccountCode": "200", 
+           "AccountName": "Accounts Payable", 
+          },
+         {
+           "Id": "1", 
+           "Description ": "test line 2", 
+           "NetAmount": -85.0,
+           "PostingType ": "Credit", 
+           "AccountCode": "090", 
+           "AccountName": "Checking Account", 
+          },
+         {
+           "Id": "2", 
+           "Description ": "test line 3", 
+           "NetAmount": -15.0,
+           "PostingType ": "Credit", 
+           "AccountCode": "210", 
+           "AccountName": "Unpaid Expense Claims", 
+          }
+      ]
+      "TaxAmount": 12.0, 
+      "TaxName": "Sales Tax", 
+      "QBSyncToken": "1", 
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+    }
+  }
+
+<h2> Get a journal by id </h2>
+The API interaction is used to get a journal by a unique identifier from the Accounting System. The unique identifier can be either JournalId field or JournalNumber field.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/journals/{id}
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "journal":
+     {"JournalId": "842",
+      "JournalNumber": "A108", 
+      "JournalDate": "2013-06-29T00:00:00", 
+      "PrivateNote": "General Journal", 
+         {
+           "Id": "0", 
+           "Description ": "test line 1", 
+           "NetAmount": 100.0,
+           "PostingType ": "Debit", 
+           "AccountCode": "200", 
+           "AccountName": "Accounts Payable", 
+          },
+         {
+           "Id": "1", 
+           "Description ": "test line 2", 
+           "NetAmount": -85.0,
+           "PostingType ": "Credit", 
+           "AccountCode": "090", 
+           "AccountName": "Checking Account", 
+          },
+         {
+           "Id": "2", 
+           "Description ": "test line 3", 
+           "NetAmount": -15.0,
+           "PostingType ": "Credit", 
+           "AccountCode": "210", 
+           "AccountName": "Unpaid Expense Claims", 
+          }
+      ]
+      "TaxAmount": 12.0, 
+      "TaxName": "Sales Tax", 
+      "QBSyncToken": "1", 
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+    }
+  }
+
+<h2> Count journals </h2>
+The API interaction is used to get the count of all journals in an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/journals/count
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "count": 120
+  }
