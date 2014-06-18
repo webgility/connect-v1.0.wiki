@@ -3,9 +3,9 @@
 
 <h3>Object Description</h3>
 
-Journals is a collection of journal entries created in an Accounting System. Each Journal Entry is a transaction in which there are at least two parts—a Debit and a Credit—called distribution lines. Each distribution line has an account from the Chart of Accounts. The total of the Debit column equals the total of the Credit column.
+Journals is a collection of journal entries created in an Accounting System. Each Journal Entry is a transaction in which there are at least two parts—a Debit and a Credit—called distribution lines. Each distribution line has an account from the Chart of Accounts. The total of the Debit equals the total of the Credit.
 
-The provided response fields are:
+Elements of journals:
 
 {| class="wikitable"
 |-
@@ -107,7 +107,7 @@ The provided response fields are:
 
 <h1> Available API Interactions </h1>
 
-<h2> Get all journals </h2>
+<h2> GET all journals </h2>
 The API interaction is used to get list of all the journals from an Accounting System.
 
 '''Request'''
@@ -130,7 +130,7 @@ The API interaction is used to get list of all the journals from an Accounting S
          {
            "Id": "0", 
            "Description ": "test line 1", 
-           "NetAmount": 100.0,
+           "NetAmount": "100.00",
            "PostingType ": "Debit", 
            "AccountCode": "200", 
            "AccountName": "Accounts Payable", 
@@ -138,7 +138,7 @@ The API interaction is used to get list of all the journals from an Accounting S
          {
            "Id": "1", 
            "Description ": "test line 2", 
-           "NetAmount": -85.0,
+           "NetAmount": "-85.00",
            "PostingType ": "Credit", 
            "AccountCode": "090", 
            "AccountName": "Checking Account", 
@@ -146,13 +146,13 @@ The API interaction is used to get list of all the journals from an Accounting S
          {
            "Id": "2", 
            "Description ": "test line 3", 
-           "NetAmount": -15.0,
+           "NetAmount": "-15.00",
            "PostingType ": "Credit", 
            "AccountCode": "210", 
            "AccountName": "Unpaid Expense Claims", 
           }
       ]
-      "TaxAmount": 12.0, 
+      "TaxAmount": "12.07", 
       "TaxName": "Sales Tax", 
       "QBSyncToken": "1", 
       "ResponseAt": "2014-02-28T16:15:14.261",
@@ -161,7 +161,7 @@ The API interaction is used to get list of all the journals from an Accounting S
     }
   }
 
-<h2> Get a journal by id </h2>
+<h2> GET a journal by id </h2>
 The API interaction is used to get a journal by a unique identifier from the Accounting System. The unique identifier can be either JournalId field or JournalNumber field.
 
 '''Request'''
@@ -183,7 +183,7 @@ The API interaction is used to get a journal by a unique identifier from the Acc
          {
            "Id": "0", 
            "Description ": "test line 1", 
-           "NetAmount": 100.0,
+           "NetAmount": "100.0"0,
            "PostingType ": "Debit", 
            "AccountCode": "200", 
            "AccountName": "Accounts Payable", 
@@ -191,7 +191,7 @@ The API interaction is used to get a journal by a unique identifier from the Acc
          {
            "Id": "1", 
            "Description ": "test line 2", 
-           "NetAmount": -85.0,
+           "NetAmount": "-85.00",
            "PostingType ": "Credit", 
            "AccountCode": "090", 
            "AccountName": "Checking Account", 
@@ -199,13 +199,13 @@ The API interaction is used to get a journal by a unique identifier from the Acc
          {
            "Id": "2", 
            "Description ": "test line 3", 
-           "NetAmount": -15.0,
+           "NetAmount": "-15.00",
            "PostingType ": "Credit", 
            "AccountCode": "210", 
            "AccountName": "Unpaid Expense Claims", 
           }
       ]
-      "TaxAmount": 12.0, 
+      "TaxAmount": "12.00", 
       "TaxName": "Sales Tax", 
       "QBSyncToken": "1", 
       "ResponseAt": "2014-02-28T16:15:14.261",
@@ -214,7 +214,7 @@ The API interaction is used to get a journal by a unique identifier from the Acc
     }
   }
 
-<h2> Count journals </h2>
+<h2> COUNT journals </h2>
 The API interaction is used to get the count of all journals in an Accounting System.
 
 '''Request'''
@@ -228,5 +228,5 @@ The API interaction is used to get the count of all journals in an Accounting Sy
  HTTP/1.1 200 OK
   
   {
-    "count": 120
+    "count": "120"
   }
