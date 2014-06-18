@@ -10,11 +10,11 @@ The Connect REST APIs provide access to resources (data entities) via URI paths.
 
 Read the documentation for individual objects made available in the API:
 
-[API Documentation: Objects: Customer](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
-[API Documentation: Objects: Product](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
-[API Documentation: Objects: Account](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-accounts)<BR />
-[API Documentation: Objects: Order DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Order-DRAFT)<BR />
-[API Documentation: Objects: Invoice DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice-DRAFT)<BR />
-API Documentation: Objects: Sales Receipt  (coming soon)
+[API Documentation: Objects: customers](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
+[API Documentation: Objects: products](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
+[API Documentation: Objects: accounts](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-accounts)<BR />
+[API Documentation: Objects: orders DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Order-DRAFT)<BR />
+[API Documentation: Objects: invoices DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice-DRAFT)<BR />
+API Documentation: Objects: salesreceipts (coming soon)
 
 More objects coming soon.
