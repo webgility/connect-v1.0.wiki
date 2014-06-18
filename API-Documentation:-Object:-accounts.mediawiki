@@ -1,0 +1,150 @@
+<h3>Object name</h3> 
+ accounts
+
+<h3>Object Description</h3>
+An account is a component of a Chart Of Accounts, and is part of a Ledger. Used to record a total monetary amount allocated against a specific use. Accounts are one of five basic types: asset, liability, revenue (income), expenses, or equity.
+
+The provided response fields are:
+
+{| class="wikitable"
+|-
+| Field
+| Type
+| Description
+|-
+| <code>AccountId</code>
+| string
+| Account identifier
+|-
+| <code>Name</code>
+| string
+| Name of account
+|-
+| <code>AccountCode</code>
+| string
+| Customer defined alpha numeric account code to help in identifying the account within the chart-of-accounts and in deciding what should be posted to the account.e.g 200 or SALES (max length = 7 char)
+|-
+| <code>Classification</code>
+| string
+| The classification of an account. <br/> Valid values: ASSET, EQUITY, EXPENSE, LIABILITY, REVENUE
+|-
+| <code>Type</code>
+| string
+| A detailed account classification that specifies the use of this account.  The type is based on the Classification. Valid values: SALES, REVENUE, LIABILITY, ETC
+|-
+| <code>SubType</code>
+| string
+| The account sub-type classification and is based on the Type value. Applicable for QB only. Checking, Savings, etc.
+|-
+| <code>Description</code>
+| string
+| Description of Account. All accounts except bank accounts return this element
+|-
+| <code>TaxType</code>
+| string
+| Valid values: INPUT, OUTPUT, NONE, GSTONIMPORTS
+|-
+| <code>IsActive</code>
+| boolean
+| If true, the account is Active for use. Default Value:true
+|-
+| <code>QBSyncToken</code>
+| string
+| Version number of the entity.  Required for the update operation.
+|-
+| <code>ResponseAt</code>
+| datetime
+| UTC timestamp when the response is sent by the server
+|-
+| <code>CreatedAt</code>
+| datetime
+| UTC timestamp of created date of account
+|-
+| <code>UpdatedAt</code>
+| datetime
+| UTC timestamp of last update to account
+|-
+|} 
+
+<h1> Available API Interactions </h1>
+
+<h2> Get all Accounts </h2>
+The API interaction is used to get list of all the accounts from an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/accounts
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "accounts":
+     { 
+      "AccountId": "55",
+      "Name": "Test QBO account",
+      "AccountCode": "202",
+      "Classification": "Expense",
+      "Type": "Cost of Goods Sold",
+      "SubType": "OtherCostsOfServiceCos",
+      "Description": "Expenses for the goods sold",
+      "IsActive": true,
+      "QBSyncToken": "1",
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+      }
+  }
+
+<h2> Get an account by id </h2>
+
+The API interaction is used to get an account by AccountId from the Accounting System. 
+
+'''Request'''
+ GET api.connect.webgility.com/v1/accounts/{AccountId}
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "account":
+     { 
+      "AccountId": "55",
+      "Name": "Test QBO account",
+      "AccountCode": "202",
+      "Classification": "Expense",
+      "Type": "Cost of Goods Sold",
+      "SubType": "OtherCostsOfServiceCos",
+      "Description": "Expenses for the goods sold",
+      "IsActive": true,
+      "QBSyncToken": "1",
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+      }
+  }
+
+<h2> Count accounts </h2>
+The API interaction is used to get the count of all accounts in an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/accounts/count
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "count": 201
+  }
+
