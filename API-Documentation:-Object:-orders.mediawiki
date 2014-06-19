@@ -1,0 +1,391 @@
+<h3>Object name</h3> 
+ orders
+
+<h3>Object Description</h3>
+Orders is a collection of sale transactions of products or services from a seller to a buyer at agreed price and quantity. 
+
+<b>Request Format</b><br>
+As request parameter, the details of order(s) that need to be posted to an accounting system should be sent in JSON format. 
+
+{| class="wikitable" 
+|-
+| Field
+| Type
+| Description
+| Is Mandatory
+|-
+|<code>OrderId</code>
+|string
+|Unique identifier for order
+|Yes
+|-
+|<code>OrderNumber</code>
+|integer
+|Order number
+|Yes
+|-
+|<code>Customer</code>
+| reference type
+| See below for the layout of customer details
+|Yes
+|-
+|<code>BillingAddress</code>
+| reference type
+|See below for the layout of billing address
+|No
+|-
+|<code>ShippingAddress</code>
+| reference type
+|See below for the layout of shipping address
+|No
+|-
+|<code>Items</code>
+| reference type
+|See below for the layout of items
+|Yes
+|-
+|<code>PaymentMethod</code>
+|string
+|Payment method for the order
+|No
+|-
+|<code>ShipmentMethod</code>
+|string
+|Shipment Method selected for delivery of items
+|No
+|-
+|<code>ShipmentCarrier</code>
+|string
+|Shipping carrier selected for delivery of items
+|No
+|-
+|<code>Currency</code>
+|string
+|Currency used for sale transaction (Default = USD)
+|No
+|-
+|<code>ShippingCharges</code>
+|string
+|Shipping charges for the sale transaction
+|No
+|-
+|<code>TotalDiscounts</code>
+|string
+|Discount charges on the sale transaction
+|No
+|-
+|<code>TotalTax</code>
+|string
+|Tax charges on the sale transaction
+|No
+|-
+|<code>TotalPrice</code>
+|string
+|Total charges of the sale transaction
+|No
+|-
+|<code>OrderStatus</code>
+|string
+|Order status
+|No
+|-
+|<code>Notes</code>
+|string
+|Notes
+|No
+|-
+|}
+
+<br/>The <code>Customer</code> field: <code>Customer</code> gives details of the customer and has following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>FirstName</code>
+| string
+| First name of customer (max length = 255)
+|-
+| <code>LastName</code>
+| string
+| Last Name of customer (max length = 255)
+|-
+| <code>CompanyName</code>
+| string
+| Name of customer organisation (max length = 500)
+|-
+| <code>EmailAddress</code>
+| string
+| Email address of contact person (umlauts not supported) (max length = 500)
+|-
+|}
+
+<br/>The <code>BillingAddress</code> field: <code>BillingAddress</code> gives the details of billing address of the customer and has following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>BillingFirstName</code>
+| string
+| First name for billing address 
+|-
+| <code>BillingLastName</code>
+| string
+| Last name for billing address
+|-
+| <code>BillingFullPhoneNumber</code>
+| string
+| Complete phone number for billing address
+|-
+| <code>AddressLine1</code>
+| string
+| AddressLine1
+|-
+| <code>AddressLine2</code>
+| string
+| AddressLine2
+|-
+| <code>AddressLine3</code>
+| string
+| AddressLine3
+|-
+| <code>AddressLine4</code>
+| string
+| AddressLine4
+|-
+| <code>City</code>
+| string
+| City
+|-
+| <code>Region</code>
+| string
+| Region
+|-
+| <code>PostalCode</code>
+| string
+| PostalCode
+|-
+| <code>Country</code>
+| string
+| Country
+|-
+|}
+
+<br/>The <code>ShippingAddress</code> field: <code>ShippingAddress</code> gives the details of shipping address of the customer and has following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>ShippingFirstName</code>
+| string
+| First name for shipping address 
+|-
+| <code>ShippingLastName</code>
+| string
+| Last name for shipping address
+|-
+| <code>ShippingFullPhoneNumber</code>
+| string
+| Complete phone number for shipping address
+|-
+| <code>AddressLine1</code>
+| string
+| AddressLine1
+|-
+| <code>AddressLine2</code>
+| string
+| AddressLine2
+|-
+| <code>AddressLine3</code>
+| string
+| AddressLine3
+|-
+| <code>AddressLine4</code>
+| string
+| AddressLine4
+|-
+| <code>City</code>
+| string
+| City
+|-
+| <code>Region</code>
+| string
+| Region
+|-
+| <code>PostalCode</code>
+| string
+| PostalCode
+|-
+| <code>Country</code>
+| string
+| Country
+|-
+|}
+
+<br/>The <code>Items</code> field: <code>Items</code> lists details of all the line items for the order. It is an array of items, each with the following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>ItemName</code>
+| string
+| Item name
+|-
+| <code>Description</code>
+| string
+| Item description
+|-
+| <code>UnitPrice</code>
+| double
+| Unit sale price of the item
+|-
+| <code>Quantity</code>
+| integer
+| Quantity of the item sold
+|-
+| <code>Weight</code>
+| double
+| Net Weight of the item sold
+|-
+|}
+
+<b>Response Format</b><br>
+API response returns the details of accounting transaction for all the orders in a JSON formatted string. The provided response fields are:
+
+{| class="wikitable"
+|-
+| Field
+| Type
+| Description
+|-
+|<code>OrderId</code>
+| string
+|Unique identifier for order
+|-
+|<code>AccountingTransactionId</code>
+| string
+| Unique identifier for the transaction in accounting system
+|-
+|<code>AccountingTransactionNumber</code>
+| integer
+| SalesReceipt number or SalesInvoice number
+|-
+|<code>AccountingTransactionType</code>
+| string
+| Type of transaction created in the accounting system (Sales Receipt, Invoice)
+|-
+|<code>AccountingTransactionStatus</code>
+| string
+| Status of the transaction
+|-
+|<code>AccountingTransactionDate</code>
+| datetime
+| UTC timestamp of posting the order in accounting system 
+|-
+|<code>Message</code>
+| string
+| Detailed message
+|-
+|}
+
+<h2> Available API Interaction </h2>
+
+<h3> Post Orders </h3>
+The API interaction is used to post the order(s) to an accounting system and create SalesInvoice or SalesReceipt. 
+
+'''Request'''
+
+ POST connect.webgility.com/api/v1/orders
+
+'''Sample Request'''
+  
+  {
+    "orders":
+       {
+      "OrderId": "123",
+      "OrderNumber": "21",
+      "Customer":
+         {
+          "FirstName": "Dan",
+          "LastName": "Scheffler",
+          "CompanyName": "ABC Corp.",
+          "EmailAddress": "dans@abc.com",
+          }
+      "BillingAddress":
+         {
+          "BillingFirstName": "Webgility",
+          "BillingLastName": "Inc",
+          "BillingFullPhoneNumber": "717-567-2378",
+          "AddressLine1": "Webgility, Inc.",
+          "AddressLine2": "301",
+          "AddressLine3": "Howard Street",
+          "AddressLine4": "Ste 950",
+          "City": "San Francisco",
+          "Region": "CA",
+          "PostalCode": "94105",
+          "Country": "USA"
+          }
+      "ShippingAddress":
+         {
+          "ShippingFirstName": "Dan",
+          "ShippingLastName": "Scheffler",
+          "ShippingFullPhoneNumber": "987-456-8765",
+          "AddressLine1": "516-520",
+          "AddressLine2": "Main Street",
+          "AddressLine3": "Near Central Park",
+          "AddressLine4": "Opposite Rio Cafe",
+          "City": "NYC",
+          "Region": "NY",
+          "PostalCode": "52010",
+          "Country": "USA"
+         }
+      "Items":
+         {
+          "ItemName":"Iphone",
+          "Description":"Iphone 3 Black Color",
+          "UnitPrice":"189.99",
+          "Quantity":"1",
+          "Weight":"7"
+          }
+      "OrderDateTime":"2014-02-28T16:15:14.261",
+      "PaymentMethod":"Check/MoneyOrder", 
+      "ShipmentMethod":"Courier",
+      "ShipmentCarrier":"Free Shipping",
+      "Currency":"USD",
+      "ShippingCharges":"0.00",
+      "TotalDiscounts":"0.00",
+      "TotalTax":"11.57",
+      "TotalPrice":"189.99",
+      "OrderStatus":"Dispatched",
+      "Notes":"test notes"    
+       }
+  }
+ 
+'''Sample Response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "orders":
+       {
+         "OrderId": "123",
+         "AccountingTransactionId": "11",
+         "AccountingTransactionNumber": "1034",
+         "AccountingTransactionType": "Invoice",
+         "AccountingTransactionStatus": "Posted",
+         "AccountingTransactionDate": "2014-02-28T16:15:14.261",
+         "Message": "Order successfully posted to Accounting System"
+       }
+  }
+  
