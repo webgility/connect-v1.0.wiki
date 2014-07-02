@@ -1,10 +1,10 @@
 <h3>Object name</h3> 
- customers
+ Customers
 
 <h3>Object Description</h3>
-A customer is a consumer of the service or product that your business offers. 
+Customers is a collection of people and/or organizations that buy goods or services from any business.
 
-Elements for customers:
+The provided response fields are:
 
 {| class="wikitable"
 |-
@@ -70,7 +70,7 @@ Elements for customers:
 |-
 | <code>TaxId</code>
 | string
-| TaxIdentifier. Only for Xero.
+| TaxIdentifier
 |-
 | <code>QBSyncToken</code>
 | integer
@@ -104,7 +104,7 @@ Elements for customers:
 |-
 | <code>FullPhoneNumber</code>
 | string
-| Complete phone number including country code and area code.
+| Complete phone number 
 |-
 |}
 
@@ -118,23 +118,23 @@ Elements for customers:
 |-
 | <code>AddressType</code>
 | string
-| Address Type like POBOX, STREET, DELIVERY, BILLING, SHIPPING
+| AddressType
 |-
 | <code>AddressLine1</code>
 | string
-| Address Line1
+| AddressLine1
 |-
 | <code>AddressLine2</code>
 | string
-| Address Line2
+| AddressLine2
 |-
 | <code>AddressLine3</code>
 | string
-| Address Line3
+| AddressLine3
 |-
 | <code>AddressLine4</code>
 | string
-| Address Line4
+| AddressLine4
 |-
 | <code>City</code>
 | string
@@ -142,7 +142,7 @@ Elements for customers:
 |-
 | <code>Region</code>
 | string
-| Region/State/Province
+| Region
 |-
 | <code>PostalCode</code>
 | string
@@ -154,14 +154,14 @@ Elements for customers:
 |-
 | <code>AttentionTo</code>
 | string
-| Attention To
+| AttentionTo
 |-
 |}
 
 <h1> Available API Interactions </h1>
 
-<h2> GET all customers </h2>
-The API interaction is used to get all the customers from an Accounting System.
+<h2> Get all customers </h2>
+The API interaction is used to get list of all the customers from an Accounting System.
 
 '''Request'''
  GET api.connect.webgility.com/v1/customers
@@ -174,14 +174,14 @@ The API interaction is used to get all the customers from an Accounting System.
  HTTP/1.1 200 OK
   
   {
-    "customers":
+    "Customers":
      { 
       "CustomerId": "1",
       "FirstName": "John",
       "MiddleName": "N",
       "LastName": "Williams",
       "CompanyName": "ABC Pvt Ltd",
-      "IsActive": "true",
+      "IsActive": true,
       "Phones": [
         {
         "PhoneType": "PrimaryPhone",
@@ -209,86 +209,7 @@ The API interaction is used to get all the customers from an Accounting System.
         "AddressLine2": "Main Street",
         "AddressLine3": "Near Central Park",
         "AddressLine4": "Opposite Rio Cafe",
-        "City": "New York",
-        "Region": "NY",
-        "PostalCode": "52010",
-        "Country": "USA",
-        "AttentionTo": "Andrea",
-        },
-        {
-        "AddressType": "Shipping",
-        "AddressLine1": "Webgility, Inc.",
-        "AddressLine2": "301",
-        "AddressLine3": "Howard Street",
-        "AddressLine4": "Ste 950",
-        "City": "San Francisco",
-        "Region": "CA",
-        "PostalCode": "94105",
-        "Country": "USA",
-        "AttentionTo": "Webgility, Inc."
-        }
-      ],
-      "Notes": "test notes for reference",
-      "Balance": "5000.51",
-      "IsTaxable": "false",
-      "TaxId": null,
-      "QBSyncToken": "1",
-      "ResponseAt": "2014-02-28T16:15:14.261",
-      "CreatedAt": "2009-05-14T01:44:26.747",
-      "UpdatedAt": "2013-12-26T01:04:21.707"
-    }
-  }
-
-<h2> GET a customer by id </h2>
-The API interaction is used to get a customer by a unique identifier from an Accounting System. The unique identifier can be either CustomerId field or EmailAddress field.
-
-'''Request'''
- GET api.connect.webgility.com/v1/customers/{id}
-
-'''Request data'''
- (empty) 
-
-'''Sample response'''
- 
- HTTP/1.1 200 OK
-  
-  {
-    "customer":
-     { 
-      "CustomerId": "15",
-      "FirstName": "John",
-      "MiddleName": "N",
-      "LastName": "Williams",
-      "CompanyName": "ABC Pvt Ltd",
-      "IsActive": "true",
-      "Phones": [
-        {
-        "PhoneType": "PrimaryPhone",
-        "FullPhoneNumber": "123456789012345678901"
-         },
-        {
-        "PhoneType": "AlternatePhone",
-        "FullPhoneNumber": "234567890123456789012"
-         },
-        {
-        "PhoneType": "Mobile",
-        "FullPhoneNumber": "685438901234567896941"
-         },
-        {
-        "PhoneType": "Fax",
-        "FullPhoneNumber": "345678901234567890123"
-         }
-       ],    
-      "EmailAddress": "abc@pqr.com",
-      "Website": "www.abc-corp.com",
-      "Addresses": [   
-        {
-        "AddressType": "Billing",
-        "AddressLine1": "516-520",
-        "AddressLine2": "Main Street",
-        "AddressLine3": "Near Central Park",
-        "AddressLine4": "Opposite Rio Cafe",
-        "City": "New York",
+        "City": "NYC",
         "Region": "NY",
         "PostalCode": "52010",
         "Country": "USA",
@@ -318,7 +239,86 @@ The API interaction is used to get a customer by a unique identifier from an Acc
     }
   }
 
-<h2> COUNT customers </h2>
+<h2> Get a customer by id </h2>
+The API interaction is used to get a customer by CustomerId field from an Accounting System. 
+
+'''Request'''
+ GET api.connect.webgility.com/v1/customers/{CustomerId}
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "Customer":
+     { 
+      "CustomerId": "15",
+      "FirstName": "John",
+      "MiddleName": "N",
+      "LastName": "Williams",
+      "CompanyName": "ABC Pvt Ltd",
+      "IsActive": true,
+      "Phones": [
+        {
+        "PhoneType": "PrimaryPhone",
+        "FullPhoneNumber": "123456789012345678901"
+         },
+        {
+        "PhoneType": "AlternatePhone",
+        "FullPhoneNumber": "234567890123456789012"
+         },
+        {
+        "PhoneType": "Mobile",
+        "FullPhoneNumber": "685438901234567896941"
+         },
+        {
+        "PhoneType": "Fax",
+        "FullPhoneNumber": "345678901234567890123"
+         }
+       ],    
+      "EmailAddress": "abc@pqr.com",
+      "Website": "www.abc-corp.com",
+      "Addresses": [   
+        {
+        "AddressType": "Billing",
+        "AddressLine1": "516-520",
+        "AddressLine2": "Main Street",
+        "AddressLine3": "Near Central Park",
+        "AddressLine4": "Opposite Rio Cafe",
+        "City": "NYC",
+        "Region": "NY",
+        "PostalCode": "52010",
+        "Country": "USA",
+        "AttentionTo": "Andrea",
+        },
+        {
+        "AddressType": "Shipping",
+        "AddressLine1": "Webgility, Inc.",
+        "AddressLine2": "301",
+        "AddressLine3": "Howard Street",
+        "AddressLine4": "Ste 950",
+        "City": "San Francisco",
+        "Region": "CA",
+        "PostalCode": "94105",
+        "Country": "USA",
+        "AttentionTo": "Webgility, Inc."
+        }
+      ],
+      "Notes": "test notes for reference",
+      "Balance": 5000.51,
+      "IsTaxable": false,
+      "TaxId": null,
+      "QBSyncToken": "1",
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+    }
+  }
+
+<h2> Count customers </h2>
 The API interaction is used to get the count of all customers in an Accounting System.
 
 '''Request'''
@@ -332,5 +332,5 @@ The API interaction is used to get the count of all customers in an Accounting S
  HTTP/1.1 200 OK
   
   {
-    "count": "57"
+    "count": 57
   }
