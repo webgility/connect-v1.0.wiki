@@ -1,10 +1,10 @@
 <h3>Object name</h3> 
- vendors
+ Vendors
 
 <h3>Object Description</h3>
-A vendor represents the seller from whom the business purchases a service or products
+Vendors is a collection of people and/or organizations that sell goods or services to any business.
 
-Elements for vendors:
+The provided response fields are:
 
 {| class="wikitable"
 |-
@@ -62,7 +62,7 @@ Elements for vendors:
 |-
 | <code>TaxId</code>
 | string
-| Tax Identifier
+| TaxIdentifier
 |-
 | <code>QBSyncToken</code>
 | integer
@@ -96,7 +96,7 @@ Elements for vendors:
 |-
 | <code>FullPhoneNumber</code>
 | string
-| Complete phone number including country code and area code
+| Complete phone number 
 |-
 |}
 
@@ -114,19 +114,19 @@ Elements for vendors:
 |-
 | <code>AddressLine1</code>
 | string
-| Address Line1
+| AddressLine1
 |-
 | <code>AddressLine2</code>
 | string
-| Address Line2
+| AddressLine2
 |-
 | <code>AddressLine3</code>
 | string
-| Address Line3
+| AddressLine3
 |-
 | <code>AddressLine4</code>
 | string
-| Address Line4
+| AddressLine4
 |-
 | <code>City</code>
 | string
@@ -134,11 +134,11 @@ Elements for vendors:
 |-
 | <code>Region</code>
 | string
-| Region/State/Province
+| Region
 |-
 | <code>PostalCode</code>
 | string
-| Postal Code
+| PostalCode
 |-
 | <code>Country</code>
 | string
@@ -146,13 +146,13 @@ Elements for vendors:
 |-
 | <code>AttentionTo</code>
 | string
-| Attention To
+| AttentionTo
 |-
 |}
 
 <h1> Available API Interactions </h1>
 
-<h2> GET all vendors </h2>
+<h2> Get all vendors </h2>
 The API interaction is used to get list of all the vendors from an Accounting System.
 
 '''Request'''
@@ -166,14 +166,14 @@ The API interaction is used to get list of all the vendors from an Accounting Sy
  HTTP/1.1 200 OK
   
   {
-    "vendors":
+    "Vendors":
      { 
       "VendorId": "1",
       "FirstName": "John",
       "MiddleName": "N",
       "LastName": "Williams",
       "CompanyName": "ABC Pvt Ltd",
-      "IsActive": "true",
+      "IsActive": true,
       "Phones": [
         {
         "PhoneType": "PrimaryPhone",
@@ -208,7 +208,7 @@ The API interaction is used to get list of all the vendors from an Accounting Sy
         "AttentionTo": "Andrea",
         }  
       ],
-      "Balance": "5000.51",
+      "Balance": 5000.51,
       "TaxId": "99-5688293",
       "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
@@ -217,11 +217,11 @@ The API interaction is used to get list of all the vendors from an Accounting Sy
     }
   }
 
-<h2> GET a vendor </h2>
-The API interaction is used to get a vendor by a unique identifier from an Accounting System. The unique identifier can be either VendorId field or EmailAddress field.
+<h2> Get a vendor by id </h2>
+The API interaction is used to get a vendor by VendorId field from an Accounting System. 
 
 '''Request'''
- GET api.connect.webgility.com/v1/vendors/{id}
+ GET api.connect.webgility.com/v1/vendors/{VendorId}
 
 '''Request data'''
  (empty) 
@@ -231,14 +231,14 @@ The API interaction is used to get a vendor by a unique identifier from an Accou
  HTTP/1.1 200 OK
   
   {
-    "vendor":
+    "Vendor":
      { 
       "VendorId": "21",
       "FirstName": "John",
       "MiddleName": "N",
       "LastName": "Williams",
       "CompanyName": "ABC Pvt Ltd",
-      "IsActive": "true",
+      "IsActive": true,
       "Phones": [
         {
         "PhoneType": "PrimaryPhone",
@@ -273,7 +273,7 @@ The API interaction is used to get a vendor by a unique identifier from an Accou
         "AttentionTo": "Andrea",
         }  
       ],
-      "Balance": "5000.51",
+      "Balance": 5000.51,
       "TaxId": "99-5688293",
       "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
@@ -282,7 +282,7 @@ The API interaction is used to get a vendor by a unique identifier from an Accou
     }
   }
 
-<h2> COUNT vendors </h2>
+<h2> Count vendors </h2>
 The API interaction is used to get the count of all vendors in an Accounting System.
 
 '''Request'''
@@ -296,5 +296,5 @@ The API interaction is used to get the count of all vendors in an Accounting Sys
  HTTP/1.1 200 OK
   
   {
-    "count": "57"
+    "count": 57
   }
