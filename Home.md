@@ -10,11 +10,13 @@ The Connect REST APIs provide access to resources (data entities) via URI paths.
 
 Read the documentation for individual objects made available in the API:
 
-[API Documentation: Objects: customers](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
-[API Documentation: Objects: products](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-customers)<BR />
-[API Documentation: Objects: accounts](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-accounts)<BR />
-[API Documentation: Objects: orders DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Order-DRAFT)<BR />
-[API Documentation: Objects: invoices DRAFT](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice-DRAFT)<BR />
-API Documentation: Objects: salesreceipts (coming soon)
+[API Documentation: Object: Accounts](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Accounts)<BR />
+[API Documentation: Object: Customers](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Customers)<BR />
+[API Documentation: Object: Invoices](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice)<BR />
+[API Documentation: Object: ManualJournals](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-ManualJournals)<BR />
+[API Documentation: Object: Orders](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Orders)<BR />
+[API Documentation: Object: Products](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Products)<BR />
+[API Documentation: Object: Vendors](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-
+Object:-Vendors)<BR />
 
 More objects coming soon.
