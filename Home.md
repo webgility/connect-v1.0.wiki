@@ -10,13 +10,4 @@ The Connect REST APIs provide access to resources (data entities) via URI paths.
 
 Read the documentation for individual objects made available in the API:
 
-[API Documentation: Object: Accounts](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Accounts)<BR />
-[API Documentation: Object: Customers](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Customers)<BR />
-[API Documentation: Object: Invoices](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Invoice)<BR />
-[API Documentation: Object: ManualJournals](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-ManualJournals)<BR />
-[API Documentation: Object: Orders](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Objects:-Orders)<BR />
-[API Documentation: Object: Products](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Products)<BR />
-[API Documentation: Object: Vendors](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-
-Object:-Vendors)<BR />
-
 More objects coming soon.
