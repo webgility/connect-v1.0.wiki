@@ -151,6 +151,28 @@ Valid values: Exclusive, Inclusive, NoTax
 |-
 |} 
 
+<br/>The <code>Customer</code> field: <code>Customer</code> gives the customer details and has following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>CustomerId</code>
+| string
+| Identifier for customer
+|-
+| <code>Name</code>
+| string
+| Customer name
+|-
+| <code>EmailAddress</code>
+| string
+| Email address for the customer
+|-
+|}
+
 <br/>The <code>InvoiceLines</code> field: <code>InvoiceLines</code> lists all the line items for the invoice.  It is an array of line items, each with the following properties:
 <br/>
 {| class="wikitable"
