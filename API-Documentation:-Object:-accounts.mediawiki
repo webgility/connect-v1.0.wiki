@@ -1,10 +1,10 @@
 <h3>Object name</h3> 
- accounts
+ Accounts
 
 <h3>Object Description</h3>
-An account is a component of a Chart Of Accounts, and is part of a Ledger. Used to record a total monetary amount allocated against a specific use. 
+An account is a component of a Chart Of Accounts, and is part of a Ledger. Used to record a total monetary amount allocated against a specific use. Accounts are one of five basic types: asset, liability, revenue (income), expenses, or equity.
 
-Elements for accounts:
+The provided response fields are:
 
 {| class="wikitable"
 |-
@@ -42,7 +42,7 @@ Elements for accounts:
 |-
 | <code>TaxType</code>
 | string
-| Valid values: INPUT, OUTPUT, NONE, GSTONIMPORTS. Only for Xero.
+| Valid values: INPUT, OUTPUT, NONE, GSTONIMPORTS
 |-
 | <code>IsActive</code>
 | boolean
@@ -68,7 +68,7 @@ Elements for accounts:
 
 <h1> Available API Interactions </h1>
 
-<h2> GET all Accounts </h2>
+<h2> Get all accounts </h2>
 The API interaction is used to get list of all the accounts from an Accounting System.
 
 '''Request'''
@@ -82,7 +82,7 @@ The API interaction is used to get list of all the accounts from an Accounting S
  HTTP/1.1 200 OK
   
   {
-    "accounts":
+    "Accounts":
      { 
       "AccountId": "55",
       "Name": "Test QBO account",
@@ -91,7 +91,7 @@ The API interaction is used to get list of all the accounts from an Accounting S
       "Type": "Cost of Goods Sold",
       "SubType": "OtherCostsOfServiceCos",
       "Description": "Expenses for the goods sold",
-      "IsActive": "true",
+      "IsActive": true,
       "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
       "CreatedAt": "2009-05-14T01:44:26.747",
@@ -99,12 +99,12 @@ The API interaction is used to get list of all the accounts from an Accounting S
       }
   }
 
-<h2> GET an account by id </h2>
+<h2> Get an account by id </h2>
 
-The API interaction is used to get an account by AccountId from the Accounting System. 
+The API interaction is used to get an account by AccountCode from an Accounting System. 
 
 '''Request'''
- GET api.connect.webgility.com/v1/accounts/{AccountId}
+ GET api.connect.webgility.com/v1/accounts/{AccountCode}
 
 '''Request data'''
  (empty) 
@@ -114,7 +114,7 @@ The API interaction is used to get an account by AccountId from the Accounting S
  HTTP/1.1 200 OK
   
   {
-    "account":
+    "Account":
      { 
       "AccountId": "55",
       "Name": "Test QBO account",
@@ -123,7 +123,7 @@ The API interaction is used to get an account by AccountId from the Accounting S
       "Type": "Cost of Goods Sold",
       "SubType": "OtherCostsOfServiceCos",
       "Description": "Expenses for the goods sold",
-      "IsActive": "true",
+      "IsActive": true,
       "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
       "CreatedAt": "2009-05-14T01:44:26.747",
@@ -131,7 +131,7 @@ The API interaction is used to get an account by AccountId from the Accounting S
       }
   }
 
-<h2> COUNT accounts </h2>
+<h2> Count accounts </h2>
 The API interaction is used to get the count of all accounts in an Accounting System.
 
 '''Request'''
@@ -145,6 +145,6 @@ The API interaction is used to get the count of all accounts in an Accounting Sy
  HTTP/1.1 200 OK
   
   {
-    "count": "201"
+    "count": 201
   }
 
