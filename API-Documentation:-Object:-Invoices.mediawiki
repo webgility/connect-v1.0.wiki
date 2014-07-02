@@ -1,700 +1,457 @@
 <h3>Object name</h3> 
- invoice
+ Invoices
 
 <h3>Object Description</h3>
 An Invoice is a commercial document that is issued by a seller to a buyer specifying the quantity, amount and cost of products or services rendered.
 
-<h2> Available API Interactions </h2>
-
-<h3> Get Invoices </h3>
-The API interaction is used to get the details of all invoices from the Accounting Software.
-
-<b>Request</b><br>
- GET connect.webgility.com/api/alpha/invoice
-
-<b>Request Format</b><br>
-There are no Request parameters needed for Invoice API as it retrieves the entire list of existing customers from the Accounting System.
-
-<b>Response Format</b><br>
+The provided response fields are:
 
 {| class="wikitable"
 |-
-| Field
+| Field Name
 | Type
 | Description
 |-
-| width="200pt"| StatusCode
-| width="70pt"| String
-| width="320pt"| Response code from API call
+| <code>InvoiceId</code>
+| string
+| Invoice identifier
 |-
-| StatusMessage
-| String
-| Response message for API call
+| <code>InvoiceNumber</code>
+| string
+| Invoice number
 |-
-| Result
-| String
-| Root node for the Invoice
+| <code>InvoiceDate</code>
+| datetime
+| Date of the invoice
 |-
-| InvoiceNumber
-| String
-| Invoice Number as assigned in Accounting system
-|-
-| DueDate
-| Date
+| <code>DueDate</code>
+| datetime
 | Due Date for the Invoice
 |-
-| InvoiceType
-| String
-| Type of Invoice
+| <code>Reference</code>
+| string
+| An additional reference number
+|-
+| <code>PrivateNote </code>
+| string
+| Internal note about the transaction
+|-
+| <code>CustomerMemo</code>
+| string
+| Message visible to customer
+|-
+| <code>AmountDue</code>
+| double
+| Amount remaining to be paid
+|-
+| <code>AmountPaid</code>
+| double
+| Sum of payments received
+|-
+| <code>AmountCredited</code>
+| double
+| Sum of credits applied
+|-
+| <code>AmountDeposited</code>
+| double
+| Deposit amount. QB Only.
+|-
+| <code>Status</code>
+| string
+| DRAFT, SUBMITTED, DELETED, AUTHORISED, PAID, VOIDED
+|-
+| <code>Customer</code>
+| reference type
+| Customer details. See below for the layout of a customer.
+|-
+| <code>Addresses</code>
+| reference type
+| Addresses for the customer. See below for the layout of an address.
+|-
+| <code>Phones</code>
+| reference type
+| Phone numbers for the customer. See below for the layout of a phone number.
+|-
+| <code>LineAmountTypes</code>
+| string
+| Indicates whether line items include tax or not. 
+Valid values: Exclusive, Inclusive, NoTax
+|-
+| <code>InvoiceLines</code>
+| reference type
+| Line items in the invoice. See below for the layout of an invoice line.
+|-
+| <code>DiscountTotal</code>
+| double
+| Discount applied to entire Invoice. QB Only.
+|-
+| <code>DiscountAccount</code>
+| string
+| Discount AccountId for the Invoice. QB Only.
+|-
+| <code>DiscountAccountName</code>
+| string
+| Discount AccountName for the Invoice. QB Only.
+|-
+| <code>DiscountTaxCode</code>
+| string
+| TaxCode for discount item. QB Only
+|-
+| <code>Payments</code>
+| reference type
+| Payment details for the invoice. See below for the layout of payments.
+|-
+| <code>Credits</code>
+| reference type
+| Credit details for the invoice. See below for the layout of credits.
+|-
+| <code>SubTotal</code>
+| double
+| Total of invoice excluding taxes
+|-
+| <code>TotalTax</code>
+| double
+| Total tax on invoice
+|-
+| <code>Total</code>
+| double
+| Total of Invoice tax inclusive (i.e. SubTotal + TotalTax)
+|-
+| <code>ShippingMethod</code>
+| string
+| Shipping Method. QB Only
+|-
+| <code>ShippingDate</code>
+| datetime
+| ShippingDate. QB Only
+|-
+| <code>ShippingTrackingNumber</code>
+| string
+| Shipping Tracking Number. QB Only
+|-
+| <code>DepositToAccount</code>
+| string
+| Account to which deposit is made. QB Only
 |-
-| InvoiceID
-| String
-| Unique ID associated with Invoice
+| <code>QBSyncToken</code>
+| integer
+| Version number of the entity.  Required for the update operation.
 |-
-| TxnDate
-| Date
-| Date of transaction
+| <code>ResponseAt</code>
+| datetime
+| UTC timestamp when the response is sent by the server
 |-
-| CurrencyRef
-| String
-| Root node for the Currency
+| <code>CreatedAt</code>
+| datetime
+| UTC timestamp of created date of invoice
 |-
-| CurrencyRef/ value
-| String
-| Currency Code for the Invoice
-|-
-| CurrencyRef/ name
-| String
-| Currency Name for the Invoice
-|-
-| InvoiceReference
-| String
-| Reference note for the Invoice
-|-
-| PrivateNote
-| String
-| Private note for the Invoice
-|-
-| CustomerMemo
-| String
-| Customer Memo for the Invoice
-|-
-| BrandingThemeID
-| String
-| ID associated with the Branding theme of Invoice
-|-
-| InvoiceStatus
-| String
-| Whether Invoice is draft or awaiting approval or awaiting payment or paid or deleted
-|-
-| TaxType
-| String
-| Whether tax is Inclusive or Exclusive or No tax
-|-
-| CurrencyRate
-| String
-| Currency rate applicable to Invoice
-|-
-| HasAttachmments
-| Boolean
-| Whether Invoice has any attachments
-|-
-| CreditNotes
-| String
-| Root note for all Credit notes
-|-
-| CreditNotes/ CreditNote
-| String
-| Root node for each Credit note
-|-
-| CreditNotes/ CreditNote/ Date
-| Date
-| Date for the creditnote
-|-
-| CreditNotes/ CreditNote/ Total
-| String
-| Total for the credit note
-|-
-| CreditNotes/ CreditNote/ CreditNoteID
-| String
-| ID associated with the credit note
-|-
-| CreditNotes/ CreditNote/ CreditNoteNumber
-| String
-| Credit code number
-|-
-| CreditNotes/ CreditNote/ AppliedAmount
-| String
-| Applied amount for the credit note
-|-
-| SentToContact
-| Boolean
-| Whether invoice is sent to the contact or not
-|-
-| HasErrors
-| Boolean
-| Whether there are any errors or not
-|-
-| IsDiscounted
-| Boolean
-| Whether invoice is discounted or not
-|-
-| LinkedTxn
-| String
-| Root node for linked transactions
-|-
-| LinkedTxn/ TxnID
-| String
-| Transaction ID for linked transactions
-|-
-| LinkedTxn/ TxnType
-| String
-| Transaction Type for linked transactions
-|-
-| SalesTermRef
-| String
-| Root node for the Sales terms reference
-|-
-| SalesTermRef/ value
-| String
-| Value linked with the Sales terms reference
-|-
-| ShipMethodRef
-| String
-| Root node for the Shipping method reference
-|-
-| ShipMethodRef/ value
-| String
-| Value linked with the shipping method used
-|-
-| ShipMethodRef/ name
-| String
-| Name of the shipping method used
-|-
-| ShipDate
-| Date
-| Rate of shipping
-|-
-| TrackingNum
-| String
-| Tracking number of Invoice
-|-
-| PrintStatus
-| String
-| Status set for printing of Invoice
-|-
-| EmailStatus
-| String
-| Status set for emailing Invoice
-|-
-| Contact
-| String
-| Root node for the contact to whom Invoice is sent
-|-
-| Contact/ ContactID
-| String
-| Contact ID
-|-
-| Contact/ Name
-| String
-| Name of the contact to whom Invoice is sent
-|-
-| Contact/ EmailAddress
-| String
-| Email Address of the contact to whom Invoice is sent
-|-
-| ContactOtherDetails
-| String
-| Root node for Other details of the contact to whom Invoice is sent
-|-
-| ContactOtherDetails/ ContactStatus
-| String
-| Contact status
-|-
-| ContactOtherDetails/ FirstName
-| String
-| First name of the contact
-|-
-| ContactOtherDetails/ LastName
-| String
-| Last name of the contact
-|-
-| ContactOtherDetails/ BankAccountDetails
-| String
-| Bank Account details of the contact
-|-
-| ContactOtherDetails/ LastUpdated
-| String
-| Date & Time for last update of the contact
-|-
-| ContactOtherDetails/ IsSupplier
-| Boolean
-| Is contact a supplier or not
-|-
-| ContactOtherDetails/ IsCustomer
-| Boolean
-| Is contact a customer or not
-|-
-| ContactOtherDetails/ DefaultCurrency
-| String
-| Default currency for the transaction
-|-
-| ContactGroups
-| String
-| The root node of groups to which contact belongs
-|-
-| ContactGroups/ ContactGroupID
-| String
-| Id for the contact group
-|-
-| ContactGroups/ Name
-| String
-| Name of the group to which contact belongs
-|-
-| ContactGroups/ Status
-| String
-| Status of the group to which contact belongs
-|-
-| ContactGroups/ Contacts
-| String
-| Contacts 
-|-
-| ContactPersons
-| String
-| Contact Persons
-|-
-| Addresses
-| String
-| Root node for the Address
-|-
-| Addresses/ id
-| String
-| Unique ID associated with the Address
-|-
-| Addresses/ AddressType
-| String
-| Type of Address
-|-
-| Addresses/ Line1
-| String
-| Line 1 of the Address
-|-
-| Addresses/ Line2
-| String
-| Line 2 of the Address
-|-
-| Addresses/ Line3
-| String
-| Line 3 of the Address
-|-
-| Addresses/ Line4
-| String
-| Line 4 of the Address
-|-
-| Addresses/ Line5
-| String
-| Line 5 of the Address
-|-
-| Addresses/ City
-| String
-| City
-|-
-| Addresses/ Country
-| String
-| Country
-|-
-| Addresses/ Region
-| String
-| Region or State
-|-
-| Addresses/ PostalCode
-| String
-| Postal Code
-|-
-| Addresses/ Latitude
-| String
-| Latitude details
-|-
-| Addresses/ Longitude
-| String
-| Longitude details
-|-
-| Phones
-| String
-| Root node for the Phone number of contact
-|-
-| Phones/ PhoneNumber
-| String
-| Primary phone number
-|-
-| Phones/ Fax
-| String
-| Fax number
-|-
-| Phones/ Mobile
-| String
-| Mobile number
-|-
-| Phones/ DirectDial
-| String
-| Direct Dial number
-|-
-| Phones/ Others
-| String
-| Other phone numbers
-|-
-| LineItems
-| String
-| Root node for the Line items
-|-
-| LineItems/ Id
-| String
-| Unique ID linked with the line item
-|-
-| LineItems/ LineNum
-| String
-| Line number for the item (in case of QuickBooks)
-|-
-| LineItems/ DetailType
-| String
-| Type of line item
-|-
-| LineItems/ SalesItemLineDetail
-| String
-| Root node for the Sales line items
-|-
-| LineItems/ SalesItemLineDetail/ ItemName
-| String
-| Name of the sales item
-|-
-| LineItems/ SalesItemLineDetail/ Description
-| String
-| Description for the sales item
-|-
-| LineItems/ SalesItemLineDetail/ UnitPrice
-| String
-| Unit price for the sales item
-|-
-| LineItems/ SalesItemLineDetail/ Quantity
-| Integer
-| Quantity for the sales item
-|-
-| LineItems/ SalesItemLineDetail/ TaxType
-| String
-| Type of tax for the sales item
-|-
-| LineItems/ SalesItemLineDetail/ TaxAmount
-| String
-| Tax amount charged on the sales item
-|-
-| LineItems/ SalesItemLineDetail/ LineAmount
-| String
-| Total amount charged for the sales item
-|-
-| LineItems/ SalesItemLineDetail/ AccountCode
-| String
-| Account code linked for the sales item
-|-
-| LineItems/ SalesItemLineDetail/ Tracking
-| String
-| Root node for Tracking category
-|-
-| LineItems/ SalesItemLineDetail/ Tracking/ name
-| String
-| Name of the tracking category
-|-
-| LineItems/ SalesItemLineDetail/ Tracking/ Option
-| String
-| Tracking option assigned to the sales item
-|-
-| LineItems/ SalesItemLineDetail/ Tracking/ TrackingCategoryID
-| String
-| Tracking category ID for the sales item
-|-
-| LineItems/ SalesItemLineDetail/ DiscountRate
-| String
-| Discount % rate assigned to the sales item
-|-
-| LineItems/ SalesItemLineDetail/ ValidationErrors
-| String
-| Validation errors for the sales item
-|-
-| TransactionTaxDetail
-| String
-| Root node for the Transaction Tax Detail
-|-
-| TransactionTaxDetail/ TaxLine
-| String
-| Root node for the Tax charged
-|-
-| TransactionTaxDetail/ TaxLine/ Amount
-| String
-| Amount of tax charged
-|-
-| TransactionTaxDetail/ TaxLine/ DetailType
-| String
-| Detail type for tax 
-|-
-| TransactionTaxDetail/ TaxLine/ TaxLineDetail
-| String
-| Root node for the Tax details
-|-
-| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ TaxRateRef 
-| String
-| Root node for the Tax rate ref 
-|-
-| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ TaxRateRef/ value
-| String
-| Value for the Tax rate ref
-|-
-| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ PercentBased
-| Boolean
-| Is tax percent based
-|-
-| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ TaxPercent
-| String
-| Percentage for tax charged
-|-
-| TransactionTaxDetail/ TaxLine/ TaxLineDetail/ NetAmountTaxable
-| String
-| Total amount of taxes charged
-|-
-| SubTotal
-| String
-| Subtotal for the invoice
-|-
-| Discount
-| String
-| Root node for the Discount details
-|-
-| Discount/ Amount
-| String
-| Discount Amount for the Invoice
-|-
-| Discount/ PercentBased
-| Boolean
-| Is Discount percent based or not
-|-
-| Discount/ DiscountPercent
-| String
-| Discount percentage
-|-
-| Discount/ DiscountAccountRef
-| String
-| Root node for Discount Account Ref
-|-
-| Discount/ DiscountAccountRef/ value
-| String
-| Value for the discount account
-|-
-| Discount/ DiscountAccountRef/ name
-| String
-| Name for the discount account
-|-
-| ShippingCharges
-| String
-| Total Shipping charges
-|-
-| TotalTax
-| String
-| Total tax amount
-|-
-| TotalAmount
-| String
-| Total amount charged in the invoice
-|-
-| ApplyTaxAfterDiscount
-| Boolean
-| Is tax applied after discount or not
-|-
-| AllowIPNPayment
-| Boolean
-| Is IPN payment allowed
-|-
-| AllowOnlinePayment
-| Boolean
-| Is online payment allowed
-|-
-| AllowOnlineCreditCardPayment
-| Boolean
-| Is credit card payment allowed
-|-
-| AllowOnlineACHPayment
-| Boolean
-| Is Online ACH Payment allowed
-|-
-| Payments
-| String
-| Root node for the Payments made for the invoice
-|-
-| Payments/ PaymentID
-| String
-| Payment ID
-|-
-| Payments/ Date
-| String
-| Date of payment
-|-
-| Payments/ Amount
-| String
-| Amount of payment done
-|-
-| Payments/ Reference
-| String
-| Payment reference
-|-
-| Payments/ CurrencyRate
-| String
-| Currency rate while making payment
-|-
-| Payments/ HasAccount
-| Boolean
-| Is there any payment account
-|-
-| Payments/ HasValidationErrors
-| Boolean
-| Is there any validation errors
-|-
-| BalanceDue
-| String
-| Balance due for the invoice
-|-
-| ExpectedPaymentDate
-| Date
-| Expected date for the payment
-|-
-| FullyPaidOnDate
-| Date
-| Date of full payment
-|-
-| PaymentMethodRef
-| String
-| Root node for the Payment method used
-|-
-| PaymentMethodRef/ value
-| String
-| Value assigned to payment method
-|-
-| PaymentMethodRef/ name
-| String
-| Name of payment method used
-|-
-| DepositToAccountRef
-| String
-| Root node for the Deposit account
-|-
-| DepositToAccountRef/ value
-| String
-| Value assigned to the Deposit account
-|-
-| DepositToAccountRef/ name
-| String
-| Name of the Deposit account
-|-
-| Result/ Domain
-| String
-| Name of the Accounting Software 
-|-
-| Result/ SyncToken
-| String
-| Token representing number of operations performed on the entity
-|-
-| Result/ MetaData
-| String
-| Root node for Metadata
-|-
-| Result/ MetaData/ CreateTime
-| Date
-| Date and Time of creation of account in Accounting system (Format: yyyy-mm-ddThh:mm:ssTimezone)
-|-
-| Result/ MetaData/ LastUpdatedTime
-| Date
-| Date and Time of last update for account in Accounting system(Format: yyyy-mm-ddThh:mm:ssTimezone)
+| <code>UpdatedAt</code>
+| datetime
+| UTC timestamp of last update to invoice
 |-
 |} 
 
-<b>Sample Response</b><br>
- {
-  "StatusCode": "0",
-  "StatusMessage": "1 QuickBooks Invoice(s) are downloaded successfully",
-  "Result": {
-    { "InvoiceNumber": "1011",
-      "DueDate": "2014-03-12T00:00:00",
-      "InvoiceType": "Invoice",
-      "InvoiceID": "11",
-      "TxnDate": "2014-03-12T00:00:00",
-      "PrivateNote": "03/12/14 18:37 Order posted to Xero Company File as  Invoice-Awaiting Approval",
-      "LinkedTxn": [],
-      "SalesTermRef": {
-        "Value": "1"
+<br/>The <code>InvoiceLines</code> field: <code>InvoiceLines</code> lists all the line items for the invoice.  It is an array of line items, each with the following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>Id</code>
+| string
+| Identifier for invoice line
+|-
+| <code>Description</code>
+| string
+| Free form text description of Invoice line
+|-
+| <code>UnitPrice</code>
+| double
+| Line item unit amount. 
+|-
+| <code>Quantity</code>
+| integer
+| Line item quantity
+|-
+| <code>ItemId</code>
+| string
+| Item identifier
+|-
+| <code>ItemName</code>
+| string
+| Item name identifier
+|-
+| <code>ItemCode</code>
+| string
+| User defined item code (max length = 30). Only for Xero
+|-
+| <code>AccountCode</code>
+| string
+| Sales Account code to be used for item
+|-
+| <code>TaxAmount</code>
+| double
+| Total tax on an invoice line
+|-
+| <code>TaxType</code>
+| string
+| Tax type for the  journal line. Valid values = INPUT, OUTPUT, NONE, GSTONIMPORTS        
+|-
+| <code>LineAmount</code>
+| double
+| LineAmount = Quantity * Unit Amount * ((100 – DiscountRate)/100)
+|-
+| <code>DiscountRate</code>
+| string
+| Percentage discount being applied to a line item
+|-
+|}
+
+<br/>The <code>Addresses</code> field: <code>Addresses</code> gives the details of addresses for the customer. It is an array of addresses, each with the following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>AddressType</code>
+| string
+| AddressType
+|-
+| <code>AddressLine1</code>
+| string
+| AddressLine1
+|-
+| <code>AddressLine2</code>
+| string
+| AddressLine2
+|-
+| <code>AddressLine3</code>
+| string
+| AddressLine3
+|-
+| <code>AddressLine4</code>
+| string
+| AddressLine4
+|-
+| <code>City</code>
+| string
+| City
+|-
+| <code>Region</code>
+| string
+| Region
+|-
+| <code>PostalCode</code>
+| string
+| PostalCode
+|-
+| <code>Country</code>
+| string
+| Country
+|-
+|}
+
+<br/>The <code>Phones</code> field: <code>Phones</code> lists all the phone numbers for the customer. It is an array of phone numbers, each with the following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>PhoneType</code>
+| string
+| Type of Phone number. Possible values = PrimaryPhone, Default, DDI, AlternatePhone, Fax, Mobile
+|-
+| <code>FullPhoneNumber</code>
+| string
+| Complete phone number 
+|-
+|}
+
+<br/>The <code>Payments</code> field: <code>Payments</code> gives details of payments made for the invoice and has following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>PaymentId</code>
+| string
+| ID of transaction to which payment is being made
+|-
+| <code>PaymentDate</code>
+| datetime
+| Date the payment is being made. Only for Xero
+|-
+| <code>PaymentAmount</code>
+| double
+| The amount of the payment. Must be less than or equal to the outstanding amount owing on the invoice. Only for Xero
+|-
+|}
+
+<br/>The <code>Credits</code> field: <code>Credits</code> gives details of credits that have been applied to the invoice and has following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>CreditId</code>
+| string
+| Credit ID
+|-
+| <code>CreditDate</code>
+| datetime
+| The date the credit note is created. Only for Xero
+|-
+| <code>CreditAmount</code>
+| double
+| Credit amount. Only for Xero
+|-
+|}
+
+<h2> Available API Interactions </h2>
+
+<h3> Get all invoices </h3>
+The API interaction is used to get the details of all invoices from an Accounting System.
+
+<b>Request</b><br>
+ GET api.connect.webgility.com/v1/invoices
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+   
+  {
+   "Invoices": [
+     {
+      "InvoiceId": "3047f972-b6d9-485d-adbc-adcb3a8ebeb4",
+      "InvoiceNumber": "INV-0001",
+      "InvoiceDate": "2013-05-17T12:00:00Z",
+      "DueDate": "2013-05-27T12:00:00Z",
+      "Reference": "RPT400-1",
+      "AmountDue": 0,
+      "AmountPaid": 500,
+      "AmountCredited": 0,
+      "AmountDeposited": 0,
+      "Status": "PAID",
+      "Customer": {
+        "CustomerId": "181edd84-d098-4468-95cd-e3ac74bc22c5",
+        "Name": "Ridgeway University"
       },
-      "ShipDate": "2014-03-12T00:00:00",
-      "TrackingNum": "420940869405501699320017922220",
-      "PrintStatus": "NotSet",
-      "EmailStatus": "NotSet",
-      "Contact": {
-        "ContactID": "2",
-        "Name": "Preeti H",
-        "EmailAddress": "preetih@webgility.com"
-      },
-      "Addresses": {
-        { "id": "28",
-          "AddressType": "BillingAddress",
-          "Line1": "Preeti H",
-          "Line2": "Webgility",
-          "Line3": "2703 Town Center Lane",
-          "City": "Sunnyvale",
-          "Country": "United States",
-          "Region": "CA",
-          "PostalCode": "94086",
-          "Latitude": "37.374846",
-          "Longitude": "-122.030573"
-        },
-        { "id": "29",
-          "AddressType": "ShippingAddress",
-          "Line1": "Preeti H",
-          "Line2": "Webgility",
-          "Line3": "2703 Town Center Lane",
-          "City": "Sunnyvale",
-          "Country": "United States",
-          "Region": "CA",
-          "PostalCode": "94086",
-          "Latitude": "37.374846",
-          "Longitude": "-122.030573"
+      "LineAmountTypes": "Inclusive",
+      "InvoiceLines": [
+        {
+          "Description": "Retainer for consulting work",
+          "UnitPrice": 500,
+          "Quantity": "1",
+          "AccountCode": "400",
+          "TaxAmount": 42.33,
+          "TaxType": "OUTPUT",
+          "LineAmount": 500,
+          "DiscountRate": 0
         }
-      },
-      "LineItems": {       
-        {   "id": "1",
-            "LineNum": "1",
-            "DetailType": "SalesItemLineDetail",
-            "SalesItemLineDetail": {
-            "ItemName": "1004W",
-            "Description": "1004W",
-            "UnitPrice": "45",
-            "Quantity": "2",
-            "TaxType": "NON",
-            "LineAmount": "90"
-          }
+      ],
+      "Payments": [
+        {
+          "PaymentId": "5945d408-4f5c-433c-a506-57f753a3b2d1",
+          "PaymentDate": "2013-05-27T12:00:00Z",
+          "PaymentAmount": 500
         }
-      },
-      "SubTotal": "90",
-      "TotalAmount": "90",
-      "ApplyTaxAfterDiscount": false,
-      "AllowOnlinePayment": false,
-      "AllowOnlineCreditCardPayment": false,
-      "AllowOnlineACHPayment": false,
-      "Payments": {
-        {"Amount":"0",
-         "CurrencyRate":0
-        }
-      },      
-      "BalanceDue": "90",
-      "Domain": "QBO",
-      "SyncToken": "0",
-      "MetaData": {
-       "CreateTime": "2014-04-05T03:34:43",
-       "LastUpdatedTime": "2014-04-05T03:34:43"
-      }
+      ],
+      "Credits": [],
+      "SubTotal": 457.67,
+      "TotalTax": 42.33,
+      "Total": 500,
+      "ResponseAt": "2014-07-02T17:33:39.228Z",
+      "UpdatedAt": "2011-09-20T07:53:31.75Z"
     }
- }
-}
+   ]
+  }
+
+<h2> Get an invoice by id </h2>
+The API interaction is used to get an invoice by InvoiceId field from an Accounting System. 
+
+'''Request'''
+ GET api.connect.webgility.com/v1/invoices/{InvoiceId}
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+   "Invoice": [
+     {
+      "InvoiceId": "3047f972-b6d9-485d-adbc-adcb3a8ebeb4",
+      "InvoiceNumber": "INV-0001",
+      "InvoiceDate": "2013-05-17T12:00:00Z",
+      "DueDate": "2013-05-27T12:00:00Z",
+      "Reference": "RPT400-1",
+      "AmountDue": 0,
+      "AmountPaid": 500,
+      "AmountCredited": 0,
+      "AmountDeposited": 0,
+      "Status": "PAID",
+      "Customer": {
+        "CustomerId": "181edd84-d098-4468-95cd-e3ac74bc22c5",
+        "Name": "Ridgeway University"
+      },
+      "LineAmountTypes": "Inclusive",
+      "InvoiceLines": [
+        {
+          "Description": "Retainer for consulting work",
+          "UnitPrice": 500,
+          "Quantity": "1",
+          "AccountCode": "400",
+          "TaxAmount": 42.33,
+          "TaxType": "OUTPUT",
+          "LineAmount": 500,
+          "DiscountRate": 0
+        }
+      ],
+      "Payments": [
+        {
+          "PaymentId": "5945d408-4f5c-433c-a506-57f753a3b2d1",
+          "PaymentDate": "2013-05-27T12:00:00Z",
+          "PaymentAmount": 500
+        }
+      ],
+      "Credits": [],
+      "SubTotal": 457.67,
+      "TotalTax": 42.33,
+      "Total": 500,
+      "ResponseAt": "2014-07-02T17:33:39.228Z",
+      "UpdatedAt": "2011-09-20T07:53:31.75Z"
+    }
+   ]
+  }
+
+<h2> Count invoices </h2>
+The API interaction is used to get the count of all invoices in an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/invoices/count
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "count": 95
+  }
