@@ -358,7 +358,7 @@ Valid values: Exclusive, Inclusive, NoTax
 <h2> Available API Interactions </h2>
 
 <h3> Get all invoices </h3>
-The API interaction is used to get the details of all invoices from an Accounting System.
+The API interaction is used to get the details of all invoices from an Accounting System. Paging will be available soon.
 
 <b>Request</b><br>
  GET api.connect.webgility.com/v1/invoices
