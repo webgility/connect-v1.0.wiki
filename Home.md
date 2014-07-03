@@ -8,7 +8,7 @@ The Connect REST APIs provide access to resources (data entities) via URI paths.
 
 ***
 
-Read the documentation for individual objects made available in the API (Beta Phase):
+Read the documentation for individual objects made available in the API (Beta):
 <BR />
 [API Documentation: Object: Accounts](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Accounts)<BR />
 [API Documentation: Object: Customers](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Customers)<BR />
