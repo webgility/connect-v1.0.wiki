@@ -19,6 +19,7 @@
 <h3>Object Description</h3>
 Vendors is a collection of people and/or organizations that sell goods or services to any business.
 
+<h3>Response Format</h3>
 The provided response fields are:
 
 {| class="wikitable"
