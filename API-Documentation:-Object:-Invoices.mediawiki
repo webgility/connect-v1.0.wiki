@@ -1,6 +1,21 @@
 <h3>Object name</h3> 
  Invoices
 
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/invoices
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Allows you to retrieve any invoices
+|-
+|}
+
 <h3>Object Description</h3>
 An Invoice is a commercial document that is issued by a seller to a buyer specifying the quantity, amount and cost of products or services rendered.
 
