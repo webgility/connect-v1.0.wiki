@@ -241,7 +241,7 @@ Valid values: Exclusive, Inclusive, NoTax
 |-
 | <code>AddressType</code>
 | string
-| AddressType
+| AddressType <br/> Valid values: POBOX, STREET, DELIVERY, Billing, Shipping
 |-
 | <code>AddressLine1</code>
 | string
