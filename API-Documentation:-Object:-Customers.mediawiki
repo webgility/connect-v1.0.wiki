@@ -1,6 +1,21 @@
 <h3>Object name</h3> 
  Customers
 
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/customers
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Allows you to retrieve any customers
+|-
+|}
+
 <h3>Object Description</h3>
 Customers is a collection of people and/or organizations that buy goods or services from any business.
 
