@@ -1,6 +1,21 @@
 <h3>Object name</h3> 
  ManualJournals
 
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/manualjournals
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Allows you to retrieve any manual journals
+|-
+|}
+
 <h3>Object Description</h3>
 
 Manual Journals is a collection of journal entries that are posted manually in an Accounting system. Each Journal Entry is a transaction in which there are at least two parts—a Debit and a Credit—called distribution lines. Each distribution line has an account from the Chart of Accounts. The total of the Debit column equals the total of the Credit column.
