@@ -22,7 +22,7 @@ The provided response fields are:
 |-
 | <code>AccountCode</code>
 | string
-| Customer defined alpha numeric account code to help in identifying the account within the chart-of-accounts and in deciding what should be posted to the account.e.g 200 or SALES (max length = 7 char)
+| Unique alpha numeric account code to help in identifying the account within the chart-of-accounts and in deciding what should be posted to the account.e.g 200 or SALES (max length = 7 char)
 |-
 | <code>Classification</code>
 | string
@@ -86,7 +86,7 @@ The API interaction is used to get list of all the accounts from an Accounting S
      { 
       "AccountId": "55",
       "Name": "Test QBO account",
-      "AccountCode": "202",
+      "AccountCode": "55",
       "Classification": "Expense",
       "Type": "Cost of Goods Sold",
       "SubType": "OtherCostsOfServiceCos",
@@ -118,7 +118,7 @@ The API interaction is used to get an account by AccountCode from an Accounting 
      { 
       "AccountId": "55",
       "Name": "Test QBO account",
-      "AccountCode": "202",
+      "AccountCode": "55",
       "Classification": "Expense",
       "Type": "Cost of Goods Sold",
       "SubType": "OtherCostsOfServiceCos",
