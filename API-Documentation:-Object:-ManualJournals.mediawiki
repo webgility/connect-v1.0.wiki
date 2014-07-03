@@ -126,7 +126,7 @@ Valid values: Exclusive, Inclusive, NoTax
 <h1> Available API Interactions </h1>
 
 <h2> Get all manual journals </h2>
-The API interaction is used to get list of all the manual journals from an Accounting System.
+The API interaction is used to get list of all the manual journals from an Accounting System. Paging will be available soon.
 
 '''Request'''
  GET api.connect.webgility.com/v1/manualjournals
