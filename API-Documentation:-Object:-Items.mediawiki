@@ -20,6 +20,7 @@
 
 Items is a collection of products and/or services that a company buys, sells, or resells. 
 
+<h3>Response Format</h3>
 The provided response fields are:
 
 {| class="wikitable"
