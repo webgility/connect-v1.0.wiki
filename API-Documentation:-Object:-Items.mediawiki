@@ -140,7 +140,7 @@ The provided response fields are:
 
 <h2> Get all items </h2>
 
-The API interaction is used to get list of all the items from an Accounting System.
+The API interaction is used to get list of all the items from an Accounting System. Paging will be available soon.
 
 '''Request'''
  GET api.connect.webgility.com/v1/items
