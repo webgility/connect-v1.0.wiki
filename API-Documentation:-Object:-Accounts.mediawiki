@@ -19,6 +19,7 @@
 <h3>Object Description</h3>
 An account is a component of a Chart Of Accounts, and is part of a Ledger. Used to record a total monetary amount allocated against a specific use. Accounts are one of five basic types: asset, liability, revenue (income), expenses, or equity.
 
+<h3>Response Format</h3>
 The provided response fields are:
 
 {| class="wikitable"
