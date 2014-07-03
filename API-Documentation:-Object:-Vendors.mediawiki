@@ -1,6 +1,21 @@
 <h3>Object name</h3> 
  Vendors
 
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/vendors
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Allows you to retrieve any vendors
+|-
+|}
+
 <h3>Object Description</h3>
 Vendors is a collection of people and/or organizations that sell goods or services to any business.
 
