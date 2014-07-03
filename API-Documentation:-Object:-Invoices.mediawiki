@@ -19,6 +19,7 @@
 <h3>Object Description</h3>
 An Invoice is a commercial document that is issued by a seller to a buyer specifying the quantity, amount and cost of products or services rendered.
 
+<h3>Response Format</h3>
 The provided response fields are:
 
 {| class="wikitable"
