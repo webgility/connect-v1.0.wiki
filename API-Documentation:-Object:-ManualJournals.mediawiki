@@ -20,6 +20,7 @@
 
 Manual Journals is a collection of journal entries that are posted manually in an Accounting system. Each Journal Entry is a transaction in which there are at least two parts—a Debit and a Credit—called distribution lines. Each distribution line has an account from the Chart of Accounts. The total of the Debit column equals the total of the Credit column.
 
+<h3>Response Format</h3>
 The provided response fields are:
 
 {| class="wikitable"
@@ -124,7 +125,7 @@ Valid values: Exclusive, Inclusive, NoTax
 
 <h1> Available API Interactions </h1>
 
-<h2> Get all journals </h2>
+<h2> Get all manual journals </h2>
 The API interaction is used to get list of all the manual journals from an Accounting System.
 
 '''Request'''
@@ -176,8 +177,8 @@ The API interaction is used to get list of all the manual journals from an Accou
     }
   }
 
-<h2> Get a journal by id </h2>
-The API interaction is used to get a journal by ManualJournalId field from an Accounting System.
+<h2> Get a manual journal by id </h2>
+The API interaction is used to get a manual journal by ManualJournalId field from an Accounting System.
 
 '''Request'''
  GET api.connect.webgility.com/v1/manualjournals/{ManualJournalId}
@@ -228,7 +229,7 @@ The API interaction is used to get a journal by ManualJournalId field from an Ac
     }
   }
 
-<h2> Count journals </h2>
+<h2> Count manual journals </h2>
 The API interaction is used to get the count of all manual journals in an Accounting System.
 
 '''Request'''
