@@ -1,6 +1,21 @@
 <h3>Object name</h3> 
  Orders
 
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/orders
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Allows you to post orders to an Accounting System 
+|-
+|}
+
 <h3>Object Description</h3>
 Orders is a collection of sale transactions of products or services from a seller to a buyer at agreed price and quantity. 
 
