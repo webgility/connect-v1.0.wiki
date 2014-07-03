@@ -110,7 +110,7 @@ The provided response fields are:
 |-
 | <code>AddressType</code>
 | string
-| AddressType <br/> Valid values: POBOX, STREET, DELIVERY, Billing, Shipping
+| AddressType <br/> Valid values: POBOX, STREET, DELIVERY, Billing
 |-
 | <code>AddressLine1</code>
 | string
