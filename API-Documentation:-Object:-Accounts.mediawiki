@@ -1,6 +1,21 @@
 <h3>Object name</h3> 
  Accounts
 
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/accounts
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Allows you to retrieve the full chart of accounts
+|-
+|}
+
 <h3>Object Description</h3>
 An account is a component of a Chart Of Accounts, and is part of a Ledger. Used to record a total monetary amount allocated against a specific use. Accounts are one of five basic types: asset, liability, revenue (income), expenses, or equity.
 
