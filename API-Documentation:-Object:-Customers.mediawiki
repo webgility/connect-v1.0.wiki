@@ -100,7 +100,7 @@ The provided response fields are:
 |-
 | <code>PhoneType</code>
 | string
-| Type of Phone number. Possible values = PrimaryPhone, Default, DDI, AlternatePhone, Fax, Mobile
+| Type of Phone number. <br/>Possible values = PrimaryPhone, Default, DDI, AlternatePhone, Fax, Mobile
 |-
 | <code>FullPhoneNumber</code>
 | string
@@ -118,7 +118,7 @@ The provided response fields are:
 |-
 | <code>AddressType</code>
 | string
-| Address Type <br/> Valid values: POBOX, STREET, DELIVERY, BILLING, SHIPPING
+| Address Type <br/> Valid values: POBOX, STREET, DELIVERY, Billing, Shipping
 |-
 | <code>AddressLine1</code>
 | string
