@@ -1,6 +1,21 @@
 <h3>Object name</h3> 
  Items
 
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/items
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Allows you to retrieve any items
+|-
+|}
+
 <h3>Object Description</h3>
 
 Items is a collection of products and/or services that a company buys, sells, or resells. 
