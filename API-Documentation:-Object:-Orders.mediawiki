@@ -9,7 +9,7 @@
 | https://api.connect.webgility.com/v1/orders
 |-
 | Methods Supported
-| GET
+| POST
 |-
 | Description
 | Allows you to post orders to an Accounting System 
