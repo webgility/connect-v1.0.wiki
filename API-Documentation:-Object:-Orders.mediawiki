@@ -142,11 +142,6 @@ Optional. Will be used in future for additional transaction options.
 | Description
 | Is Mandatory
 |-
-| <code>CustomerId</code>
-| string
-| Optional Identifier for Customer
-| No
-|-
 | <code>FirstName</code>
 | string
 | First name of customer (max length = 255)
@@ -288,11 +283,6 @@ Optional. Will be used in future for additional transaction options.
 | Description
 | Is Mandatory
 |-
-| <code>OrderItemId</code>
-| string
-| Identifier for the Item
-| Yes
-|-
 | <code>SKU</code>
 | string
 | Stock Keeping Unit - identifier for the Item
@@ -351,6 +341,10 @@ API response returns the details of accounting transaction for all the orders in
 | reference type
 | Details of items sent in POST request. See below for the layout of Items
 |-
+|<code>Customers</code>
+| reference type
+| Details of customer(s) sent in POST request. See below for the layout of Customers
+|-
 | <code>ResponseAt</code>
 | datetime
 | UTC timestamp when the response is sent by the server
@@ -388,7 +382,7 @@ API response returns the details of accounting transaction for all the orders in
 |-
 |}
 
-<br/>The <code>Items</code> field: <code>Items</code> gives details of all the transactions that are sent in POST request to Accounting System and has following properties:
+<br/>The <code>Items</code> field: <code>Items</code> gives details of all the items that are sent in POST request to Accounting System and has following properties:
 <br/>
 
 {| class="wikitable"
@@ -397,9 +391,13 @@ API response returns the details of accounting transaction for all the orders in
 | Type
 | Description
 |-
-|<code>OrderItemId</code>
+|<code>SKU</code>
 | string
-| Identifier of the item sent in POST request
+| SKU of the item sent in POST request that is a unique identifier 
+|-
+|<code>Name</code>
+| string
+| Name of the item sent in POST request
 |-
 |<code>ItemId</code>
 | integer
@@ -408,6 +406,37 @@ API response returns the details of accounting transaction for all the orders in
 |<code>ItemStatus</code>
 | string
 | MATCHED, MAPPED, CREATED
+|-
+|}
+
+<br/>The <code>Customers</code> field: <code>Customers</code> gives details of all the customers that are sent in POST request to Accounting System and has following properties:
+<br/>
+
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+|<code>CustomerId</code>
+| string
+| Identifier of the customer sent in POST request
+|-
+| <code>FirstName</code>
+| string
+| First name of customer (max length = 255)
+|-
+| <code>LastName</code>
+| string
+| Last Name of customer (max length = 255)
+|-
+| <code>CompanyName</code>
+| string
+| Name of customer organisation (max length = 500)
+|-
+| <code>CustomerStatus</code>
+| string
+| Customer status. Valid values = MATCHED, CREATED
 |-
 |}
 
@@ -430,7 +459,6 @@ The API interaction is used to post one of more orders to an Accounting System.
       "OrderDate": "2013-12-26T01:04:21.707",
       "Customer":
          {
-          "CustomerId": "2",
           "FirstName": "Dan",
           "LastName": "Scheffler",
           "CompanyName": "ABC Corp.",
@@ -466,7 +494,6 @@ The API interaction is used to post one of more orders to an Accounting System.
          },
       "OrderItems":
          {
-          "OrderItemId":"19",
           "SKU":"103095",
           "Name":"Iphone",
           "Description":"Iphone 3 Black Color",
@@ -506,9 +533,18 @@ The API interaction is used to post one of more orders to an Accounting System.
           },
        "Items":
          {
-          "OrderItemId": "19",
+          "SKU": "19",
+          "Name": "Merino-2011-L",
           "ItemId": "238",
           "ItemStatus": "CREATED"
+          },
+      "Customers":
+         {
+         "CustomerId": "1",
+         "FirstName": "John",
+         "LastName": "Williams",
+         "CompanyName": "ABC Pvt Ltd",
+         "CustomerStatus": "CREATED"
           },
       "ResponseAt": "2014-02-28T16:15:14.261",
       "CreatedAt": "2009-05-14T01:44:26.747",
