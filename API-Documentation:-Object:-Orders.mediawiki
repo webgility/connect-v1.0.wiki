@@ -27,7 +27,7 @@ As request parameter, the details of order(s) that need to be posted to an Accou
 | Field
 | Type
 | Description
-| Is Mandatory
+| Required?
 |-
 |<code>OrderId</code>
 |string
@@ -140,7 +140,7 @@ Optional. Will be used in future for additional transaction options.
 | Field Name
 | Type
 | Description
-| Is Mandatory
+| Required
 |-
 | <code>FirstName</code>
 | string
@@ -281,7 +281,7 @@ Optional. Will be used in future for additional transaction options.
 | Field Name
 | Type
 | Description
-| Is Mandatory
+| Required
 |-
 | <code>SKU</code>
 | string
