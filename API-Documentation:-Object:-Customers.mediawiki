@@ -88,10 +88,6 @@ The provided response fields are:
 | string
 | TaxIdentifier
 |-
-| <code>QBSyncToken</code>
-| integer
-| Version number of the entity.  Required for the update operation.
-|-
 | <code>ResponseAt</code>
 | datetime
 | UTC timestamp when the response is sent by the server
@@ -248,7 +244,6 @@ The API interaction is used to get list of all the customers from an Accounting 
       "Balance": 5000.51,
       "IsTaxable": false,
       "TaxId": null,
-      "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
       "CreatedAt": "2009-05-14T01:44:26.747",
       "UpdatedAt": "2013-12-26T01:04:21.707"
@@ -327,7 +322,6 @@ The API interaction is used to get a customer by CustomerId field from an Accoun
       "Balance": 5000.51,
       "IsTaxable": false,
       "TaxId": null,
-      "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
       "CreatedAt": "2009-05-14T01:44:26.747",
       "UpdatedAt": "2013-12-26T01:04:21.707"
