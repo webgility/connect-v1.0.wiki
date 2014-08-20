@@ -12,7 +12,7 @@ Note: If you’re building your app on http://localhost, we suggest creating a v
 ### 3. BUILD YOUR APP
 
 **a) User Registration: register end users on the platform and get an end user Access Token:**
-Use an OAuth client library to initiate the OAuth workflow for user registration. For this step, you will need the App key and secret. This workflow should be initiated in a popup window. The user will create an account on the platform and will authorize your App to act on its behalf. 
+Use an OAuth client library to initiate the OAuth workflow for user registration. For this step, you will need the App key and secret. This workflow should be initiated in a popup window ([Check the workflow here](https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png)). The user will create an account on the platform and will authorize your App to act on its behalf. 
 
 Here is sample code to implement the User Registration workflow:
 
@@ -127,12 +127,23 @@ Here is sample code to implement the callback page:
 > ```
 
 **PhP Code Sample**
-> ``` cpp
-> {}
+> ``` php
+> // In previous (a) PhP sample the elseif block is an example of handling the callback
+> 
+> // -----
+> elseif (!empty($_GET['go']) && $_GET['go'] === 'go') {
+> 		$service_provider_url = $config::AUTHORIZATION_ENDPOINT;
+> 		$client = new OAuth2\Client($config::CLIENT_ID, $config::CLIENT_SECRET);
+> 		$auth_url = $client->getAuthenticationUrl($config::AUTHORIZATION_ENDPOINT, $config::REDIRECT_URI);
+> 		
+> 		header('Location: ' . $auth_url);
+> 		die('Redirect');
+> } 
+> // -----
 > ``` 
 
 **c) Connect to Accounting: place this link anywhere in your App to enable the end user to connect to their accounting system:**
-https://connect.webgility.com/login/ConnectToaccounting?AccessToken=(user’s Access Token)
+https://connect.webgility.com/login/ConnectToaccounting?AccessToken= [User’s Access Token]
 
 When the user clicks this link, the accounting connection workflow should be initiated in a popup window. The user will login to their accounting system, grant access to the platform and configure their sync settings.
 
@@ -237,10 +248,10 @@ See sample code for GET Customers:
 > ```
 
 **e) Config Widget: place this link anywhere in your App to enable the end user to change their accounting sync settings:**
-https://connect.webgility.com/login/EditAccountingSyncSetting?AccessToken=(user’s Access Token)
+https://connect.webgility.com/login/EditAccountingSyncSetting?AccessToken= [User’s Access Token]
 
 **f) History Widget: place this link anywhere in your App to enable the end user to see a history of syncs performed:**
-https://connect.webgility.com/login/AccountingSyncHistory?AccessToken=(user’s Access Token)
+https://connect.webgility.com/login/AccountingSyncHistory?AccessToken= [User’s Access Token]
 
 ### 4. TEST 
 
