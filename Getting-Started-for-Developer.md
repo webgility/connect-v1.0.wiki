@@ -1,4 +1,3 @@
-# Getting Started
 Follow these steps to build an integration with accounting using Webgility Connect Platform.
 
 ### 1. CREATE A DEVELOPER ACCOUNT
