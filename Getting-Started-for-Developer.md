@@ -48,8 +48,52 @@ Here is sample code to implement the User Registration workflow:
 > ```
 
 **PhP Code Sample**
-> ``` cpp
-> { }
+> ``` php
+> <?php
+> session_start();
+> require('oAuth.config.php');
+> require('Client.php');
+> require('GrantType/IGrantType.php');
+> require('GrantType/AuthorizationCode.php');
+
+> $config = new WgOAuthconfig();
+> $client = new OAuth2\Client($config::CLIENT_ID, $config::CLIENT_SECRET);
+
+> if(!empty($_GET['code']))
+> {
+> 	$postdata = http_build_query(
+> 	array(
+> 		'client_id' => $config::CLIENT_ID,
+> 		'client_secret' => $config::CLIENT_SECRET,
+> 		'redirect_uri' => $config::REDIRECT_URI,
+> 		'code' => $_GET['code'],
+> 		'grant_type' => 'authorization_code'
+> 	));		
+> 	$opts = array('http' =>
+> 	array(
+> 		'method'  => 'POST',
+> 		'header'  => 'Content-type: application/x-www-form-urlencoded',
+> 		'content' => $postdata
+> 	));	
+> 	$context  = stream_context_create($opts);
+> 	$response = file_get_contents($config::TOKEN_ENDPOINT, false, $context);
+> 	$response = json_decode($response);	
+> 	$_SESSION['access_token'] = $response->access_token;
+> 	
+> 	}elseif (!empty($_GET['go']) && $_GET['go'] === 'go') {
+> 		$service_provider_url = $config::AUTHORIZATION_ENDPOINT;
+> 		$client = new OAuth2\Client($config::CLIENT_ID, $config::CLIENT_SECRET);
+> 		$auth_url = $client->getAuthenticationUrl($config::AUTHORIZATION_ENDPOINT, $config::REDIRECT_URI);
+> 		
+> 		header('Location: ' . $auth_url);
+> 		die('Redirect');
+> } else {
+>     
+> 	$url = $config::REDIRECT_URI . '?go=go';
+> 	 echo "<a href='$url'>Login with Connect!!</a>";
+> 	die();
+> }
+> ?>
 > ```
 
 **b) Implement callback page and get the user’s Access Token:**
@@ -140,8 +184,56 @@ See sample code for GET Customers:
 > ```
 
 **PhP Code Sample**
-> ``` cpp
-> { }
+> ``` php
+> <?php
+> session_start();
+> set_time_limit(0);
+> require('oAuth.config.php');
+> $config = new WgOAuthconfig();
+> $apiname = $_REQUEST['apiname'];
+> $url = $config::CONNECT_API_GETDATA_URL.$_REQUEST['apiname'];
+> if($_REQUEST['apiname']=='Orders')
+> {
+> 	echo $server_output = callApi($url,$_REQUEST,'POST');
+> }else
+> {
+> 	echo $server_output = callApi($url,array(),'GET');
+> }
+> die();
+
+> function callApi($url,$parameters,$type='GET')
+> 	{
+> 		$ch = curl_init();
+> 		$data = http_build_query($parameters);
+> 		$wcPac = $_SESSION['access_token'];		
+> 		if($type=='GET')
+> 		{
+> curl_setopt($ch, CURLOPT_URL,$url);
+> 			curl_setopt($ch, CURLOPT_HTTPGET, TRUE);
+> 		}else
+> 		{
+> 			curl_setopt($ch, CURLOPT_URL,$url);
+> 			curl_setopt($ch, CURLOPT_POST, TRUE);
+> 			curl_setopt($ch, CURLOPT_POSTFIELDS,$data );
+> 		}
+> 		curl_setopt($ch, CURLOPT_HTTPHEADER,  array('content-length:'.strlen($data), 'Authorization:Bearer '.$wcPac));
+> 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+> 		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+> 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+> 		$server_output = curl_exec ($ch);
+> 		
+> 		curl_close ($ch);
+> 		
+> 		if(isset($server_output) && strlen($server_output)>0)
+> 		{
+> 			return $server_output;
+> 			exit();			
+> 		}else
+> 		{	
+> 			return 'Error';
+> 		}
+> 	}
+> ?>
 > ```
 
 **e) Config Widget: place this link anywhere in your App to enable the end user to change their accounting sync settings:**
