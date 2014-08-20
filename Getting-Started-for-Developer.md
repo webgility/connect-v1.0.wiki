@@ -7,12 +7,12 @@ Provide the App name, App URL and App callback URL.
 
 Select the APIs you’ll be using in your app. An App key and secret is generated for your application. These are used to identify and authenticate your app against the platform.
 
-Note: If you’re building your app on http://localhost, we suggest creating a virtual host entry (like http://sampleappname.localhost so your App URL is unique.
+_**Note:**_ If you’re building your app on [http://localhost](http://localhost) , we suggest creating a virtual host entry (like [http://sampleappname.localhost](http://sampleappname.localhost) ) so your App URL is unique.
 
 ### 3. BUILD YOUR APP
 
 **a) User Registration: register end users on the platform and get an end user Access Token:**
-Use an OAuth client library to initiate the OAuth workflow for user registration. For this step, you will need the App key and secret. This workflow should be initiated in a popup window ([Check the workflow here](https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png)). The user will create an account on the platform and will authorize your App to act on its behalf. 
+Use an OAuth client library to initiate the OAuth workflow for user registration. For this step, you will need the App key and secret. This workflow should be initiated in a popup window (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). The user will create an account on the platform and will authorize your App to act on its behalf. 
 
 Here is sample code to implement the User Registration workflow:
 
@@ -145,7 +145,7 @@ Here is sample code to implement the callback page:
 **c) Connect to Accounting: place this link anywhere in your App to enable the end user to connect to their accounting system:**
 https://connect.webgility.com/login/ConnectToaccounting?AccessToken= [User’s Access Token]
 
-When the user clicks this link, the accounting connection workflow should be initiated in a popup window ([Check the workflow here](https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png)). The user will login to their accounting system, grant access to the platform and configure their sync settings.
+When the user clicks this link, the accounting connection workflow should be initiated in a popup window (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). The user will login to their accounting system, grant access to the platform and configure their sync settings.
 
 After completion of the accounting connection workflow, the platform will return to your callback URL with the message 
 AccountingSystem=QBO&Nextstep=Readytosync.
