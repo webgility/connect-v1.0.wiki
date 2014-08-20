@@ -145,7 +145,7 @@ Here is sample code to implement the callback page:
 **c) Connect to Accounting: place this link anywhere in your App to enable the end user to connect to their accounting system:**
 https://connect.webgility.com/login/ConnectToaccounting?AccessToken= [User’s Access Token]
 
-When the user clicks this link, the accounting connection workflow should be initiated in a popup window. The user will login to their accounting system, grant access to the platform and configure their sync settings.
+When the user clicks this link, the accounting connection workflow should be initiated in a popup window ([Check the workflow here](https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png)). The user will login to their accounting system, grant access to the platform and configure their sync settings.
 
 After completion of the accounting connection workflow, the platform will return to your callback URL with the message 
 AccountingSystem=QBO&Nextstep=Readytosync.
