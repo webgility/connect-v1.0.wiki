@@ -153,7 +153,7 @@ After completion of the accounting connection workflow, the platform will return
 **d) Write your accounting integration code:**
 Refer to API documentation and begin writing code to implement the API calls relevant to your application. Use the API Test tool to see capabilities of each end-point.
 
-See sample code for GET Customers:
+See sample code for GET _`[API Name]`_:
 
 **.Net Code Sample**
 > ``` cpp
