@@ -148,7 +148,7 @@ https://connect.webgility.com/login/ConnectToaccounting?AccessToken= [User’s A
 When the user clicks this link, the accounting connection workflow should be initiated in a popup window (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). The user will login to their accounting system, grant access to the platform and configure their sync settings.
 
 After completion of the accounting connection workflow, the platform will return to your callback URL with the message 
-AccountingSystem=QBO&Nextstep=Readytosync.
+`AccountingSystem=QBO&Nextstep=Readytosync`.
 
 **d) Write your accounting integration code:**
 Refer to API documentation and begin writing code to implement the API calls relevant to your application. Use the API Test tool to see capabilities of each end-point.
