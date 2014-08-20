@@ -113,7 +113,7 @@ Here is sample code to implement the callback page:
 >                 if (authorization != null)
 >                 {
 >                     string token = authorization.AccessToken;
-> 	// Get Access token from the session
+> 	// Save/Store Access token in the session
 >                     Session["accessToken"] = token;
 > 	// Add code here to persist the Access token in your App
 >                 }
