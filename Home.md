@@ -6,6 +6,8 @@ Since our REST APIs are based on open standards, you can use any programming lan
 
 The Connect REST APIs provide access to resources (data entities) via URI paths. To use our REST APIs, your application will make HTTP requests and parse the responses. The Connect REST APIs use JSON as their communication format, and the standard HTTP methods like GET, PUT, POST and DELETE.
 
+Visit the [Getting Started](https://github.com/webgility/connect-v1.0/wiki/Getting-Started) page.
+
 ***
 
 Read the documentation for individual objects made available in the API (Beta):
