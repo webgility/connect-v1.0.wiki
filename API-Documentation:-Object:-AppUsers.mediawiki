@@ -58,8 +58,7 @@ API response returns the access token generated for end-user in a JSON formatted
 |<code>User</code>
 | reference type
 | User object. See below for the layout.
-|-
-}
+|}
 
 <br/>The <code>User</code> field: <code>User</code> gives the transaction message and the access token for the end-user and has following properties:
 <br/>
@@ -76,7 +75,6 @@ API response returns the access token generated for end-user in a JSON formatted
 |<code>AccessToken</code>
 | string
 | Unique access token for the end-user 
-|-
 |} 
 
 <h2> Available API Interaction </h2>
@@ -89,7 +87,9 @@ The API interaction registers an end-user to a developer application.
  POST connect.webgility.com/api/v1/appusers
 
 '''Sample Request'''
-    "ZieyNM%2fQcGE6GLH7B3a4kTilrN7TPrG7d9TMiUILb7hxlRSZnYbMmWK%2bdaml1WWm","LiNLXnox0Z1cl7IX0hXjoGoSWDjlLwhqIuXny/n9j9Q=", "abc@webgility.com"
+
+ 
+ "6GLH7B3a4kTilrN7TPrG7d9TMiUILb7hxlRSZ", "LiNLXnox0Z1cl7IX0hXjoGoSWDjlLwhqIuXny/n9j9Q=","abc@webgility.com"
  
 '''Sample Response'''
  
