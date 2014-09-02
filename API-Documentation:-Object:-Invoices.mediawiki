@@ -149,10 +149,6 @@ Valid values: Exclusive, Inclusive, NoTax
 | string
 | Account to which deposit is made. QB Only
 |-
-| <code>QBSyncToken</code>
-| integer
-| Version number of the entity.  Required for the update operation.
-|-
 | <code>ResponseAt</code>
 | datetime
 | UTC timestamp when the response is sent by the server
