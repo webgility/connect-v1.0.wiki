@@ -11,7 +11,7 @@ _**Note:**_ If you’re building your app on [http://localhost](http://localhost
 
 ### 3. BUILD YOUR APP
 
-**a) User Registration: Register end users on Connect platform using POST method of AppUsers API. For this step, you will need to send the App key, App secret and end-user’s Email ID as request parameters (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). 
+**a) User Registration:** Register end users on Connect platform using POST method of AppUsers API. For this step, you will need to send the App key, App secret and end-user’s Email ID as request parameters (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). 
 
 Here is sample code to implement the User Registration workflow:
 
