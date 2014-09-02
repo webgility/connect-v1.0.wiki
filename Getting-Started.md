@@ -11,11 +11,12 @@ _**Note:**_ If you’re building your app on [http://localhost](http://localhost
 
 ### 3. BUILD YOUR APP
 
-**a) User Registration:** Register end users on Connect platform using POST method of AppUsers API. For this step, you will need to send the App key, App secret and end-user’s Email ID as request parameters (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). 
+**a) User Registration and get the end-user’s Access Token:** Register end users on Connect platform using POST method of AppUsers API and sending the App Key, App Secret and end-user’s Email ID as request parameters (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). The end-user’s Access Token would be returned as API response. You must persist this Access Token for all future platform interactions for the user.
 
 Here is sample code to implement the User Registration workflow:
 
 **.Net Code Sample** 
+
 > ``` cpp
 > //For oAuth server handshake, these code samples use the DotnetopenAuth client library. You can grab the libary install package from:  http://www.nuget.org/packages/DotNetOpenAuth.OAuth2.Client)
 
@@ -46,102 +47,7 @@ Here is sample code to implement the User Registration workflow:
 >         }
 > ```
 
-**PhP Code Sample**
-> ``` php
-> <?php
-> session_start();
-> require('oAuth.config.php');
-> require('Client.php');
-> require('GrantType/IGrantType.php');
-> require('GrantType/AuthorizationCode.php');
-
-> $config = new WgOAuthconfig();
-> $client = new OAuth2\Client($config::CLIENT_ID, $config::CLIENT_SECRET);
-
-> if(!empty($_GET['code']))
-> {
-> 	$postdata = http_build_query(
-> 	array(
-> 		'client_id' => $config::CLIENT_ID,
-> 		'client_secret' => $config::CLIENT_SECRET,
-> 		'redirect_uri' => $config::REDIRECT_URI,
-> 		'code' => $_GET['code'],
-> 		'grant_type' => 'authorization_code'
-> 	));		
-> 	$opts = array('http' =>
-> 	array(
-> 		'method'  => 'POST',
-> 		'header'  => 'Content-type: application/x-www-form-urlencoded',
-> 		'content' => $postdata
-> 	));	
-> 	$context  = stream_context_create($opts);
-> 	$response = file_get_contents($config::TOKEN_ENDPOINT, false, $context);
-> 	$response = json_decode($response);	
-> 	$_SESSION['access_token'] = $response->access_token;
-> 	
-> 	}elseif (!empty($_GET['go']) && $_GET['go'] === 'go') {
-> 		$service_provider_url = $config::AUTHORIZATION_ENDPOINT;
-> 		$client = new OAuth2\Client($config::CLIENT_ID, $config::CLIENT_SECRET);
-> 		$auth_url = $client->getAuthenticationUrl($config::AUTHORIZATION_ENDPOINT, $config::REDIRECT_URI);
-> 		
-> 		header('Location: ' . $auth_url);
-> 		die('Redirect');
-> } else {
->     
-> 	$url = $config::REDIRECT_URI . '?go=go';
-> 	 echo "<a href='$url'>Login with Connect!!</a>";
-> 	die();
-> }
-> ?>
-> ```
-
-**b) Get the end-user’s Access Token:**
-At the end of the registration workflow in step (a), the end-user would get registered on the Connect platform and the end-user’s Access Token would be returned as API response. You must persist this Access Token for all future platform interactions for the user.
-
-Here is sample code to implement the callback page:
-
-**.Net Code Sample**
-> ``` cpp
-> // Handle callback response and process the Access token
-> public ActionResult ConnectCallback()
->         {
->             try
->             {
-> 	//Process Access Tokens 	
->                 var authorization = client.ProcessUserAuthorization();
->                 if (authorization != null)
->                 {
->                     string token = authorization.AccessToken;
-> 	// Save/Store Access token in the session
->                     Session["accessToken"] = token;
-> 	// Add code here to persist the Access token in your App
->                 }
->             }
->             catch
->             {
->                 return View("Index");
->             }
->             return View("Account");
->         }
-> ```
-
-**PhP Code Sample**
-> ``` php
-> // In previous (a) PhP sample the elseif block is an example of handling the callback
-> 
-> // -----
-> elseif (!empty($_GET['go']) && $_GET['go'] === 'go') {
-> 		$service_provider_url = $config::AUTHORIZATION_ENDPOINT;
-> 		$client = new OAuth2\Client($config::CLIENT_ID, $config::CLIENT_SECRET);
-> 		$auth_url = $client->getAuthenticationUrl($config::AUTHORIZATION_ENDPOINT, $config::REDIRECT_URI);
-> 		
-> 		header('Location: ' . $auth_url);
-> 		die('Redirect');
-> } 
-> // -----
-> ``` 
-
-**c) Connect to Accounting: place this link anywhere in your App to enable the end user to connect to their accounting system:**
+**b) Connect to Accounting: place this link anywhere in your App to enable the end user to connect to their accounting system:**
 https://connect.webgility.com/login/ConnectToaccounting?AccessToken= [User’s Access Token]
 
 When the user clicks this link, the accounting connection workflow should be initiated in a popup window (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). The user will login to their accounting system, grant access to the platform and configure their sync settings.
@@ -149,7 +55,7 @@ When the user clicks this link, the accounting connection workflow should be ini
 After completion of the accounting connection workflow, the platform will return to your callback URL with the message 
 `AccountingSystem=QBO&Nextstep=Readytosync`.
 
-**d) Write your accounting integration code:**
+**c) Write your accounting integration code:**
 Refer to API documentation and begin writing code to implement the API calls relevant to your application. Use the API Test tool to see capabilities of each end-point.
 
 You can use GET method of Init API to know the configuration status of an end-user. See API documentation for details.
@@ -248,10 +154,10 @@ See sample code for GET _`[API Name]`_:
 > ?>
 > ```
 
-**e) Config Widget: place this link anywhere in your App to enable the end user to change their accounting sync settings:**
+**d) Config Widget: place this link anywhere in your App to enable the end user to change their accounting sync settings:**
 https://connect.webgility.com/login/EditAccountingSyncSetting?AccessToken= [User’s Access Token]
 
-**f) History Widget: place this link anywhere in your App to enable the end user to see a history of syncs performed:**
+**e) History Widget: place this link anywhere in your App to enable the end user to see a history of syncs performed:**
 https://connect.webgility.com/login/AccountingSyncHistory?AccessToken= [User’s Access Token]
 
 ### 4. TEST 
