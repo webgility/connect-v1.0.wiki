@@ -64,10 +64,6 @@ The provided response fields are:
 | boolean
 | If true, the account is Active for use. Default Value:true
 |-
-| <code>QBSyncToken</code>
-| string
-| Version number of the entity.  Required for the update operation.
-|-
 | <code>ResponseAt</code>
 | datetime
 | UTC timestamp when the response is sent by the server
@@ -85,7 +81,7 @@ The provided response fields are:
 <h1> Available API Interactions </h1>
 
 <h2> Get all accounts </h2>
-The API interaction is used to get list of all the accounts from an Accounting System. Paging will be available soon.
+The API interaction is used to get list of all the accounts from an Accounting System. Paging will be available soon.  
 
 '''Request'''
  GET api.connect.webgility.com/v1/accounts
@@ -108,7 +104,6 @@ The API interaction is used to get list of all the accounts from an Accounting S
       "SubType": "OtherCostsOfServiceCos",
       "Description": "Expenses for the goods sold",
       "IsActive": true,
-      "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
       "CreatedAt": "2009-05-14T01:44:26.747",
       "UpdatedAt": "2013-12-26T01:04:21.707"
@@ -140,7 +135,6 @@ The API interaction is used to get an account by AccountCode from an Accounting 
       "SubType": "OtherCostsOfServiceCos",
       "Description": "Expenses for the goods sold",
       "IsActive": true,
-      "QBSyncToken": "1",
       "ResponseAt": "2014-02-28T16:15:14.261",
       "CreatedAt": "2009-05-14T01:44:26.747",
       "UpdatedAt": "2013-12-26T01:04:21.707"
@@ -163,4 +157,3 @@ The API interaction is used to get the count of all accounts in an Accounting Sy
   {
     "count": 201
   }
-
