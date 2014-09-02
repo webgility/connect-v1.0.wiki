@@ -3,7 +3,7 @@ Follow these steps to build an integration with accounting using Webgility Conne
 ### 1. CREATE A DEVELOPER ACCOUNT
 
 ### 2. ADD AN APPLICATION
-Provide the App name, App URL and App callback URL. 
+Provide the App name and App URL. 
 
 Select the APIs you’ll be using in your app. An App key and secret is generated for your application. These are used to identify and authenticate your app against the platform.
 
@@ -18,33 +18,50 @@ Here is sample code to implement the User Registration workflow:
 **.Net Code Sample** 
 
 > ``` cpp
-> //For oAuth server handshake, these code samples use the DotnetopenAuth client library. You can grab the libary install package from:  http://www.nuget.org/packages/DotNetOpenAuth.OAuth2.Client)
+>{
+>       string result = String.Empty;
+>       //API end point is base url for eg: https://api.connect.webgility.com/v1/
+>	//AppUsers is name of API
+>	//client_id is consumer key for application
+>	//client_secret is consumer secret for application
+>       var apiendpoint = ApiEndpoint + "AppUsers?client_id=" + Url.Encode(clientId) + "&client_secret=" + Url.Encode(clientSecret) + "&userEmail=" + Url.Encode(UserEmail);
+             
+>	//Creating httpClient and send request to API 
+>	using (HttpClient httpClient = new HttpClient())
+>              {
+>		//getting API Response 
+>                  	var apiResponse = httpClient.PostAsync(apiendpoint,null).Result;
 
-> // Declare static end point URLs
-> public readonly static string AUTHZ_ENDPOINT ="https://oAuthServer.webgility.com/OAuth";
-> public readonly static string TOKEN_ENDPOINT = "https://oAuthServer.webgility.com/OAuth/Token";
+>                   	httpClient.DefaultRequestHeaders.Accept.Add(  new MediaTypeWithQualityHeaderValue("application/json"));
+>		//check if API Response is true
+>                  if (apiResponse.IsSuccessStatusCode)
+>                  {
+>                      	result = apiResponse.Content.ReadAsStringAsync().Result;						
+>		//converting response to class object
+>                      	var response = JsonConvert.DeserializeObject<UserResponseDTO> (result);
+>                          	if (!string.IsNullOrEmpty(response.User.AccesToken))
+>                      	{
+>			//store accessToken to future use
+>                          		Session["accessToken"] = response.User.AccesToken;
+>                           		ViewBag.msg = response.User.message;
+>                       	}
+>                       	else {
+>                           		ViewBag.msg = response.User.message;
+>                           		return View("Index");
+>                       	}
+>                       	return View("Account");
 
-> // Enter your App key and secrt
-> private readonly string clientId = "App Key";
-> private readonly string clientSecret = "App Secret";
-
-> //Declare WebClient
-> private readonly WebServerClient client;
-
-> // Declare oAuth Server
-> private static AuthorizationServerDescription authServer = new AuthorizationServerDescription()
->         {
->             TokenEndpoint = new Uri(TOKEN_ENDPOINT),
->             AuthorizationEndpoint = new Uri(AUTHZ_ENDPOINT),
->         };
-
-> // Initiate oAuth process
->  public ActionResult Connect(string userName, string password)
->         {          
->                 client.RequestUserAuthorization(null, new Uri(Url.Action("ConnectCallback", "Home", null, Request.Url.Scheme)));
->            }
->             return View();
->         }
+>                   }
+>                  else
+>                   {
+>                       if (apiResponse.StatusCode == System.Net.HttpStatusCode.NotFound)
+>                       {
+>                           return Json("API not" + "found");
+>                       }
+>                       return Json(apiResponse.ToString());
+>                   }
+>               }
+>           }
 > ```
 
 **b) Connect to Accounting: place this link anywhere in your App to enable the end user to connect to their accounting system:**
