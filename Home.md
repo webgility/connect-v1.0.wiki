@@ -10,14 +10,17 @@ Visit the [Getting Started](https://github.com/webgility/connect-v1.0/wiki/Getti
 
 ***
 
-Read the documentation for individual objects made available in the API (Beta):
-<BR />
-[API Documentation: Object: Accounts](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Accounts)<BR />
-[API Documentation: Object: Customers](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Customers)<BR />
-[API Documentation: Object: Invoices](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Invoices)<BR />
-[API Documentation: Object: Items](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Items)<BR />
-[API Documentation: Object: ManualJournals](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-ManualJournals)<BR />
-[API Documentation: Object: Orders (In Dev)](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Orders)<BR />
-[API Documentation: Object: Vendors](https://github.com/webgility/connect-v1.0/wiki/API-Documentation:-Object:-Vendors)<BR />
+Read the documentation for individual objects made available in the API (Beta):<BR />
+[API Documentation: Object: Accounts](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-
+Accounts)<BR />
+[API Documentation: Object: AppUsers](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-AppUsers)<BR />
+[API Documentation: Object: Customers](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-Customers)<BR />
+[API Documentation: Object: Init](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-Init)<BR />
+[API Documentation: Object: Invoices](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-Invoices)<BR />
+[API Documentation: Object: Items](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-Items)<BR />
+[API Documentation: Object: ManualJournals](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-ManualJournals)<BR />
+[API Documentation: Object: Orders](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-Orders)<BR />
+[API Documentation: Object: SalesTransactions](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-SalesTransactions)<BR />
+[API Documentation: Object: Vendors](https://github.com/webgility/connect-v1/wiki/API-Documentation:-Object:-Vendors)<BR />
 
 More objects coming soon.
