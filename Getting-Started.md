@@ -11,8 +11,7 @@ _**Note:**_ If you’re building your app on [http://localhost](http://localhost
 
 ### 3. BUILD YOUR APP
 
-**a) User Registration: register end users on the platform and get an end user Access Token:**
-Use an OAuth client library to initiate the OAuth workflow for user registration. For this step, you will need the App key and secret. This workflow should be initiated in a popup window (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). The user will create an account on the platform and will authorize your App to act on its behalf. 
+**a) User Registration: Register end users on Connect platform using POST method of AppUsers API. For this step, you will need to send the App key, App secret and end-user’s Email ID as request parameters (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). 
 
 Here is sample code to implement the User Registration workflow:
 
@@ -96,8 +95,8 @@ Here is sample code to implement the User Registration workflow:
 > ?>
 > ```
 
-**b) Implement callback page and get the user’s Access Token:**
-At the end of the registration workflow in step (a), the platform will return the user’s Access Token to your callback URL. You must persist this Access Token for all future platform interactions for the user.
+**b) Get the end-user’s Access Token:**
+At the end of the registration workflow in step (a), the end-user would get registered on the Connect platform and the end-user’s Access Token would be returned as API response. You must persist this Access Token for all future platform interactions for the user.
 
 Here is sample code to implement the callback page:
 
