@@ -1,0 +1,107 @@
+<h3>Object name</h3> 
+ SalesTransactions
+
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/salestransactions
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Get summary of all Sales transactions for a particular customer
+|-
+|}
+
+<h3>Object Description</h3>
+Sales Transactions is the collection of all sales transactions created in the accounting system of end-user. In general terms it may include Invoices, Sales Receipts, Payments, Estimates and Credit Memos but we would consider only Invoices and Sales Receipts for our SalesTransactions API. 
+
+<h3>Response Format</h3>
+
+The provided response fields are:
+
+
+{| class="wikitable"
+|-
+| Field
+| Type
+| Description
+|-
+| <code>TransactionId</code>
+| string
+| Identifier for the transaction created
+|-
+| <code>TransactionNumber</code>
+| string
+| Number/Code identifying the transaction
+|-
+| <code>TransactionType</code>
+| string
+| Type of transcation. Valid Values = Invoice, SalesReceipt
+|-
+| <code>CustomerName</code>
+| string
+| Name of the customer or organization
+|-
+| <code>TransactionDate</code>
+| datetime
+| Date the transaction was created
+|-
+| <code>DueDate</code>
+| datetime
+| Date the transaction payment is due
+|-
+| <code>AmountDue</code>
+| double
+| Amount remaining to be paid
+|-
+| <code>AmountPaid</code>
+| double
+| Sum of payments received
+|-
+| <code>Status</code>
+| string
+| DRAFT, SUBMITTED, DELETED, AUTHORISED, PAID, VOIDED
+|-
+| <code>SubTotal</code>
+| double
+| Total of invoice excluding taxes
+|-
+| <code>TotalTax</code>
+| double
+| Total tax on invoice
+|-
+| <code>Total</code>
+| double
+| Total of Invoice tax inclusive (i.e. SubTotal + TotalTax)
+|-
+| <code>ResponseAt</code>
+| datetime
+| UTC timestamp when the response is sent by the server
+|-
+|} 
+
+<h1> Available API Interactions </h1>
+
+<h3> Get all sales transactions for a particular customer </h3>
+The API interaction is used to get summary of all sales transactions for a particular customer from an Accounting System. The customer details can be sent using 'where' clause and sending value for any one of the following fields: CustomerName or CustomerId or CustomerEmail Id as request parameter.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/salestransactions
+
+'''Request data'''
+ where CustomerName = "abcdef"
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "Accounts":
+     { 
+      "AccountId": "55",
+      }
+  }
