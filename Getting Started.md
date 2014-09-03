@@ -127,5 +127,3 @@ https://connect.webgility.com/login/AccountingSyncHistory?AccessToken= [User’s
 ### 4. TEST 
 
 ### 5. GO LIVE : contact us to move your app to production
-
-Other Useful links:
