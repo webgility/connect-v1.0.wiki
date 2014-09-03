@@ -48,11 +48,11 @@ The provided response fields are:
 |-
 | <code>TransactionDate</code>
 | datetime
-| Date the transaction was created
+| Date the transaction was created (UTC format)
 |-
 | <code>DueDate</code>
 | datetime
-| Date the transaction payment is due
+| Date the transaction payment is due (UTC format)
 |-
 | <code>AmountDue</code>
 | double
@@ -94,7 +94,7 @@ The API interaction is used to get summary of all sales transactions for a parti
  GET api.connect.webgility.com/v1/salestransactions
 
 '''Request data'''
- GET api.connect.webgility.com/v1/salestransactions?where=SalesTransactions.CustomerName='Shivpal'
+ GET api.connect.webgility.com/v1/salestransactions?where=SalesTransactions.CustomerName='Shivpal Raghuwanshi'
 
 '''Sample response'''
  
@@ -103,17 +103,34 @@ The API interaction is used to get summary of all sales transactions for a parti
  {
   "SalesTransactions": [
     {
-      "TransactionId": "2",
-      "TransactionNumber": "1002",
+      "TransactionId": "ff94b2a2-d064-4f55-8841-79368521bdcd",
+      "TransactionNumber": "INV-0036",
       "TransactionType": "Invoice",
-      "CustomerName": "Shivpal",
-      "TransactionDate": "2014-08-14T00:00:00",
-      "DueDate": "2014-08-14T00:00:00",
-      "AmountDue": 10,
+      "CustomerName": "Shivpal Raghuwanshi",
+      "TransactionDate": "2014-08-11T12:00:00Z",
+      "DueDate": "2014-08-21T12:00:00Z",
+      "AmountDue": 914.55,
       "AmountPaid": 0,
-      "TotalTax": 0,
-      "Total": 10,
-      "ResponseAt": "2014-09-03T11:50:01.0626805Z"
+      "Status": "AUTHORISED",
+      "SubTotal": 837.12,
+      "TotalTax": 77.43,
+      "Total": 914.55,
+      "ResponseAt": "2014-08-21T09:12:37.6891163Z"
+    },
+    {
+      "TransactionId": "364343d3-1cd6-41ab-8a04-d1084cd1ca91",
+      "TransactionNumber": "INV-0041",
+      "TransactionType": "Invoice",
+      "CustomerName": "Shivpal Raghuwanshi",
+      "TransactionDate": "2014-08-20T12:00:00Z",
+      "DueDate": "2014-08-27T12:00:00Z",
+      "AmountDue": 21.8,
+      "AmountPaid": 0,
+      "Status": "DRAFT",
+      "SubTotal": 19.95,
+      "TotalTax": 1.85,
+      "Total": 21.8,
+      "ResponseAt": "2014-08-21T09:12:37.6891163Z"
     }
-  ]
+   ]
  }
