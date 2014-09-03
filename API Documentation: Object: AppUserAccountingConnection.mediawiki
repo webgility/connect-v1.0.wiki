@@ -40,10 +40,6 @@ The provided response fields are:
 | boolean
 | Whether end-user has configured sync settings required for accounting sync
 |-
-| <code>IsProfileAvailable</code>
-| boolean
-| Whether profile is available for end-user in Connect
-|-
 | <code>ConnectURL</code>
 | string
 | URL to send end-user to establish Connection with accounting system (QuickBooks, Xero)
@@ -78,7 +74,6 @@ The API interaction is used to get the accounting connection details of an end u
     "AccountingSystemName": "Xero",
     "IsConnected": true,
     "IsConfigured": true,
-    "IsProfileAvailable": true,
     "ConnectURL": "http://connect.webgility.com/order/ConnectToaccounting?AccessToken=skwy3n22mqile3894",
     "ConfigureURL": "http://connect.webgility.com/order/EditAccountingSyncSettings?AccessToken=skwy3n22mqile3894",
     "AccountingSyncHistoryURL": "http://connect.webgility.com/order/AccountingSyncHistory?AccessToken=skwy3n22mqile3894"
