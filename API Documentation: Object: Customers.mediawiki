@@ -1,0 +1,568 @@
+<h3>Object name</h3> 
+ Customers
+
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/customers
+|-
+| Methods Supported
+| GET, POST, PUT
+|-
+| Description
+| Allows you to retrieve, add and update customers in Accounting System
+|-
+|}
+
+<h3>Object Description</h3>
+Customers is a collection of people and/or organizations that buy goods or services from any business.
+
+<h3>Response Format</h3>
+The provided response fields are:
+
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>CustomerId</code>
+| string
+| Customer Identifier. <br/> ''Mandatory for a PUT request'' <br/> ''Not required for a POST request''
+|-
+| <code>CustomerName</code>
+| string
+| Name of customer or organisation. <br/> ''Not required for a PUT/ POST request''
+|-
+| <code>FirstName</code>
+| string
+| First name of customer (max length = 255). <br/> ''At least one of the name elements is mandatory for a PUT/ POST request: FirstName, MiddleName, or LastName''
+|-
+| <code>MiddleName</code>
+| string
+| Middle name of customer (max length = 255)
+|-
+| <code>LastName</code>
+| string
+| Last Name of customer (max length = 255)
+|-
+| <code>CompanyName</code>
+| string
+| Name of customer organisation (max length = 500). <br/> ''Mandatory for a PUT/ POST request''
+|-
+| <code>IsActive</code>
+| boolean
+| If true, the customer is Active for use. Default Value:true
+|-
+| <code>Phones</code>
+| reference type
+| An array of phone numbers. See below for the layout of phone numbers
+|-
+| <code>EmailAddress</code>
+| string
+| Email address of customer (umlauts not supported) (max length = 500)
+|-
+| <code>Website</code>
+| string
+| Website address for customer
+|-
+| <code>BankAccountNumber</code>
+| integer
+| Bank account number of customer. <br/> ''Not required for a PUT/ POST request''
+|-
+| <code>Addresses</code>
+| reference type
+| Addresses for the customer. See below for the layout of an address
+|-
+| <code>Notes</code>
+| string
+| Notes (max length = 2000)
+|-
+| <code>Balance</code>
+| double
+| Specifies the open balance amount or the amount unpaid by the customer. For the create operation, this represents the opening balance for the customer. When returned in response to the query request it represents the current open balance (unpaid amount) for that customer.
+|-
+| <code>IsTaxable</code>
+| boolean
+| Whether the customer is taxable or not
+|-
+| <code>TaxId</code>
+| string
+| TaxIdentifier
+|-
+| <code>ResponseAt</code>
+| datetime
+| UTC timestamp when the response is sent by the server. <br/> ''Not required for a PUT/ POST request''
+|-
+| <code>UpdatedAt</code>
+| datetime
+| UTC timestamp of last update to customer. <br/> ''Not required for a PUT/ POST request
+|-
+| <code>CreatedAt</code>
+| datetime
+| UTC timestamp of created date of customer. <br/> ''Not required for a PUT/ POST request''
+|-
+|} 
+
+<br/>The <code>Phones</code> field: <code>Phones</code> lists all the phone numbers for the customer. It is an array of phone numbers, each with the following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>PhoneType</code>
+| string
+| Type of Phone number. <br/>Possible values = PrimaryPhone, Default, DDI, AlternatePhone, Fax, Mobile
+|-
+| <code>FullPhoneNumber</code>
+| string
+| Complete phone number 
+|-
+|}
+
+<br/>The <code>Addresses</code> field: <code>Addresses</code> gives the details of addresses for the customer. It is an array of addresses, each with the following properties:
+<br/>
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+| <code>AddressType</code>
+| string
+| Address Type <br/> Valid values: POBOX, STREET, DELIVERY, Billing, Shipping
+|-
+| <code>AddressLine1</code>
+| string
+| AddressLine1
+|-
+| <code>AddressLine2</code>
+| string
+| AddressLine2
+|-
+| <code>AddressLine3</code>
+| string
+| AddressLine3
+|-
+| <code>AddressLine4</code>
+| string
+| AddressLine4
+|-
+| <code>City</code>
+| string
+| City
+|-
+| <code>Country</code>
+| string
+| Country
+|-
+| <code>Region</code>
+| string
+| Region
+|-
+| <code>PostalCode</code>
+| string
+| PostalCode
+|-
+| <code>AttentionTo</code>
+| string
+| AttentionTo
+|-
+|}
+
+<h1> Available API Interactions </h1>
+
+<h2> Get all customers </h2>
+The API interaction is used to get list of all the customers from an Accounting System. 
+
+'''Request'''
+ GET api.connect.webgility.com/v1/customers
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "Customers":
+     { 
+      "CustomerId": "1",
+      "FirstName": "John",
+      "MiddleName": "N",
+      "LastName": "Williams",
+      "CompanyName": "ABC Pvt Ltd",
+      "IsActive": true,
+      "Phones": [
+        {
+        "PhoneType": "PrimaryPhone",
+        "FullPhoneNumber": "123456789012345678901"
+         },
+        {
+        "PhoneType": "AlternatePhone",
+        "FullPhoneNumber": "234567890123456789012"
+         },
+        {
+        "PhoneType": "Mobile",
+        "FullPhoneNumber": "685438901234567896941"
+         },
+        {
+        "PhoneType": "Fax",
+        "FullPhoneNumber": "345678901234567890123"
+         }
+       ],    
+      "EmailAddress": "abc@pqr.com",
+      "Website": "www.abc-corp.com",
+      "Addresses": [   
+        {
+        "AddressType": "Billing",
+        "AddressLine1": "516-520",
+        "AddressLine2": "Main Street",
+        "AddressLine3": "Near Central Park",
+        "AddressLine4": "Opposite Rio Cafe",
+        "City": "NYC",
+        "Region": "NY",
+        "PostalCode": "52010",
+        "Country": "USA",
+        "AttentionTo": "Andrea",
+        },
+        {
+        "AddressType": "Shipping",
+        "AddressLine1": "Webgility, Inc.",
+        "AddressLine2": "301",
+        "AddressLine3": "Howard Street",
+        "AddressLine4": "Ste 950",
+        "City": "San Francisco",
+        "Region": "CA",
+        "PostalCode": "94105",
+        "Country": "USA",
+        "AttentionTo": "Webgility, Inc."
+        }
+      ],
+      "Notes": "test notes for reference",
+      "Balance": 5000.51,
+      "IsTaxable": false,
+      "TaxId": null,
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+    }
+  }
+
+<h2> Get a customer by id </h2>
+The API interaction is used to get a customer by CustomerId field from an Accounting System. 
+
+'''Request'''
+ GET api.connect.webgility.com/v1/customers/{CustomerId}
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "Customer":
+     { 
+      "CustomerId": "15",
+      "FirstName": "John",
+      "MiddleName": "N",
+      "LastName": "Williams",
+      "CompanyName": "ABC Pvt Ltd",
+      "IsActive": true,
+      "Phones": [
+        {
+        "PhoneType": "PrimaryPhone",
+        "FullPhoneNumber": "123456789012345678901"
+         },
+        {
+        "PhoneType": "AlternatePhone",
+        "FullPhoneNumber": "234567890123456789012"
+         },
+        {
+        "PhoneType": "Mobile",
+        "FullPhoneNumber": "685438901234567896941"
+         },
+        {
+        "PhoneType": "Fax",
+        "FullPhoneNumber": "345678901234567890123"
+         }
+       ],    
+      "EmailAddress": "abc@pqr.com",
+      "Website": "www.abc-corp.com",
+      "Addresses": [   
+        {
+        "AddressType": "Billing",
+        "AddressLine1": "516-520",
+        "AddressLine2": "Main Street",
+        "AddressLine3": "Near Central Park",
+        "AddressLine4": "Opposite Rio Cafe",
+        "City": "NYC",
+        "Region": "NY",
+        "PostalCode": "52010",
+        "Country": "USA",
+        "AttentionTo": "Andrea",
+        },
+        {
+        "AddressType": "Shipping",
+        "AddressLine1": "Webgility, Inc.",
+        "AddressLine2": "301",
+        "AddressLine3": "Howard Street",
+        "AddressLine4": "Ste 950",
+        "City": "San Francisco",
+        "Region": "CA",
+        "PostalCode": "94105",
+        "Country": "USA",
+        "AttentionTo": "Webgility, Inc."
+        }
+      ],
+      "Notes": "test notes for reference",
+      "Balance": 5000.51,
+      "IsTaxable": false,
+      "TaxId": null,
+      "ResponseAt": "2014-02-28T16:15:14.261",
+      "CreatedAt": "2009-05-14T01:44:26.747",
+      "UpdatedAt": "2013-12-26T01:04:21.707"
+    }
+  }
+
+<h2> Add a new customer </h2>
+The API interaction is used to add a new customer in an Accounting System. Currently only single order posting is supported.
+
+'''Request'''
+ POST api.connect.webgility.com/v1/customers
+
+'''Sample Request'''
+
+ {
+  "Customers": [
+   {
+   "CustomerId": "7b03958c-55a1-4a39-a248-f5a147a5a50f",
+   "FirstName": "Sumit1242",
+   "MiddleName": "Singh1242",
+   "LastName": "Gehlot1242",
+   "CompanyName": "Webgility1",
+   "ParentId": "3",
+   "IsActive": false,
+   "Phones": {
+   "Phone": [{
+   "PhoneType": "Mobile",
+   "FullPhoneNumber": "9999999999"
+    }]
+   },
+   "EmailAddress": "sumitg@webgility.com",
+   "Website": "www.webgility.com",
+   "BankAccountNumber": "BA001122",
+   "Addresses": [
+   {
+   "AddressType": "BillingAddress",
+   "AddressLine1": "2703 Town Center Lane",
+   "City": "Sunnyvale",
+   "Country": "US",
+   "Region": "CA",
+   "PostalCode": "94086",
+   "AttentionTo": "POSTAL"
+   },
+   {
+   "AddressType": "ShippingAddress",
+   "AddressLine1": "511 Willson Lane",
+   "City": "Frankline",
+   "Country": "US",
+   "Region": "CA",
+   "PostalCode": "562001",
+   "AttentionTo": "STREET"
+   }
+   ] ,
+   "Notes": "My Notes",
+   "Balance": 10,
+   "IsTaxable": false,
+   "TaxId": "123456789",
+   }]
+   }
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "Customer": [
+      {
+       "CustomerId": "10",
+       "CustomerName": "Sumit1242 Gehlot1242",
+       "FirstName": "Sumit1242",
+       "MiddleName": "Singh1242",
+       "LastName": "Gehlot1242",
+       "CompanyName": "Webgility1",
+       "ParentId": "3",
+       "IsActive": true,
+       "Phones": {
+       "Phone": [
+       {
+       "PhoneType": "Mobile",
+       "FullPhoneNumber": "9999999999"
+       }
+       ]       
+       },
+       "EmailAddress": "sumitg@webgility.com",
+       "Website": "http://www.webgility.com",
+       "Addresses": [
+       {
+       "AddressType": "BillingAddress",
+       "AddressLine1": "POSTAL",
+       "AddressLine2": "2703 Town Center Lane",
+       "City": "Sunnyvale",
+       "Country": "US",
+       "Region": "CA",
+       "PostalCode": "94086"
+       },
+       {
+       "AddressType": "ShippingAddress",
+       "AddressLine1": "STREET",
+       "AddressLine2": "511 Willson Lane",
+       "City": "Frankline",
+       "Country": "US",
+       "Region": "CA",
+       "PostalCode": "562001"
+       }
+      ],
+       "Notes": "My Notes",
+       "Balance": 10,
+       "IsTaxable": false,
+       "ResponseAt": "2014-09-03T13:31:35.355Z",
+       "UpdatedAt": "2014-09-03T13:30:41Z",
+       "CreatedAt": "2014-09-03T13:30:41Z"
+     }
+   ]
+ }
+
+<h2> Update an existing customer </h2>
+The API interaction is used to update an existing customer in an Accounting System. Currently updating only single order at a time is supported.
+
+'''Request'''
+ PUT api.connect.webgility.com/v1/customers
+
+'''Sample Request'''
+
+ {
+  "Customers": [
+   {
+   "CustomerId": "10",
+   "FirstName": "Shiv",
+   "MiddleName": "Singh1242",
+   "LastName": "Gehlot1242",
+   "CompanyName": "Webgility1",
+   "ParentId": "3",
+   "IsActive": false,
+   "Phones": {
+   "Phone": [{
+   "PhoneType": "Mobile",
+   "FullPhoneNumber": "9999999999"
+    }]
+   },
+   "EmailAddress": "sumitg@webgility.com",
+   "Website": "www.webgility.com",
+   "BankAccountNumber": "BA001122",
+   "Addresses": [
+   {
+   "AddressType": "BillingAddress",
+   "AddressLine1": "2703 Town Center Lane",
+   "City": "Sunnyvale",
+   "Country": "US",
+   "Region": "CA",
+   "PostalCode": "94086",
+   "AttentionTo": "POSTAL"
+   },
+   {
+   "AddressType": "ShippingAddress",
+   "AddressLine1": "511 Willson Lane",
+   "City": "Frankline",
+   "Country": "US",
+   "Region": "CA",
+   "PostalCode": "562001",
+   "AttentionTo": "STREET"
+   }
+   ] ,
+   "Notes": "My Notes",
+   "Balance": 10,
+   "IsTaxable": false,
+   "TaxId": "123456789",
+   }]
+   }
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "Customer": [
+      {
+       "CustomerId": "10",
+       "CustomerName": "Shiv Gehlot1242",
+       "FirstName": "Shiv",
+       "MiddleName": "Singh1242",
+       "LastName": "Gehlot1242",
+       "CompanyName": "Webgility1",
+       "ParentId": "3",
+       "IsActive": true,
+       "Phones": {
+       "Phone": [
+       {
+       "PhoneType": "Mobile",
+       "FullPhoneNumber": "9999999999"
+       }
+       ]       
+       },
+       "EmailAddress": "sumitg@webgility.com",
+       "Website": "http://www.webgility.com",
+       "Addresses": [
+       {
+       "AddressType": "BillingAddress",
+       "AddressLine1": "POSTAL",
+       "AddressLine2": "2703 Town Center Lane",
+       "City": "Sunnyvale",
+       "Country": "US",
+       "Region": "CA",
+       "PostalCode": "94086"
+       },
+       {
+       "AddressType": "ShippingAddress",
+       "AddressLine1": "STREET",
+       "AddressLine2": "511 Willson Lane",
+       "City": "Frankline",
+       "Country": "US",
+       "Region": "CA",
+       "PostalCode": "562001"
+       }
+      ],
+       "Notes": "My Notes",
+       "Balance": 10,
+       "IsTaxable": false,
+       "ResponseAt": "2014-09-03T13:31:35.355Z",
+       "UpdatedAt": "2014-09-03T13:30:41Z",
+       "CreatedAt": "2014-09-03T13:30:41Z"
+     }
+   ]
+ }
+
+<h2> Count customers </h2>
+The API interaction is used to get the count of all customers in an Accounting System.
+
+'''Request'''
+ GET api.connect.webgility.com/v1/customers/count
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+  
+  {
+    "count": 57
+  }
