@@ -1,0 +1,87 @@
+<h3>Object name</h3> 
+ AppUserAccountingConnection
+
+<h3>Overview</h3> 
+
+{| class="wikitable"
+|-
+| URL
+| https://api.connect.webgility.com/v1/appuseraccountingconnection
+|-
+| Methods Supported
+| GET
+|-
+| Description
+| Allows you to get the accounting connection details of an end user
+|-
+|}
+
+<h3>Object Description</h3>
+AppUserAccountingConnection refers to the accounting connection details of an end-user for a developer application.
+
+<h3>Response Format</h3>
+The provided response fields are:
+
+{| class="wikitable"
+|-
+| Field
+| Type
+| Description
+|-
+| <code>AccountingSystemName</code>
+| string
+| Name of the Accounting System last connected by end-user (e.g. Xero, QuickBooks Online)
+|-
+| <code>IsConnected</code>
+| boolean
+| Whether end-user is currently connected to any accounting system
+|-
+| <code>IsConfigured</code>
+| boolean
+| Whether end-user has configured sync settings required for accounting sync
+|-
+| <code>IsProfileAvailable</code>
+| boolean
+| Whether profile is available for end-user in Connect
+|-
+| <code>ConnectURL</code>
+| string
+| URL for accounting connection of end-user
+|-
+| <code>ConfigureURL</code>
+| string
+| URL for configuring sync settings of end-user
+|-
+| <code>AccountingSyncHistoryURL</code>
+| string
+| URL for viewing Accounting sync history of end-user
+|-
+|} 
+
+<h1> Available API Interactions </h1>
+
+<h2> Get Accounting Connection details </h2>
+The API interaction is used to get the accounting connection details of an end user.  
+
+'''Request'''
+ GET api.connect.webgility.com/v1/appuseraccountingconnection
+
+'''Request data'''
+ (empty) 
+
+'''Sample response'''
+ 
+ HTTP/1.1 200 OK
+ 
+  {
+  "AppUserAccountingConnection": {
+    "AccountingSystemName": "Xero",
+    "IsConnected": true,
+    "IsConfigured": true,
+    "IsProfileAvailable": true,
+    "ConnectURL": "http://connect.webgility.com/order/ConnectToaccounting?AccessToken=skwy3n22mqile3894",
+    "ConfigureURL": "http://connect.webgility.com/order/EditAccountingSyncSettings?AccessToken=skwy3n22mqile3894",
+    "AccountingSyncHistoryURL": "http://connect.webgility.com/order/AccountingSyncHistory?AccessToken=skwy3n22mqile3894"
+  }
+ }
+ 
