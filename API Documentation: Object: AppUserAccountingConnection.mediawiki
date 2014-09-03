@@ -46,15 +46,15 @@ The provided response fields are:
 |-
 | <code>ConnectURL</code>
 | string
-| URL for accounting connection of end-user
+| URL to send end-user to establish Connection with accounting system (QuickBooks, Xero)
 |-
 | <code>ConfigureURL</code>
 | string
-| URL for configuring sync settings of end-user
+| URL to send end-user to configure sync settings that are required prior to start accounting sync
 |-
 | <code>AccountingSyncHistoryURL</code>
 | string
-| URL for viewing Accounting sync history of end-user
+| URL to send end-user to view history of his Accounting sync
 |-
 |} 
 
