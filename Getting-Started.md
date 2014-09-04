@@ -65,7 +65,7 @@ Here is sample code to implement the User Registration workflow:
 > ```
 
 **b) Connect to Accounting: place this link anywhere in your App to enable the end user to connect to their accounting system:**
-https://connect.webgility.com/login/ConnectToaccounting?AccessToken= [User’s Access Token]
+https://connect.webgility.com/order/ConnectToaccounting?AccessToken= [User’s Access Token]
 
 When the user clicks this link, the accounting connection workflow should be initiated in a popup window (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). The user will login to their accounting system, grant access to the platform and configure their sync settings.
 
@@ -119,10 +119,10 @@ See sample code for GET _`[API Name]`_:
 > ```
 
 **d) Config Widget: place this link anywhere in your App to enable the end user to change their accounting sync settings:**
-https://connect.webgility.com/login/EditAccountingSyncSetting?AccessToken= [User’s Access Token]
+https://connect.webgility.com/order/EditAccountingSyncSettings?AccessToken= [User’s Access Token]
 
 **e) History Widget: place this link anywhere in your App to enable the end user to see a history of syncs performed:**
-https://connect.webgility.com/login/AccountingSyncHistory?AccessToken= [User’s Access Token]
+https://connect.webgility.com/order/AccountingSyncHistory?AccessToken= [User’s Access Token]
 
 ### 4. TEST 
 
