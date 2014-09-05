@@ -77,8 +77,11 @@ The API interaction registers an end-user to a developer application.
 
 '''Sample Request'''
 
- 
- "6GLH7B3a4kTilrN7TPrG7d9TMiUILb7hxlRSZ", "LiNLXnox0Z1cl7IX0hXjoGoSWDjlLwhqIuXny/n9j9Q=","abc@webgility.com"
+ {
+  "appKey": "z0z3bRAZOEWSmNUlPgU60c5eRiDD98eR4%2fUCh0ey%2b2o7BxdD7GJx9HZmQc3ZVDqE",
+  "appSecret": "tC+lsPHpLJkyrGzkzRxqLGbaVd234foI3ZSrs1d5Yco=",
+  "userEmail": "abdulq+test55@webgility.com"
+}
  
 '''Sample Response'''
  
