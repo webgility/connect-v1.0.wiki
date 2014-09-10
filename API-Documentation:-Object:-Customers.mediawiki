@@ -193,6 +193,7 @@ The API interaction is used to get list of all the customers from an Accounting 
     "Customers":
      { 
       "CustomerId": "1",
+      "CustomerName": "John Williams",
       "FirstName": "John",
       "MiddleName": "N",
       "LastName": "Williams",
@@ -271,6 +272,7 @@ The API interaction is used to get a customer by CustomerId field from an Accoun
     "Customer":
      { 
       "CustomerId": "15",
+      "CustomerName": "John Williams",
       "FirstName": "John",
       "MiddleName": "N",
       "LastName": "Williams",
