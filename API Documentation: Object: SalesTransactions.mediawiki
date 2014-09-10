@@ -87,7 +87,7 @@ The provided response fields are:
 <h1> Available API Interactions </h1>
 
 <h3> Get all sales transactions for a particular customer </h3>
-The API interaction is used to get summary of all sales transactions for a particular customer from an Accounting System. To retrieve sales transactions, you must use 'where' clause with value for any one of the following fields: CustomerName or CustomerId or CustomerEmail Id as request parameter.
+The API interaction is used to get summary of all sales transactions for a particular customer from an Accounting System. To retrieve sales transactions, you must use 'where' clause with value for any one of the following fields: CustomerName or CustomerId or EmailAddress as request parameter.
 
 <br/>
 '''Request'''
@@ -95,6 +95,10 @@ The API interaction is used to get summary of all sales transactions for a parti
 
 '''Request data'''
  GET api.connect.webgility.com/v1/salestransactions?where=SalesTransactions.CustomerName='Shivpal Raghuwanshi'
+ OR
+ GET api.connect.webgility.com/v1/salestransactions?where=SalesTransactions.EmailAddress='test@webgility.com'
+ OR
+ GET api.connect.webgility.com/v1/salestransactions?where=SalesTransactions.CustomerId='1'
 
 '''Sample response'''
  
