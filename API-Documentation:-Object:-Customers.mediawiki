@@ -335,7 +335,7 @@ The API interaction is used to get a customer by CustomerId field from an Accoun
   }
 
 <h2> Add a new customer </h2>
-The API interaction is used to add a new customer in an Accounting System. Currently only single order posting is supported.
+The API interaction is used to add a new customer in an Accounting System. Currently only single customer posting is supported.
 
 '''Request'''
  POST api.connect.webgility.com/v1/customers
@@ -444,7 +444,7 @@ The API interaction is used to add a new customer in an Accounting System. Curre
  }
 
 <h2> Update an existing customer </h2>
-The API interaction is used to update an existing customer in an Accounting System. Currently updating only single order at a time is supported.
+The API interaction is used to update an existing customer in an Accounting System. Currently updating only single customer at a time is supported.
 
 '''Request'''
  PUT api.connect.webgility.com/v1/customers
