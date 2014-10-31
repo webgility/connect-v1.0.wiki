@@ -5,7 +5,7 @@
   * [Code Samples](https://github.com/webgility/connect-v1.0/wiki/Code-Samples)
   * [[Filtering]]
   * [Pagination](https://github.com/webgility/connect-v1.0/wiki/Pagination)
-# Table of Contents
+
 * [API Documentation](https://github.com/webgility/connect-v1.0/wiki)
   * [Accounts API](https://github.com/webgility/connect-v1.0/wiki/Accounts-API)
   * [AppUserAccountingConnection API](https://github.com/webgility/connect-v1.0/wiki/AppUserAccountingConnection-API)
