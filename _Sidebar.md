@@ -1,4 +1,3 @@
-# Table of Contents
   * [Home](https://github.com/webgility/connect-v1.0/wiki)
 
   * [How To Use](https://github.com/webgility/connect-v1.0/wiki/Getting-Started)
