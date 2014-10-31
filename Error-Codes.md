@@ -29,3 +29,8 @@ Possible solutions
 | col 1 is |  left-aligned | $1600 |
 | col 2 is |    centered   |   $12 |
 | col 3 is | right-aligned |    $1 |
+
+# 30
+- Application (accounting, validation and other application errors) - Category code: 10 
+- Authentication, billing & licensing  - Category code:  20
+- System & infrastructure  - Category code:  30
