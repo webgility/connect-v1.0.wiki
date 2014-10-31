@@ -11,15 +11,15 @@ Visit the [Getting Started](https://github.com/webgility/connect-v1.0/wiki/Getti
 ***
 
 Read the documentation for individual objects made available in the API (Beta):<BR />
-[API Documentation: Object: Accounts](https://github.com/webgility/connect-v1.0/wiki/Accounts-API)<BR />
-[API Documentation: Object: AppUserAccountingConnection](https://github.com/webgility/connect-v1.0/wiki/AppUserAccountingConnection-API)<BR />
-[API Documentation: Object: AppUsers](https://github.com/webgility/connect-v1.0/wiki/AppUsers-API)<BR />
-[API Documentation: Object: Customers](https://github.com/webgility/connect-v1.0/wiki/Customers-API)<BR />
-[API Documentation: Object: Invoices](https://github.com/webgility/connect-v1.0/wiki/Invoices-API)<BR />
-[API Documentation: Object: Items](https://github.com/webgility/connect-v1.0/wiki/Items-API)<BR />
-[API Documentation: Object: ManualJournals](https://github.com/webgility/connect-v1.0/wiki/ManualJournals-API)<BR />
-[API Documentation: Object: Orders](https://github.com/webgility/connect-v1.0/wiki/Orders-API)<BR />
-[API Documentation: Object: SalesTransactions](https://github.com/webgility/connect-v1.0/wiki/SalesTransactions-API)<BR />
-[API Documentation: Object: Vendors](https://github.com/webgility/connect-v1.0/wiki/Vendors-API)<BR />
+[Accounts API](https://github.com/webgility/connect-v1.0/wiki/Accounts-API)<BR />
+[AppUserAccountingConnection API](https://github.com/webgility/connect-v1.0/wiki/AppUserAccountingConnection-API)<BR />
+[AppUsers API](https://github.com/webgility/connect-v1.0/wiki/AppUsers-API)<BR />
+[Customers API](https://github.com/webgility/connect-v1.0/wiki/Customers-API)<BR />
+[Invoices API](https://github.com/webgility/connect-v1.0/wiki/Invoices-API)<BR />
+[Items API](https://github.com/webgility/connect-v1.0/wiki/Items-API)<BR />
+[ManualJournals API](https://github.com/webgility/connect-v1.0/wiki/ManualJournals-API)<BR />
+[Orders API](https://github.com/webgility/connect-v1.0/wiki/Orders-API)<BR />
+[SalesTransactions API](https://github.com/webgility/connect-v1.0/wiki/SalesTransactions-API)<BR />
+[Vendors API](https://github.com/webgility/connect-v1.0/wiki/Vendors-API)<BR />
 
 More objects coming soon.
