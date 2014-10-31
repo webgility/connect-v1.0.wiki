@@ -1,13 +1,10 @@
 # Table of Contents
   * [Home](https://github.com/webgility/connect-v1.0/wiki)
-
   * [Getting Started](https://github.com/webgility/connect-v1.0/wiki/Getting-Started)
-
   * [HTTP Status Codes](https://github.com/webgility/connect-v1.0/wiki/Error-Codes)
   * [Error Codes](https://github.com/webgility/connect-v1.0/wiki/Error-Codes)
     * [10013](https://github.com/webgility/connect-v1.0/wiki/error-codes#10013)
     * [10016](https://github.com/webgility/connect-v1.0/wiki/Error-Codes#10016)
-
   * [API Documentation](https://github.com/webgility/connect-v1.0/wiki)
     * [Accounts API](https://github.com/webgility/connect-v1.0/wiki/Accounts-API)
     * [AppUserAccountingConnection API](https://github.com/webgility/connect-v1.0/wiki/AppUserAccountingConnection-API)
