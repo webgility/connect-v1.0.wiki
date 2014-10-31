@@ -25,4 +25,4 @@
   * [10016](https://github.com/webgility/connect-v1.0/wiki/Error-Codes#10016)
   * [Application Errors](https://github.com/webgility/connect-v1.0/wiki/error-codes#10)
   * [Authentication Errors](https://github.com/webgility/connect-v1.0/wiki/error-codes#20)
-  * [System Errors](https://github.com/webgility/connect-v1.0/wiki/error-codes#30)
+  * [[System Errors|Error Codes#wiki-30]]
