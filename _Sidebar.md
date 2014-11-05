@@ -6,7 +6,7 @@
 
 * [[Code Samples]]
   * [.Net](https://github.com/webgility/connect-v1.0/wiki/code-samples#.net)
-    * [User Registration workflow](https://github.com/webgility/connect-v1.0/wiki/code-samples#For implementation of User Registration workflow)
+    * [User Registration workflow](https://github.com/webgility/connect-v1.0/wiki/code-samples#For-implementation-of-User-Registration-workflow)
   * [Java](https://github.com/webgility/connect-v1.0/wiki/code-samples#java)
 
 * [[API Documentation]]
