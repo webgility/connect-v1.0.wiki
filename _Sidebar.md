@@ -3,6 +3,7 @@
   * [Connect Workflows](https://github.com/webgility/connect-v1.0/wiki/Connect-Workflows)
   * [[Filtering]]
   * [[Pagination]] 
+  * Sync Settings Configuration
 
 * [[Code Samples]]
   * [.Net](https://github.com/webgility/connect-v1.0/wiki/code-samples#.net)
