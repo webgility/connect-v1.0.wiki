@@ -6,7 +6,7 @@
   * Sync Settings Configuration
 
 * [[Code Samples]]
-  * [c#](https://github.com/webgility/connect-v1.0/wiki/code-samples#c#)
+  * [C#](https://github.com/webgility/connect-v1.0/wiki/code-samples#c#)
   * [Java](https://github.com/webgility/connect-v1.0/wiki/code-samples#java)
   * [PHP](https://github.com/webgility/connect-v1.0/wiki/code-samples#php)
    
