@@ -1,6 +1,6 @@
 Sample code for integration with Webgility Connect API is available in GitHub.
 
-## .Net
+## C#
 **For implementation of User Registration workflow**
 
 ```c#
