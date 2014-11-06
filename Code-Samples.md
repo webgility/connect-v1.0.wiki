@@ -2,7 +2,8 @@ Sample code for integration with Webgility Connect API is available in GitHub.
 
 ## .Net
 ### For implementation of User Registration workflow
-```dot net
+
+```php
 { string result = String.Empty; 
 //API end point is base url for eg: https://api.connect.webgility.com/v1/  
 //AppUsers is name of API  
