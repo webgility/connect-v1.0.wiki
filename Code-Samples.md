@@ -96,57 +96,162 @@ return Json(apiResponse.ToString());
 
 ## PHP
 ### For implementation of API Client
+Client.php
+<?php
+class Client
+{
+	public function callApi($url,$data='',$type='GET',$access_token)
+	{
+		$ch = curl_init();
+		if($type=='GET')
+		{
+			curl_setopt($ch, CURLOPT_URL,trim($url));
+			curl_setopt($ch, CURLOPT_HTTPGET, TRUE);
+		}else
+		{
+			curl_setopt($ch, CURLOPT_URL,trim($url));
+			curl_setopt($ch, CURLOPT_POST, TRUE);
+			curl_setopt($ch, CURLOPT_POSTFIELDS,$data );
+		}
+		curl_setopt($ch, CURLOPT_HTTPHEADER,  array(
+													'content-length:'.strlen($data),
+													'content-type: application/json',													
+													'Authorization:Bearer '.$access_token	
+													));
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		
+		$server_output = curl_exec ($ch);
+		curl_close ($ch);
+		
+		if(isset($server_output) && strlen($server_output)>0)
+		{
+			return $server_output;
+			exit();			
+		}else
+		{
+				
+			return 'Error';
+		}
+	}
+	
+	public function callApiuser($url,$data,$type='GET')
+	{
+
+		$ch = curl_init();
+		
+		$postData = '';
+		
+		$postData = json_encode($data);
+		
+		//echo $url.'?'.$postData;
+		//die();
+		curl_setopt($ch, CURLOPT_URL,trim($url).'?'.$postData);
+		curl_setopt($ch, CURLOPT_POST, TRUE);
+		curl_setopt($ch, CURLOPT_POSTFIELDS,$postData );
+			
+		
+		curl_setopt($ch, CURLOPT_HTTPHEADER,  array(
+													'content-length:'.strlen($postData),
+													'content-type: application/json'													
+														
+													));
+													
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+		
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		$server_output = curl_exec ($ch);
+		curl_close ($ch);
+		
+		if(isset($server_output) && strlen($server_output)>0)
+		{
+			return $server_output;
+			exit();			
+		}else
+		{
+				
+			return 'Error';
+		}
+	}
+}
 
 ### For implementation of GET Token
 
+<?php 
+
+	#Include the API client
+	require_once('Client.php');
+	
+	#It’s the Consumer Key. Will be obtained from developer center.
+	$appKey = 'xl8dQuGuOiZVlg5TsCJUXFM%2bD0xbaTj%2fOrP3mXNQBXgDPOMItUto2p%2bdJ1SxKgfv8ZzCwuOwW57oO%2b4hzhypXg%3d%3d';
+	
+	#It’s the app Secret. Will be obtained from developer center.
+	$appSecret = 'GYW5Cs2TSqAmz1+2834QhVI1rdI/zobM3IL6ptD2xKo=';
+	
+	#Create object of API client.
+	$client = new Client();
+	
+	
+	#Prepare the post data to send in request.
+	$postData = '';
+	$data['appKey'] = $appKey;
+	$data['appSecret'] = $appSecret;
+	
+	#Email to get token.
+	$data['userEmail'] = 'example@example.com';
+	
+	#Make a request on API server to get token.
+	$server_output = $client->callApiuser('https://api.connect.webgility.com/v1/AppUsers',$data,'POST');
+	
+	#Printi the out put.  
+	echo $server_output;
+
+?>
+
+
 ### For implementation of GET [API Name]
 
-<?php
-session_start();
-set_time_limit(0);
-require('oAuth.config.php');
-$config = new WgOAuthconfig();
-$apiname = $_REQUEST['apiname'];
-$url = $config::CONNECT_API_GETDATA_URL.$_REQUEST['apiname'];
-if($_REQUEST['apiname']=='Orders')
-{
-  echo $server_output = callApi($url,$_REQUEST,'POST');
-}else
-{
-  echo $server_output = callApi($url,array(),'GET');
-}
-die();
-
-function callApi($url,$parameters,$type='GET')
-  {
-      $ch = curl_init();
-      $data = http_build_query($parameters);
-      $wcPac = $_SESSION['access_token'];     
-      if($type=='GET')
-      {
-curl_setopt($ch, CURLOPT_URL,$url);
-          curl_setopt($ch, CURLOPT_HTTPGET, TRUE);
-      }else
-      {
-          curl_setopt($ch, CURLOPT_URL,$url);
-          curl_setopt($ch, CURLOPT_POST, TRUE);
-          curl_setopt($ch, CURLOPT_POSTFIELDS,$data );
-      }
-      curl_setopt($ch, CURLOPT_HTTPHEADER,  array('content-length:'.strlen($data), 'Authorization:Bearer '.$wcPac));
-      curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-      curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-      curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-      $server_output = curl_exec ($ch);
-
-      curl_close ($ch);
-
-      if(isset($server_output) && strlen($server_output)>0)
-      {
-          return $server_output;
-          exit();         
-      }else
-      {   
-          return 'Error';
-      }
-  }
-?>
+'''php
+<?php 
+	
+	#Include the API client
+	require_once('Client.php');
+	
+	#It’s the ACCESS TOKEN obtained from AppUsers METHOD.
+	$access_token = 'feE411411373026PblVa6yhj4';
+	
+	#Create object of API client.
+	$client = new Client();	
+	
+	#Make a request on API server to get AppUserAccountingConnection.
+	echo ' <strong><br>#1 Method : AppUserAccountingConnection</strong> </br>';
+	echo $server_output = $client->callApi('https://api.connect.webgility.com/v1/AppUserAccountingConnection','','GET',$access_token);
+	
+	#Make a request on API server to get Accounts.
+	echo ' <strong><br>#2 Method : Accounts </strong>';
+	echo $server_output = $client->callApi('https://developer.webgility.com/api/v1/Accounts','','GET',$access_token);
+	
+	#Make a request on API server to get Customers.
+	echo '<strong><br>#3 Method : Customers </strong>';
+	echo $server_output = $client->callApi('https://developer.webgility.com/api/v1/Customers','','GET',$access_token);
+	
+	#Make a request on API server to get Vendors.
+	echo ' <strong><br>#4 Method : Vendors </strong>';
+	echo $server_output = $client->callApi('https://developer.webgility.com/api/v1/Vendors','','GET',$access_token);
+	
+	#Make a request on API server to get Invoices.
+	echo '<strong><br>#5 Method : Invoices </strong>';
+	echo $server_output = $client->callApi('https://developer.webgility.com/api/v1/Invoices','','GET',$access_token);
+	
+	#Make a request on API server to get ManualJournals.
+	echo ' <strong><br>#6 Method : ManualJournals</strong>';
+	echo $server_output = $client->callApi('https://developer.webgility.com/api/v1/ManualJournals','','GET',$access_token);
+	
+	#Make a request on API server to get Items.
+	echo ' <strong><br>#7 Method : Items </strong>';
+	echo $server_output = $client->callApi('https://developer.webgility.com/api/v1/Items','','GET',$access_token);
+	
+?>'''
