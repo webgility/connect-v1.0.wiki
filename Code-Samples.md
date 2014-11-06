@@ -93,12 +93,152 @@ return Json(apiResponse.ToString());
 
 ## Java
 **For implementation of User Registration workflow**
-```
+
+```java
+
+<% @ page language="java" import="java.util.*" %>
+<% @ page language="java" import="org.scribe.builder.*" %>
+<% @ page language="java" import="org.scribe.builder.api.*" %>
+<% @ page language="java" import="org.scribe.model.*" %>
+<% @ page language="java" import="org.scribe.oauth.*" %>
+<% @ page language="java" import="java.net.*" %>
+<% @ page language="java" import="java.io.*" %>
+<%
+URL url;
+HttpURLConnection connection = null;  
+
+try 
+{
+//initialize the essential parameter 
+     String apiKey = "AMPiCpvp%2bKo6JddBTNv3SgT5qc8OOh%2f1f7GFOOFvRpYTQ8I9%2bo66D1At578DEmwfJ%2f%2bhdSZLr7ue1IY7tmD4sg%3d%3d";
+     String apiSecret = "HmXwdIlDwugAVnhXbstq3ql2L643mW2xW43CInZZJgU=";
+     String email = "cpsingh+test@webgility.com";
+
+//create the url 
+  url = new URL("https://developer.webgility.com/api/v1/AppUsers");
+
+//creating the post data
+  String data = "{\"appKey\":\"" + apiKey + "\",\"appSecret\":\"" + apiSecret + "\",\"userEmail\":\"" + email + "\"}";
+
+//opening the url connection by using POST method
+  connection = (HttpURLConnection)url.openConnection();
+  connection.setRequestMethod("POST");
+  connection.setRequestProperty("Accept-Charset", "UTF-8");
+
+//setting the content type to be json
+  connection.setRequestProperty("Content-Type","application/json");
+
+//setting the length			
+  connection.setRequestProperty("Content-Length", "" + Integer.toString(data.getBytes().length));
+  connection.setUseCaches (false);
+  connection.setDoInput(true);
+  connection.setDoOutput(true);
+
+//posting data on the request
+  DataOutputStream wr = new DataOutputStream (connection.getOutputStream ());
+  wr.writeBytes (data);
+  wr.flush ();
+
+//closing the output stream
+  wr.close ();
+
+//getting the response code and message
+  int code = connection.getResponseCode();
+  String message = connection.getResponseMessage();
+
+//Get Response	
+  InputStream is = connection.getInputStream();
+  BufferedReader rd = new BufferedReader(new InputStreamReader(is));
+  String line;
+
+//creating the response in StringBuffer
+  StringBuffer responseStr = new StringBuffer(); 
+  while((line = rd.readLine()) != null) 
+    {
+    responseStr.append(line);
+    responseStr.append('\r');
+    }
+  rd.close();
+//writing the response on browser
+  out.println(responseStr.toString());
+} 
+
+catch (Exception e) 
+ {
+  e.printStackTrace();
+  } 
+
+finally 
+ {
+   if(connection != null) 
+   {
+    connection.disconnect(); 
+   }
+}   
+%>
 ```
 
 **For implementation of GET [API Name]**
 
-```
+```java
+
+<%@ page language="java" import="java.util.*" %>
+<%@ page language="java" import="org.scribe.builder.*" %>
+<%@ page language="java" import="org.scribe.builder.api.*" %>
+<%@ page language="java" import="org.scribe.model.*" %>
+<%@ page language="java" import="org.scribe.oauth.*" %>
+<%@ page language="java" import="java.net.*" %>
+<%@ page language="java" import="java.io.*" %>
+<%
+URL url;
+HttpURLConnection connection = null;  
+try 
+{
+//initialize the essential parameter 
+  String Token = "Hp5YU1410272406PzEGHUDUsr";
+
+//create the url 
+  url = new URL("https://developer.webgility.com/api/v1/AppUserAccountingConnection");
+
+//opening the url connection using GET method
+  connection = (HttpURLConnection)url.openConnection();
+  connection.setRequestMethod("GET");
+  connection.setRequestProperty("Authorization", "Bearer " + Token);
+
+//getting the response code and message
+  int code = connection.getResponseCode();
+  String message = connection.getResponseMessage();
+
+//Get Response	
+  InputStream is = connection.getInputStream();
+  BufferedReader rd = new BufferedReader(new InputStreamReader(is));
+  String line;
+//creating the response in StringBuffer
+   StringBuffer responseStr = new StringBuffer(); 
+   while((line = rd.readLine()) != null) 
+   {
+     responseStr.append(line);
+     responseStr.append('\r');
+   }
+   rd.close();
+
+//writing the response on browser
+  out.println(responseStr.toString());
+} 
+
+catch (Exception e) 
+{
+  e.printStackTrace();
+ } 
+ 
+finally 
+{
+   if(connection != null) 
+   {
+     connection.disconnect(); 
+   }
+ }
+%>
 ```
 ## PHP
 **For implementation of API Client**
