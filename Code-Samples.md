@@ -1,7 +1,7 @@
 Sample code for integration with Webgility Connect API is available in GitHub.
 
 ## .Net
-### For implementation of User Registration workflow
+**For implementation of User Registration workflow**
 
 
 ```.net
@@ -51,7 +51,7 @@ Sample code for integration with Webgility Connect API is available in GitHub.
         }
 ```
 
-### For implementation of GET [API Name]
+**For implementation of GET [API Name]**
 
 ```
 {
@@ -92,18 +92,19 @@ return Json(apiResponse.ToString());
 ```
 
 ## Java
-### For implementation of User Registration workflow
+**For implementation of User Registration workflow**
 ```
 ```
 
-### For implementation of GET [API Name]
+**For implementation of GET [API Name]**
 
 ```
 ```
 ## PHP
-### For implementation of API Client
+**For implementation of API Client**
 
-```<?php
+```php
+<?php
 class Client
 {
 	public function callApi($url,$data='',$type='GET',$access_token)
@@ -182,11 +183,13 @@ class Client
 			return 'Error';
 		}
 	}
-}```
+}
+```
 
-### For implementation of GET Token
+**For implementation of GET Token**
 
 ```php
+
 <?php 
 
 	#Include the API client
@@ -216,12 +219,14 @@ class Client
 	#Printi the out put.  
 	echo $server_output;
 
-?>```
+?>
+```
 
 
-### For implementation of GET [API Name]
+**For implementation of GET [API Name]**
 
 ```php
+
 <?php 
 	
 	#Include the API client
@@ -261,4 +266,5 @@ class Client
 	echo ' <strong><br>#7 Method : Items </strong>';
 	echo $server_output = $client->callApi('https://developer.webgility.com/api/v1/Items','','GET',$access_token);
 	
-?>```
+?>
+```
