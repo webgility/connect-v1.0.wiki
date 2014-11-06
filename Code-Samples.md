@@ -3,8 +3,8 @@ Sample code for integration with Webgility Connect API is available in GitHub.
 ## .Net
 **For implementation of User Registration workflow**
 
+```c#
 
-```.net
 {
   string result = String.Empty;
   //API end point is base url for eg: https://api.connect.webgility.com/v1/
@@ -53,7 +53,7 @@ Sample code for integration with Webgility Connect API is available in GitHub.
 
 **For implementation of GET [API Name]**
 
-```
+```c#
 {
 // Get API Response
 public JsonResult GetData(string apiname)
