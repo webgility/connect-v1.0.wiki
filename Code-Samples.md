@@ -53,6 +53,7 @@ Sample code for integration with Webgility Connect API is available in GitHub.
 
 ### For implementation of GET [API Name]
 
+```
 {
 // Get API Response
 public JsonResult GetData(string apiname)
@@ -88,13 +89,17 @@ return Json(apiResponse.ToString());
             }
         }
  }
+```
 
 ## Java
 ### For implementation of User Registration workflow
+```
+```
 
 ### For implementation of GET [API Name]
 
-
+```
+```
 ## PHP
 ### For implementation of API Client
 
