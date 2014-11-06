@@ -94,10 +94,11 @@ return Json(apiResponse.ToString());
 
 ### For implementation of GET [API Name]
 
+
 ## PHP
 ### For implementation of API Client
-Client.php
-<?php
+
+```<?php
 class Client
 {
 	public function callApi($url,$data='',$type='GET',$access_token)
@@ -176,10 +177,11 @@ class Client
 			return 'Error';
 		}
 	}
-}
+}```
 
 ### For implementation of GET Token
 
+```php
 <?php 
 
 	#Include the API client
@@ -209,12 +211,12 @@ class Client
 	#Printi the out put.  
 	echo $server_output;
 
-?>
+?>```
 
 
 ### For implementation of GET [API Name]
 
-'''php
+```php
 <?php 
 	
 	#Include the API client
@@ -254,4 +256,4 @@ class Client
 	echo ' <strong><br>#7 Method : Items </strong>';
 	echo $server_output = $client->callApi('https://developer.webgility.com/api/v1/Items','','GET',$access_token);
 	
-?>'''
+?>```
