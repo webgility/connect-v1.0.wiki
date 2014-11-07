@@ -13,16 +13,12 @@ There are 3 modules - 10, 20, 30
 - Authentication, billing & licensing  - Category code:  20
 - System & infrastructure  - Category code:  30
 
-## 11110
-**Message** <br/> test qwerty message
+## 10010
+**Message** <br/> No Account found.
 <br/><br/> **Possible causes** 
 <br/> test cause
 <br/><br/> **Possible solutions**
 <br/> If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
-
-## 10010
-**Message** <br/> No Account found.
-
 
 ## 10011
 **Message** <br/> AccountId not found.
