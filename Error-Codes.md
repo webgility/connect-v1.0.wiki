@@ -174,9 +174,6 @@ There are 3 modules - 10, 20, 30
 ## 10060
 **Message** <br/> The email address field in this order is blank, where as you have selected 'YES' for 'To be emailed' in QuickBooks Sync Settings. To post this order change the setting to 'NO'.
 
-## 50061
-**Message** <br/> Unable to find your Connect Cloud account. Please contact Support: developersupport@webgility.com or (877) 753-5373
-
 ## 10062
 **Message** <br/> Your Xero Sync Settings are not properly configured. Go to your Connect Cloud account, re-connect to your Xero organization and configure the Xero Sync settings again.
 
@@ -204,10 +201,10 @@ There are 3 modules - 10, 20, 30
 ## 10070
 **Message** <br/> An error occurred in Xero as character limit for one or more order fields exceeded. Update the order data on store and then click Refresh button in Errors tab to sync again or contact Webgility Support team at developersupport@webgility.com.
 
-## 10001
+## 10071
 **Message** <br/> Unable to process. Please try again or contact Support: developersupport@webgility.com or (877) 753-5373
 
-## 10002
+## 10072
 **Message** <br/> {0} Please contact Support: developersupport@webgility.com or (877) 753-5373
 
 ## 10073
@@ -236,3 +233,6 @@ There are 3 modules - 10, 20, 30
 
 ## 10081
 **Message** <br/> Value of {0} field is invalid.
+
+## 20061
+**Message** <br/> Unable to find your Connect Cloud account. Please contact Support: developersupport@webgility.com or (877) 753-5373
