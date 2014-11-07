@@ -25,8 +25,3 @@
 * [[HTTP Status Codes]]
 
 * [[Error Codes]]
-  * [10013](https://github.com/webgility/connect-v1.0/wiki/error-codes#10013)
-  * [10016](https://github.com/webgility/connect-v1.0/wiki/Error-Codes#10016)
-  * [Application Errors](https://github.com/webgility/connect-v1.0/wiki/error-codes#10)
-  * [Authentication Errors](https://github.com/webgility/connect-v1.0/wiki/error-codes#20)
-  * [[System Errors|Error Codes#wiki-30]]
