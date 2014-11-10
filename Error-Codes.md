@@ -234,5 +234,8 @@ There are 3 modules - 10, 20, 30
 ## 10081
 **Message** <br/> Value of {0} field is invalid.
 
+## 10990
+**Message** <br/> Message same as received from Accounting System
+
 ## 20061
 **Message** <br/> Unable to find your Connect Cloud account. Please contact Support: developersupport@webgility.com or (877) 753-5373
