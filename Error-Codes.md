@@ -70,7 +70,7 @@ There are 3 modules - 10, 20, 30
 **Message** <br/> ManualJournalId not found.
 
 ## 10026
-**Message** <br/> Posting more than one ManualJournals is not yet supported.
+**Message** <br/> Posting more than one ManualJournal is not yet supported.
 
 ## 10027
 **Message** <br/> ManualJournalId can not be empty.
@@ -94,7 +94,7 @@ There are 3 modules - 10, 20, 30
 **Message** <br/> Invalid ManualJournalId. ManualJournalId should be a valid number for QuickBooks Online.
 
 ## 10034
-**Message** <br/> Invalid ManualJournalId. ManualJournalId should be a 36 charater long for Xero.
+**Message** <br/> Invalid ManualJournalId. ManualJournalId should always be 36 charater long for Xero.
 
 ## 10035
 **Message** <br/> Invalid Journal LineAmountTypes. This must be either 'EXCLUSIVE', 'INCLUSIVE' or 'NOTAX'.
@@ -175,28 +175,28 @@ There are 3 modules - 10, 20, 30
 **Message** <br/> The email address field in this order is blank, where as you have selected 'YES' for 'To be emailed' in QuickBooks Sync Settings. To post this order change the setting to 'NO'.
 
 ## 10062
-**Message** <br/> Your Xero Sync Settings are not properly configured. Go to your Connect Cloud account, re-connect to your Xero organization and configure the Xero Sync settings again.
+**Message** <br/>Your Xero Sync Settings are not properly configured. Re-connect to your Xero organization and configure the Xero Sync settings again.
 
 ## 10063
-**Message** <br/> Your QuickBooks Sync Settings are not properly configured. Go to your Connect Cloud account, re-connect to your QuickBooks company file and configure the QB Sync settings again.
+**Message** <br/> Your QuickBooks Sync Settings are not properly configured. Re-connect to your QuickBooks company file and configure the QB Sync settings again.
 
 ## 10064
-**Message** <br/> Your QuickBooks seems to be disconnected. Visit the Connect Cloud and re-connect your QuickBooks company file and then try again.
+**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 
 ## 10065
-**Message** <br/> You have reached the maximum limit for creating Approved Invoices in your Xero account. Please move to a your Xero pricing plan.
+**Message** <br/> You have reached the maximum limit for creating Approved Invoices in your Xero account. Please upgrade your Xero pricing plan.
 
 ## 10066
-**Message** <br/> The access token has not been authorized or has been revoked by the user. Go to your Connect Cloud dashboard, disconnect your Xero organization and then connect to your Xero organization again.
+**Message** <br/> The access token has not been authorized or has been revoked by the user. Re-connect to your Xero organization and then try again.
 
 ## 10067
 **Message** <br/> The transaction date cannot be before the period lock date. Please go to your Xero Organization settings and change the period lock date. For more details, refer http://help.xero.com/#Settings_LockDate
 
 ## 10068
-**Message** <br/> Item not found on Xero Organization. Go to the Connect Cloud dashboard and refresh Xero Sync Settings and try again to post the order.
+**Message** <br/> Item not found in Xero Organization. Refresh Xero Sync Settings and try again to post the order.
 
 ## 10069
-**Message** <br/> This Invoice # is already created in Xero. To post this order, you can change the option under 'Invoice # in Xero should be assigned by' to Xero from Connect Cloud's sync settings.
+**Message** <br/> This Invoice # is already created in Xero. To post this order, you can change the option under 'Invoice # in Xero should be assigned by' to Xero sync settings.
 
 ## 10070
 **Message** <br/> An error occurred in Xero as character limit for one or more order fields exceeded. Update the order data on store and then click Refresh button in Errors tab to sync again or contact Webgility Support team at developersupport@webgility.com.
@@ -214,16 +214,16 @@ There are 3 modules - 10, 20, 30
 **Message** <br/> Customer not found for CustomerId
 
 ## 10075
-**Message** <br/> Your Xero Organization seems to be disconnected. Visit the Connect Cloud and re-connect your Xero Organization and then try again.
+**Message** <br/> Your Xero Organization seems to be disconnected. Re-connect your Xero Organization and then try again.
  
 ## 10076
 **Message** <br/> Order already posted to {0}.
 
 ## 10077
-**Message** <br/> Error while creating new customer: QB Sync failed. The order can not be posted to QuickBooks as the Customer billing name is sent empty. You can either edit the Customer billing name in store or change your QB Sync settings in Connect Cloud Account for creating new customers.
+**Message** <br/> Error while creating new customer: QB Sync failed. The order can not be posted to QuickBooks as the Customer billing name is sent empty. You can either edit the Customer billing name in store or change your QB Sync settings for creating new customers.
 
 ## 10078
-**Message** <br/> Error while creating new contact: Xero Sync failed. The order can not be posted to Xero as the Customer billing name is sent empty. You can either edit the Customer billing name in store or change your Xero Sync settings in Connect Cloud Account for creating new contacts.
+**Message** <br/> Error while creating new contact: Xero Sync failed. The order can not be posted to Xero as the Customer billing name is sent empty. You can either edit the Customer billing name in store or change your Xero Sync settings for creating new contacts.
 
 ## 10079
 **Message** <br/> Unable to create item because of invalid char (:)
@@ -235,7 +235,7 @@ There are 3 modules - 10, 20, 30
 **Message** <br/> Value of {0} field is invalid.
 
 ## 10990
-**Message** <br/> Message same as received from Accounting System
+**Message** <br/> Message is displayed same as received from Accounting System.
 
 ## 20061
 **Message** <br/> Unable to find your Connect Cloud account. Please contact Support: developersupport@webgility.com or (877) 753-5373
