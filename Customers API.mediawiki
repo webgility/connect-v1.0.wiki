@@ -1,3 +1,10 @@
+** Update POST/ PUT request eg 
+**POST - remove customer id from request
+**remove 's' from object name
+Request and response changed to "Customer" post /put every where
+Previously,it was Customers for Request as request can contain multiple customers but we give msg "Currently Not supported" 
+for response : if it's single then Customer else Customers
+
 <h3>Object name</h3> 
  Customers
 
