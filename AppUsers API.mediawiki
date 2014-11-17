@@ -1,3 +1,5 @@
+** If Appuser already existing, return message - "" (if same app/ if different app)
+
 <h3>Object name</h3> 
  AppUsers
 
