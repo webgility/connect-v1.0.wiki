@@ -8,9 +8,11 @@ You can now enable the end user to connect to his accounting system by placing t
 
 The user will login to his accounting system, grant access to the accounting system and configure Connect sync settings. Please note that the end-user must complete the configuration of sync settings in order to continue.
 
-Click here (link to image) to see the screenshots of Connect & Accounting system screens that end-user would see in this workflow.
+Below is Click here (link to image) to see the screenshots of Connect & Accounting system screens that end-user would see in this workflow.
 
 Once the end-user completes the accounting connection and sync settings configuration, he would be directed back to your Callback URL with the message AccountingSystem=[Accounting system name]&NextStep=ReadyToSync.
+
+![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
 
 ###2. Edit Accounting Sync Settings
 
