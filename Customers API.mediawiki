@@ -1,4 +1,4 @@
-** Update POST/ PUT request eg 
+** Update POST/ PUT request eg - see draft 19 sep
 **POST - remove customer id from request
 **remove 's' from object name
 Request and response changed to "Customer" post /put every where
