@@ -1,0 +1,1 @@
+Select 'always allow pop-up' in all browsers - see # 36144
