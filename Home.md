@@ -1,4 +1,4 @@
-Welcome to Webgility Connect. To use these APIs, you must have a developer account with Webgility Connect. Visit our developer center to get started: https://developer.webgility.com/
+Welcome to Webgility Connect. 
 
 Webgility Connect Platform enables applications and developers to seamlessly integrate with rich data in multiple accounting systems (QuickBooks and Xero) through Webgility Connect REST APIs.
 
@@ -23,3 +23,5 @@ Read the documentation for individual objects made available in the API (Beta):<
 [Vendors API](https://github.com/webgility/connect-v1.0/wiki/Vendors-API)<BR />
 
 More objects coming soon.
+
+To use these APIs, you must have a developer account with Webgility Connect. Visit our developer center to get started: https://developer.webgility.com/
