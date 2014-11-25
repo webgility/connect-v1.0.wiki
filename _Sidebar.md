@@ -1,11 +1,6 @@
 * [[Home]] 
 * [How To Use](https://github.com/webgility/connect-v1.0/wiki/Getting-Started)
   * [Connect Workflows](https://github.com/webgility/connect-v1.0/wiki/Connect-Workflows)
-    * First Time User
-    * Edit Accounting Sync Settings
-    * Accounting Sync
-    * Accounting Sync History
-    * Change Accounting Company
   * [[Filtering]]
   * [[Pagination]] 
   * [Sync Settings Configuration](https://github.com/webgility/connect-v1.0/wiki/Sync-Settings-Configuration)
