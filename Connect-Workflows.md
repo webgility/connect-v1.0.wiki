@@ -1,4 +1,9 @@
 ###1. First Time User
+<!--- 
+Comment: To add images in GitHub folder: Open 'GitHub', clone the repository on desktop, add images in the folder on desktop, go back to GitHub and save the uncommitted changes by entering summary & description, click 'commit to master', click 'sync'. Its done.
+--->
+![alt text](https://github.com/webgility/connect-v1.0/blob/master/images/first-time-user.png "First Time User
+")
 
 Once you build an application and integrate it with Connect APIs, your end-user can start using it in a seemless manner.
 
@@ -11,8 +16,6 @@ The user will login to his accounting system, grant access to the accounting sys
 Below is Click here (link to image) to see the screenshots of Connect & Accounting system screens that end-user would see in this workflow.
 
 Once the end-user completes the accounting connection and sync settings configuration, he would be directed back to your Callback URL with the message AccountingSystem=[Accounting system name]&NextStep=ReadyToSync.
-
-![alt text](https://github.com/webgility/connect-v1.0/blob/master/images/accounting-sync-history.png "Logo Title Text 1")
 
 ###2. Edit Accounting Sync Settings
 
