@@ -12,7 +12,7 @@ Below is Click here (link to image) to see the screenshots of Connect & Accounti
 
 Once the end-user completes the accounting connection and sync settings configuration, he would be directed back to your Callback URL with the message AccountingSystem=[Accounting system name]&NextStep=ReadyToSync.
 
-![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
+![alt text](https://github.com/webgility/connect-v1.0/blob/master/images/accounting-sync-history.png "Logo Title Text 1")
 
 ###2. Edit Accounting Sync Settings
 
