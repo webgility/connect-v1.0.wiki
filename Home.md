@@ -10,7 +10,7 @@ Visit the [Getting Started](https://github.com/webgility/connect-v1.0/wiki/Getti
 
 ***
 
-Read the documentation for individual objects made available in the API (Beta):<BR />
+Read the documentation for individual objects made available in the API:<BR />
 [Accounts API](https://github.com/webgility/connect-v1.0/wiki/Accounts-API)<BR />
 [AppUserAccountingConnection API](https://github.com/webgility/connect-v1.0/wiki/AppUserAccountingConnection-API)<BR />
 [AppUsers API](https://github.com/webgility/connect-v1.0/wiki/AppUsers-API)<BR />
