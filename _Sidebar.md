@@ -1,5 +1,6 @@
 * [[Home]] 
 * [How To Use](https://github.com/webgility/connect-v1.0/wiki/Getting-Started)
+  * [[Getting Started]] 
   * [Connect Workflows](https://github.com/webgility/connect-v1.0/wiki/Connect-Workflows)
   * [[Filtering]]
   * [[Pagination]] 
