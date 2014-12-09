@@ -14,7 +14,7 @@ The number of states and attributes behind the HTTP question mark should not go 
 - In Accounts API - Account Type and Classification are not supported for OrderBy in QBO, so not support in API order by for both Acc systems
 - AMOUNTPAID (total-balance) is also not supported for Invoices by QBO, hiding from API filters and order by
 
-#### Use of AND & OR Operators<br\>
+#### Use of Logical Operators<br\>
 ---------------------
 We would currently support use of only ‘AND’ operator while querying since QBO supports only AND while XERO supports AND as well as OR.
 If you want to filter for express a complex query, use parentheses and python’s bitwise or and and operators:
