@@ -10,6 +10,8 @@ The number of states and attributes behind the HTTP question mark should not go 
 
 #### Fields Supported
 ------------------------------------
+https://docs.google.com/a/webgility.com/document/d/1n8DTfY1jCYvhnhsVi9Q38eU0Khi9802ubsLutO-h0xc/edit
+
 - In filters, most of the fields are 'case sensitive' - as not supported b Accounting system.
 - List of fields supported vs not supported?
 - QBO does not supports Manual Journal  DESCRIPTION, so hiding it from supported fields
