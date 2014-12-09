@@ -8,6 +8,8 @@ e.g. GET https://api.connect.webgility.com/v1/accounts?where=AccountId=’55’A
 
 The number of states and attributes behind the HTTP question mark should not go out of the maximum limit of HTTP URL limit=2048 characters & the values for query parameters have to be URL-encoded. 
 
+#### Fields Supported
+------------------------------------
 - In filters, most of the fields are 'case sensitive' - as not supported b Accounting system.
 - List of fields supported vs not supported?
 - QBO does not supports Manual Journal  DESCRIPTION, so hiding it from supported fields
