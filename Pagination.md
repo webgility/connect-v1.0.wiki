@@ -13,3 +13,5 @@ desc (optional parameter) = It ‘s value can be true or false(default). If its 
 Format to be used: /api/v1/invoices?limit=25&offset=50{&orderby=invoiceid{&desc=true}}
 
 Reference - https://docs.recurly.com/api/basics/pagination
+https://developers.google.com/chart/interactive/docs/querylanguage#Where
+http://peewee.readthedocs.org/en/latest/peewee/querying.html
