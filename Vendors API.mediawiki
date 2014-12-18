@@ -291,7 +291,7 @@ The API interaction is used to get a vendor by VendorId field from an Accounting
       "UpdatedAt": "2013-12-26T01:04:21.707"
     }
   }
-
+<!---
 <h2> Count vendors </h2>
 The API interaction is used to get the count of all vendors in an Accounting System.
 
@@ -308,3 +308,4 @@ The API interaction is used to get the count of all vendors in an Accounting Sys
   {
     "count": 57
   }
+--->
