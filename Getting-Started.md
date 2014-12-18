@@ -13,56 +13,8 @@ _**Note:**_ If you’re building your app on [http://localhost](http://localhost
 
 **a) User Registration and get the end-user’s Access Token:** Register end users on Connect platform using POST method of AppUsers API and sending the App Key, App Secret and end-user’s Email ID as request parameters (<a href="https://developer.webgility.com/Content/Images/Partner_Sandbox/workflow1large.png#new_window" target="_blank">Check the workflow here</a>). The end-user’s Access Token would be returned as API response. You must persist this Access Token for all future platform interactions for the user.
 
-Here is sample code to implement the User Registration workflow:
+[Click here](https://github.com/webgility/connect-v1.0/wiki/code-samples) to see the sample code for implementing the User Registration workflow.
 
-**.Net Code Sample** 
-
-> ``` cpp
->{
->       string result = String.Empty;
->       //API end point is base url for eg: https://api.connect.webgility.com/v1/
->	//AppUsers is name of API
->	//client_id is consumer key for application
->	//client_secret is consumer secret for application
->       var apiendpoint = ApiEndpoint + "AppUsers?client_id=" + Url.Encode(clientId) + "&client_secret=" + Url.Encode(clientSecret) + "&userEmail=" + Url.Encode(UserEmail);
-             
->	//Creating httpClient and send request to API 
->	using (HttpClient httpClient = new HttpClient())
->              {
->		//getting API Response 
->                  	var apiResponse = httpClient.PostAsync(apiendpoint,null).Result;
-
->                   	httpClient.DefaultRequestHeaders.Accept.Add(  new MediaTypeWithQualityHeaderValue("application/json"));
->		//check if API Response is true
->                  if (apiResponse.IsSuccessStatusCode)
->                  {
->                      	result = apiResponse.Content.ReadAsStringAsync().Result;						
->		//converting response to class object
->                      	var response = JsonConvert.DeserializeObject<UserResponseDTO> (result);
->                          	if (!string.IsNullOrEmpty(response.User.AccesToken))
->                      	{
->			//store accessToken to future use
->                          		Session["accessToken"] = response.User.AccesToken;
->                           		ViewBag.msg = response.User.message;
->                       	}
->                       	else {
->                           		ViewBag.msg = response.User.message;
->                           		return View("Index");
->                       	}
->                       	return View("Account");
-
->                   }
->                  else
->                   {
->                       if (apiResponse.StatusCode == System.Net.HttpStatusCode.NotFound)
->                       {
->                           return Json("API not" + "found");
->                       }
->                       return Json(apiResponse.ToString());
->                   }
->               }
->           }
-> ```
 
 **b) Connect to Accounting: place this link anywhere in your App to enable the end user to connect to their accounting system:**
 https://connect.webgility.com/order/ConnectToaccounting?AccessToken= [User’s Access Token]
@@ -72,57 +24,22 @@ When the user clicks this link, the accounting connection workflow should be ini
 After completion of the accounting connection workflow, the platform will return to your callback URL with the message 
 `AccountingSystem=QBO&Nextstep=Readytosync`.
 
+
 **c) Write your accounting integration code:**
 Refer to API documentation and begin writing code to implement the API calls relevant to your application. Use the API Test tool to see capabilities of each end-point.
 
 You can use GET method of Init API to know the configuration status of an end-user. See API documentation for details.
 
-See sample code for GET _`[API Name]`_:
+[Click here](https://github.com/webgility/connect-v1.0/wiki/code-samples) to see the sample code for GET _`[API Name]`_.
 
-**.Net Code Sample**
-> ``` cpp
-> {
-> // Get API Response
-> public JsonResult GetData(string apiname)
->         	{
->             	string  token = Session["accessToken"].ToString();
->             	string result = String.Empty;
->             	var apiendpoint = ApiEndpoint + apiname;
-
->             	ServicePointManager.ServerCertificateValidationCallback = delegate(object s, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
->                 { 
-> return true; 
-> };
-
->             	using (HttpClient httpClient = new HttpClient())
->             	{
-> 	// Provide Access token as "Authorization Bearer" in request header
->                 httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
->                 var apiResponse = httpClient.GetAsync(apiendpoint).Result;
->                 
->                if (apiResponse.IsSuccessStatusCode)
->                 {
->                  	result = apiResponse.Content.ReadAsStringAsync().Result;
-> return Json(result, JsonRequestBehavior.AllowGet);
->                 }
->                 else
->                 {
->                  	if (apiResponse.StatusCode == System.Net.HttpStatusCode.NotFound)
->                     	{
->                    	return Json("No " + apiname + " found");
->                     	}
-> return Json(apiResponse.ToString());
->                 }
->             }
->         }
->  }
-> ```
 
 **d) Config Widget: place this link anywhere in your App to enable the end user to change their accounting sync settings:**
 https://connect.webgility.com/order/EditAccountingSyncSettings?AccessToken= [User’s Access Token]
 
+
 **e) History Widget: place this link anywhere in your App to enable the end user to see a history of syncs performed:**
 https://connect.webgility.com/order/AccountingSyncHistory?AccessToken= [User’s Access Token]
+
 
 ### 4. TEST 
 
