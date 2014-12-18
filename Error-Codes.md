@@ -1,3 +1,5 @@
+https://docs.google.com/a/webgility.com/spreadsheets/d/1tcfIMkKDFD0o_zzyKHmsSX3clsEPKAGmL2E1w9D-al4/edit#gid=0
+
 Whenever any error occurs in response to an API call, the response contains details of [HTTP error code](https://github.com/webgility/connect-v1.0/wiki/HTTP-Status-Codes) as well as Internal error code. 
 
 **Format**
