@@ -35,7 +35,7 @@ Hence, if any of your end-user manually creates a new customer in his Accounting
 ---------------------
 Currently, only ‘AND’ operator is supported for querying Connect APIs. Querying using 'OR' operator is not yet supported due to limitation in some of the Accounting systems. 
 
-While using 'AND'operator,there is no restriction on the number of fields that can be used for querying. 
+While using 'AND' operator, there is no restriction on the number of fields that can be used for querying. 
 <br\>
 
 #### Use of Comparison Operators<br\>
