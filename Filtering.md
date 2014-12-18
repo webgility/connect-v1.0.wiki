@@ -16,13 +16,13 @@ APIs support querying for only selected fields with respect to each API. The fie
 
 |API name | Fields that can be used for Querying GET Data |
 |:--------|:---------------------------------------------|
-|Accounts | ACCOUNTID, ACCOUNTCODE, NAME, TYPE, CLASSIFICATION, ISACTIVE| 
-|Customers| CUSTOMERID, CUSTOMERNAME, FIRSTNAME, LASTNAME, COMPANYNAME, ISACTIVE, EMAILADDRESS |
-|Invoices | INVOICEID, INVOICENUMBER, INVOICEDATE, DUEDATE, AMOUNTDUE, STATUS, TOTAL |
-|Items |ITEMID |
-|ManualJournals |MANUALJOURNALID, JOURNALDATE |
-|SalesTransactions |CUSTOMERNAME, EMAILADDRESS, CUSTOMERID |
-|Vendors |VENDORID, FIRSTNAME, LASTNAME, COMPANYNAME, ISACTIVE, EMAILADDRESS |
+|Accounts | AccountId, AccountCode, Name, Type, Classification, IsActive| 
+|Customers| CustomerId, CustomerName, FirstName, Lastname, CompanyName, IsActive, EmailAddress |
+|Invoices | InvoiceId, InvoiceNumber, InvoiceDate, DueDate, AmountDue, Status, Total|
+|Items |ItemId |
+|ManualJournals |ManualJournalId, JournalDate |
+|SalesTransactions |CustomerId, CustomerName, EmailAddress |
+|Vendors |VendorId, VendorName, FirstName, Lastname, CompanyName, IsActive, EmailAddress |
 
 We suggest you to always use 'case sensitive' data for names and values of various fields while querying data as some Accounting System do not support 'case-insenstive' values for few fields. 
 
