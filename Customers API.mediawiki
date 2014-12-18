@@ -73,7 +73,7 @@ The provided response fields are:
 |-
 | <code>Website</code>
 | string
-| Website address for customer
+| Website address for customer <br/> ''Not available for a PUT/ POST request''
 |-
 | <code>BankAccountNumber</code>
 | integer
@@ -89,7 +89,7 @@ The provided response fields are:
 |-
 | <code>Balance</code>
 | double
-| Specifies the open balance amount or the amount unpaid by the customer. For the create operation, this represents the opening balance for the customer. When returned in response to the query request it represents the current open balance (unpaid amount) for that customer.
+| Specifies the open balance amount or the amount unpaid by the customer. For the create operation, this represents the opening balance for the customer. When returned in response to the query request it represents the current open balance (unpaid amount) for that customer. <br/> ''Not available for a PUT/ POST request''
 |-
 | <code>IsTaxable</code>
 | boolean
@@ -372,7 +372,6 @@ If Customer is already existing in Accounting System, then an error message is r
     }]
    },
    "EmailAddress": "sumitg@webgility.com",
-   "Website": "www.webgility.com",
    "BankAccountNumber": "BA001122",
    "Addresses": [
    {
@@ -395,7 +394,6 @@ If Customer is already existing in Accounting System, then an error message is r
    }
    ] ,
    "Notes": "My Notes",
-   "Balance": 10,
    "IsTaxable": false,
    "TaxId": "123456789",
    }]
@@ -487,7 +485,6 @@ PUT Customers updates customers ONLY if CustomerId is existing in Accounting Sys
     }]
    },
    "EmailAddress": "sumitg@webgility.com",
-   "Website": "www.webgility.com",
    "BankAccountNumber": "BA001122",
    "Addresses": [
    {
@@ -510,7 +507,6 @@ PUT Customers updates customers ONLY if CustomerId is existing in Accounting Sys
    }
    ] ,
    "Notes": "My Notes",
-   "Balance": 10,
    "IsTaxable": false,
    "TaxId": "123456789",
    }]
