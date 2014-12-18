@@ -140,7 +140,7 @@ The API interaction is used to get an account by AccountCode from an Accounting 
       "UpdatedAt": "2013-12-26T01:04:21.707"
       }
   }
-
+<!---
 <h2> Count accounts </h2>
 The API interaction is used to get the count of all accounts in an Accounting System.
 
@@ -157,3 +157,4 @@ The API interaction is used to get the count of all accounts in an Accounting Sy
   {
     "count": 201
   }
+--->
