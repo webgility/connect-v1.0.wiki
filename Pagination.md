@@ -7,8 +7,8 @@ Connect APIs support pagination for retrieving records from Accounting System us
 ------------------
 The limit clause is used to limit the number of returned rows. It specifies the maximum number of total records returned within a single API request and defaults to 100. Limit clause can be used to change the number of returned rows to any other value (with maximum limit of 100). 
 
-In case limit> 100 is specified, then following error is returned in response to the API call:
-<br\> {"status":"400","message":"Limit value 1001 is not supported. Maximum limit value allowed is 100"}
+In case limit value is specified as negative or more than 100, then following error is returned in response to the API call:
+<br\> {"status":"400","message":"Limit value {value} is not supported. Limit value allowed between 1 to 100."}
 
 **2. offset**
 ------------------
