@@ -26,11 +26,6 @@ APIs support querying for only selected fields with respect to each API. The fie
 
 We suggest you to always use 'case sensitive' data for names and values of various fields while querying data as some Accounting System do not support 'case-insenstive' values for few fields. 
 
-In order to maintain data security, we retrieve most of the data directly from Accounting System. But we do store certain information in our database and use it while retrieving filtered data to boost up our performance. 
-E.g. Customers data 
-
-Hence, if any of your end-user manually creates a new customer in his Accounting system after the last data download, then CustomerId for that customer would not be available in our database. And so querying for that CustomerId would return an error message: ‘No Customer found for this Email Address’.
-
 #### Use of Logical Operators<br\>
 ---------------------
 Currently, only ‘AND’ operator is supported for querying Connect APIs. Querying using 'OR' operator is not yet supported due to limitation in some of the Accounting systems. 
