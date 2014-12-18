@@ -32,6 +32,10 @@ The provided response fields are:
 | string
 | Vendor Identifier
 |-
+| <code>VendorName</code>
+| string
+| Name of vendor or organisation
+|- 
 | <code>FirstName</code>
 | string
 | First name of vendor (max length = 255)
@@ -181,6 +185,7 @@ The API interaction is used to get list of all the vendors from an Accounting Sy
     "Vendors":
      { 
       "VendorId": "1",
+      "VendorName": "John Williams",
       "FirstName": "John",
       "MiddleName": "N",
       "LastName": "Williams",
@@ -245,6 +250,7 @@ The API interaction is used to get a vendor by VendorId field from an Accounting
     "Vendor":
      { 
       "VendorId": "21",
+      "VendorName": "John Williams",
       "FirstName": "John",
       "MiddleName": "N",
       "LastName": "Williams",
