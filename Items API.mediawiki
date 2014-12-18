@@ -219,7 +219,7 @@ The API interaction is used to get an item by ItemId from an Accounting System.
       "UpdatedAt": "2013-12-26T01:04:21.707"
      }
  }
-
+<!---
 <h2> Count items </h2>
 The API interaction is used to get the count of all items in an Accounting System.
 
@@ -236,3 +236,4 @@ The API interaction is used to get the count of all items in an Accounting Syste
   {
     "count": 101
   }
+--->
