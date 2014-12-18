@@ -342,9 +342,11 @@ The API interaction is used to get a customer by CustomerId field from an Accoun
   }
 
 <h2> Add a new customer </h2>
-The API interaction is used to create a new customer in an Accounting System. Currently only single customer posting is supported.  
+The API interaction is used to create a new customer in an Accounting System. 
 
-If Customer is already existing in Accounting System, then an error mssage is returned: “A customer already exists in Accounting system with same CustomerName. Please use a different CustomerName.”
+Currently only single customer posting is supported. If more than one customer is sent in request, then an error message is returned: “Posting more than one customer is not yet supported”
+
+If Customer is already existing in Accounting System, then an error message is returned: “A customer already exists in Accounting system with same CustomerName. Please use a different CustomerName.”
 
 
 '''Request'''
@@ -454,9 +456,11 @@ If Customer is already existing in Accounting System, then an error mssage is re
  }
 
 <h2> Update an existing customer </h2>
-The API interaction is used to update an existing customer in an Accounting System. Currently updating only single customer at a time is supported.
+The API interaction is used to update an existing customer in an Accounting System. 
 
-PUT Customers updates customers ONLY if CustomerId is existing in Accounting System. If CustomerId is not found in Accounting System then an error message is returned: "Customer not found for CustomerId {value}."
+Currently updating only single customer at a time is supported. If more than one customer is sent in request, then an error message is returned: “Updating more than one customer is not yet supported”
+
+PUT Customers updates customers ONLY if CustomerId is existing in Accounting System. If CustomerId is not found in Accounting System, then an error message is returned: "Customer not found for CustomerId {value}."
 
 
 '''Request'''
