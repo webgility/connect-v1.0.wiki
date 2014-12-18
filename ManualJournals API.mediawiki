@@ -222,7 +222,7 @@ The API interaction is used to get a manual journal by ManualJournalId field fro
       "UpdatedAt": "2013-12-26T01:04:21.707"
     }
   }
-
+<!---
 <h2> Count manual journals </h2>
 The API interaction is used to get the count of all manual journals in an Accounting System.
 
@@ -239,3 +239,4 @@ The API interaction is used to get the count of all manual journals in an Accoun
   {
     "count": 120
   }
+--->
