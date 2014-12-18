@@ -342,7 +342,7 @@ The API interaction is used to get a customer by CustomerId field from an Accoun
   }
 
 <h2> Add a new customer </h2>
-The API interaction is used to add a new customer in an Accounting System. Currently only single customer posting is supported.
+The API interaction is used to create a new customer in an Accounting System. Currently only single customer posting is supported.  If Customer is already existing in Accounting System, then an error would be returned with message - “A customer already exists in Accounting system with same CustomerName. Please use a different CustomerName.”
 
 '''Request'''
  POST api.connect.webgility.com/v1/customers
