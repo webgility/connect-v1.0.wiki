@@ -89,8 +89,9 @@ The API interaction is used to get summary of all sales transactions for a parti
  GET api.connect.webgility.com/v1/salestransactions
 
 '''Request data'''
+
  GET api.connect.webgility.com/v1/salestransactions?where=CustomerName='Shivpal Raghuwanshi'
- 
+OR 
  GET api.connect.webgility.com/v1/salestransactions?where=EmailAddress='test@webgility.com'ANDCustomerId='1'
 
 '''Sample response'''
