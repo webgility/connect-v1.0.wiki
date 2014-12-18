@@ -13,142 +13,128 @@ The details of all the possible Internal Error Codes is as given below.
 ## 10010
 **Message** <br/> No Account found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Account
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Account field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10011
 **Message** <br/> AccountId not found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Account Id
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Account Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10012
 **Message** <br/> No Customer found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Customer
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Customer field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10013
 **Message** <br/> CustomerId not found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Customer Id
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Customer Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10014
 **Message** <br/> Invalid request. Please check request data and try again.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided invalid request data 
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the format and values of request data. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10015
 **Message** <br/> Posting more than one customer is not yet supported.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided more than 1 Customer data while using POST Customers API
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Limit the data to single customer and post customers one at a time. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10016
 **Message** <br/> CustomerId field can not be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank CustomerId
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the CustomerId field and send non-blank value. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10017
 **Message** <br/> Invalid CustomerId.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> <br/> You have provided an invalid Customer Id
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the format and value in Customer Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10018
 **Message** <br/> FirstName or LastName field can not be empty. 
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank Customer Name
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Customer Name field and send non-blank Firstname and/ or LastName. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10019
 **Message** <br/> CompanyName field can not be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank CompanyName
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Company Name field and send non-blank value in it. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10020
 **Message** <br/> No Invoice found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Invoice
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Invoice details and the matching criteria. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10021
 **Message** <br/> InvoiceId not found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Invoice Id
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Invoice Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+
 
 ## 10022
 **Message** <br/> No Item found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/>You have provided an invalid Item
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Item details and the matching criteria. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10023
 **Message** <br/> ItemId not found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Item Id
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Item Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10024
 **Message** <br/> No ManualJournal found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Manual Journal
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Manual Journal details and the matching criteria. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10025
 **Message** <br/> ManualJournalId not found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/>You have provided an invalid Manual Journal Id
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
-
+<br/> Check the Manual Journal Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<!---
 ## 10026
 **Message** <br/> Posting more than one ManualJournal is not yet supported.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10027
 **Message** <br/> ManualJournalId can not be empty.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10028
 **Message** <br/> Description can not be empty.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10029
 **Message** <br/> JournalDate can not be empty.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+--->
 
 ## 10030
 **Message** <br/> Invalid date format. Supported date format is 'yyyy-MM-ddTHH:mm:ssZ'.
