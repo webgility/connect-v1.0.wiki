@@ -558,7 +558,7 @@ The API interaction is used to update an existing customer in an Accounting Syst
      }
    ]
  }
-
+<!---
 <h2> Count customers </h2>
 The API interaction is used to get the count of all customers in an Accounting System.
 
@@ -575,3 +575,4 @@ The API interaction is used to get the count of all customers in an Accounting S
   {
     "count": 57
   }
+--->
