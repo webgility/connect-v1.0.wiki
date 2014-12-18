@@ -1,19 +1,20 @@
-### Sample description, Format, Modules 
-Refer https://docs.google.com/a/webgility.com/document/d/1n8DTfY1jCYvhnhsVi9Q38eU0Khi9802ubsLutO-h0xc/edit
+Whenever any error occurs in response to an API call, the response contains details of [HTTP error code](https://github.com/webgility/connect-v1.0/wiki/HTTP-Status-Codes) as well as Internal error code. 
 
-There are 3 modules - 10, 20, 30 
+**Error Format**
+---------------------
+In case any error occurs in API call, the API response would be in below format:
 
-| Tables   |      Are      |  Cool |
-|----------|:-------------:|------:|
-| col 1 is |  left-aligned | $1600 |
-| col 2 is |    centered   |   $12 |
-| col 3 is | right-aligned |    $1 |
+<br\>HTTP 1.1/ {HTTP error code}
+<br\>{"status" : "{HTTP error code}", "message":"{Error message}","code": {Internal error code}, "more info": "{URL to Documentation of Internal Error Code}"
 
-- Application (accounting, validation and other application errors) - Category code: 10 
-- Authentication, billing & licensing  - Category code:  20
-- System & infrastructure  - Category code:  30
+For e.g. If there is a validation error and 'Customer Id' could not be found then the API response would be as follows:
+<br\>HTTP 1.1/ 401
+<br\>{"status" : "401", "message":"CustomerId not found","code": 10013, "more 
+info": "https://github.com/webgility/connect-v1.0/wiki/error-codes#10010"}
 
-## 10010
+The details of all the possible Internal Error Codes is as given below.
+
+#### 10010
 **Message** <br/> No Account found.
 <br/><br/> **Possible causes** 
 <br/> test cause
