@@ -472,7 +472,7 @@ The API interaction is used to get an invoice by InvoiceId field from an Account
     }
    ]
   }
-
+<!---
 <h2> Count invoices </h2>
 The API interaction is used to get the count of all invoices in an Accounting System.
 
@@ -489,3 +489,4 @@ The API interaction is used to get the count of all invoices in an Accounting Sy
   {
     "count": 95
   }
+--->
