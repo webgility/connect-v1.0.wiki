@@ -1,4 +1,6 @@
 Pagination
+- In Accounts API - Account Type and Classification are not supported for OrderBy in QBO, so not support in API order by for both Acc systems
+- AMOUNTPAID (total-balance) is also not supported for Invoices by QBO, hiding from API filters and order by
 
 - fyi, currently get data by limit filter is not normalized as Xero does not support limit for all apis
 and offset is supported for customer and invoice only so its also not like QBO
