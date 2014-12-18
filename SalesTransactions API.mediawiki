@@ -23,7 +23,23 @@ Sales Transactions is the collection of all sales transactions created in the ac
 
 The provided response fields are:
 
+{| class="wikitable"
+|-
+| Field
+| Type
+| Description
+|-
+| <code>SalesTransaction</code>
+| reference type
+| An array of sales transactions. See below for the layout of sales transaction.
+|-
+| <code>ResponseAt</code>
+| datetime
+| UTC timestamp when the response is sent by the server
+|-
+}
 
+The SalesTransaction field: Addresses gives the details of addresses for the customer. It is an array of addresses, each with the following properties: 
 {| class="wikitable"
 |-
 | Field
@@ -77,10 +93,6 @@ The provided response fields are:
 | <code>Total</code>
 | double
 | Total of Invoice tax inclusive (i.e. SubTotal + TotalTax)
-|-
-| <code>ResponseAt</code>
-| datetime
-| UTC timestamp when the response is sent by the server
 |-
 |} 
 
