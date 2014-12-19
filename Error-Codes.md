@@ -28,7 +28,7 @@ The details of all the possible Internal Error Codes is as given below.
 ## 10012
 **Message** <br/> No Customer found.
 <br/><br/> **Possible causes** 
-<br/> You have provided an invalid Customer Id
+<br/> You have provided an invalid Customer Id or there is no Customer data in your Accounting System
 <br/><br/> **Possible solutions**
 <br/> Check the Customer Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
@@ -84,7 +84,7 @@ The details of all the possible Internal Error Codes is as given below.
 ## 10020
 **Message** <br/> No Invoice found.
 <br/><br/> **Possible causes** 
-<br/> You have provided an invalid Invoice
+<br/> You have provided an invalid Invoice Id or there is no Invoice in your Accounting System
 <br/><br/> **Possible solutions**
 <br/> Check the Invoice details and the matching criteria. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
@@ -95,11 +95,10 @@ The details of all the possible Internal Error Codes is as given below.
 <br/><br/> **Possible solutions**
 <br/> Check the Invoice Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
-
 ## 10022
 **Message** <br/> No Item found.
 <br/><br/> **Possible causes** 
-<br/>You have provided an invalid Item
+<br/>You have provided an invalid Item or there is no Item in your Accounting System or Offset value may be more than Limit 
 <br/><br/> **Possible solutions**
 <br/> Check the Item details and the matching criteria. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
@@ -113,7 +112,7 @@ The details of all the possible Internal Error Codes is as given below.
 ## 10024
 **Message** <br/> No ManualJournal found.
 <br/><br/> **Possible causes** 
-<br/> You have provided an invalid Manual Journal
+<br/> You have provided an invalid Manual Journal or there is no manual journal in your Accounting System
 <br/><br/> **Possible solutions**
 <br/> Check the Manual Journal details and the matching criteria. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
@@ -135,10 +134,16 @@ The details of all the possible Internal Error Codes is as given below.
 
 ## 10029
 **Message** <br/> JournalDate can not be empty.
+--->
 
 ## 10030
 **Message** <br/> Invalid date format. Supported date format is 'yyyy-MM-ddTHH:mm:ssZ'.
+<br/><br/> **Possible causes** 
+<br/>You have provided a date field in invalid format
+<br/><br/> **Possible solutions**
+<br/> Enter all date fields in UTC format 'yyyy-MM-ddTHH:mm:ssZ'. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
+<!---
 ## 10031
 **Message** <br/> JournalLines can not be empty.
 
@@ -166,16 +171,16 @@ The details of all the possible Internal Error Codes is as given below.
 ## 10039
 **Message** <br/> Updating more than one customer is not yet supported.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided more than 1 Customer data while using PUT Customers API
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Limit the data to single customer and update customers one at a time. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10040
 **Message** <br/> No Sales Transaction found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided invalid request data or there is no Sales transactions in your Accounting System
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the format and values of request data. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10041
 **Message** <br/> No Vendor found.
