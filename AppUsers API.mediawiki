@@ -1,5 +1,3 @@
-** If Appuser already existing, return message - "" (if same app/ if different app)
-
 <h3>Object name</h3> 
  AppUsers
 
@@ -82,7 +80,7 @@ The API interaction registers an end-user to a developer application.
  {
   "appKey": "z0z3bRAZOEWSmNgU8eR4%2fUCh0ey%2b2o7BxdD7GJx9HZmQc3ZVDqE",
   "appSecret": "tC+lsPHpLJkyrGzkzGbaVd234foI3ZSrs1d5Yco=",
-  "userEmail": "abdulq+test55@webgility.com"
+  "userEmail": "test55@webgility.com"
    }
  
 '''Sample Response'''
@@ -92,7 +90,7 @@ The API interaction registers an end-user to a developer application.
   {
     "AppUser":
        {
-      "Message": "User with email abdulq+test@webgility.com created.",
+      "Message": "User with email test55@webgility.com created.",
       "AccessToken": "asnylajso780saasa",
        }
   }
