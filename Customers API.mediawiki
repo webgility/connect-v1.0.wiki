@@ -1,5 +1,4 @@
 ** Update POST/ PUT request eg - see draft 19 sep
-**POST - remove customer id from request
 
 <h3>Object name</h3> 
  Customers
