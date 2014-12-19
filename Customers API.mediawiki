@@ -1,16 +1,5 @@
 ** Update POST/ PUT request eg - see draft 19 sep
 **POST - remove customer id from request
-**remove 's' from object name
-Request and response changed to "Customer" post /put every where
-Previously,it was Customers for Request as request can contain multiple customers but we give msg "Currently Not supported" 
-for response : if it's single then Customer else Customers
-
-Currently in Connect ‘Customers’ API, following objects are used in API response: 
-Response for GET all customers - Customers{} even if there is only customer in response
-Response for GET a customer by Id - Customer{}
-Request for POST/ PUT Customers - Customer{}
-Response for POST/ PUT Customers - Customers{}
-We need to change  it for Response for POST Customers from Customers{} to Customer{}
 
 <h3>Object name</h3> 
  Customers
