@@ -1,5 +1,3 @@
-**https://docs.google.com/a/webgility.com/spreadsheets/d/1tcfIMkKDFD0o_zzyKHmsSX3clsEPKAGmL2E1w9D-al4/edit#gid=0
-
 Whenever any error occurs in response to an API call, the response contains details of [HTTP error code](https://github.com/webgility/connect-v1.0/wiki/HTTP-Status-Codes) as well as Internal error code. 
 
 **Format**
@@ -185,128 +183,156 @@ The details of all the possible Internal Error Codes is as given below.
 ## 10041
 **Message** <br/> No Vendor found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Vendor Id or there is no Vendor data in your Accounting System 
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Vendor Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10042
 **Message** <br/> VendorId not found.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided an invalid Vendor Id
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Vendor Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10043
 **Message** <br/> OrderId field cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank OrderId 
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the OrderId field and send non-blank value. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10044
 **Message** <br/> OrderDate field invalid or empty. Valid date format YYYY-MM-DD.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided OrderDate field as blank or in invalid format
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the OrderDate field and enter valid value in format YYYY-MM-DD. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10045
 **Message** <br/> TotalAmount field cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank TotalAmount field while posting Order
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the TotalAmount field and send non-blank value in it. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10046
 **Message** <br/> Details for Customer is mandatory.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank Customer details
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Customer field and send valid non-blank values in it. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10047
 **Message** <br/> Details for OrderItems is mandatory.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank Item details while posting Order
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Customer field and send valid non-blank values in it. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10048
 **Message** <br/> Customer{FirstName} cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank FirstName field for Customer
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Customer data and send valid non-blank value in FirstName. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10049
 **Message** <br/> Customer{LastName} cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank LastName field for Customer
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Customer data and send valid non-blank value in LastName. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10050
 **Message** <br/> OrderItems{SKU} cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank SKU field for an Item while posting Order
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Item data and send valid non-blank value in SKU field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10051
 **Message** <br/> OrderItems{Name} cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank Name field for an Item while posting Order
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Item data and send valid non-blank value in Name field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10052
 **Message** <br/> OrderItems{UnitPrice} cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank UnitPrice field for an Item while posting Order
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Item data and send valid non-blank value in UnitPrice field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10053
 **Message** <br/> OrderItems{Quantity} cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank Quantity field for an Item while posting Order
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Item data and send valid non-blank value in Quantity field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10054
 **Message** <br/> OrderItems{Taxable} cannot be empty.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have provided blank Taxable field for an Item while posting Order
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Item data and send valid non-blank value in Taxable field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10055
 **Message** <br/> Invalid Query format.
 <br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
+<br/> You have used invalid format for querying records 
 <br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the format and values used for querying and refer our [documentation](https://github.com/webgility/connect-v1.0/wiki/Filtering) for details. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10056
 **Message** <br/> Querying by {0} field is not supported.
+<br/><br/> **Possible causes** 
+<br/> You have queried by a field that is not supported by us 
+<br/><br/> **Possible solutions**
+<br/> Check the fields that we support for querying each of the Connect APIs. Refer our [documentation](https://github.com/webgility/connect-v1.0/wiki/Filtering) for details. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10057
 **Message** <br/> Sorting by {0} field is not supported.
+<br/><br/> **Possible causes** 
+<br/> You have requested to sort the response data by a field that is not supported by us 
+<br/><br/> **Possible solutions**
+<br/> Check the fields that we support for 'orderby' clause for each of the Connect APIs. Refer our [documentation](https://github.com/webgility/connect-v1.0/wiki/Pagination) for details. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10058
 **Message** <br/> Limit value {0} is not supported. Limit value allowed between 1 to 100.
+<br/><br/> **Possible causes** 
+<br/> You have requested the size of data as more than 100 or less than 0
+<br/><br/> **Possible solutions**
+<br/> Enter a value between 0 and 100 for the 'limit' clause while retrieving data. Refer our [documentation](https://github.com/webgility/connect-v1.0/wiki/Pagination) for details. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10059
 **Message** <br/> You must enable shipping in your QuickBooks Online Company Preferences to post shipping charges.
+<br/><br/> **Possible causes** 
+<br/> You have used invalid format for querying records 
+<br/><br/> **Possible solutions**
+<br/> Check the format and values used for querying and refer our [documentation](https://github.com/webgility/connect-v1.0/wiki/Filtering) for details. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10060
 **Message** <br/> The email address field in this order is blank, where as you have selected 'YES' for 'To be emailed' in QuickBooks Sync Settings. To post this order change the setting to 'NO'.
+<br/><br/> **Possible causes** 
+<br/> You have used invalid format for querying records 
+<br/><br/> **Possible solutions**
+<br/> Check the format and values used for querying and refer our [documentation](https://github.com/webgility/connect-v1.0/wiki/Filtering) for details. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10062
 **Message** <br/>Your Xero Sync Settings are not properly configured. Re-connect to your Xero organization and configure the Xero Sync settings again.
+<br/><br/> **Possible causes** 
+<br/> You have used invalid format for querying records 
+<br/><br/> **Possible solutions**
+<br/> Check the format and values used for querying and refer our [documentation](https://github.com/webgility/connect-v1.0/wiki/Filtering) for details. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10063
 **Message** <br/> Your QuickBooks Sync Settings are not properly configured. Re-connect to your QuickBooks company file and configure the QB Sync settings again.
+<br/><br/> **Possible causes** 
+<br/> You have used invalid format for querying records 
+<br/><br/> **Possible solutions**
+<br/> Check the format and values used for querying and refer our [documentation](https://github.com/webgility/connect-v1.0/wiki/Filtering) for details. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10064
 **Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
