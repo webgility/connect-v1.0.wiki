@@ -1,23 +1,22 @@
-https://docs.google.com/a/webgility.com/spreadsheets/d/1tcfIMkKDFD0o_zzyKHmsSX3clsEPKAGmL2E1w9D-al4/edit#gid=0
+**https://docs.google.com/a/webgility.com/spreadsheets/d/1tcfIMkKDFD0o_zzyKHmsSX3clsEPKAGmL2E1w9D-al4/edit#gid=0
 
 Whenever any error occurs in response to an API call, the response contains details of [HTTP error code](https://github.com/webgility/connect-v1.0/wiki/HTTP-Status-Codes) as well as Internal error code. 
 
 **Format**
 <br\>In case any error occurs in API call, the API response would be in below format:
-<br\>{"status" : "{HTTP error code}", "message":"{Error message}","code": {Internal error code}, "more info": "{URL to Documentation of Internal Error Code}"
+<br\>{"code": {Internal error code}, "message":"{Error message}", "moreInfo": "{URL to Documentation of Internal Error Code}"
 
 For e.g. <br\>If there is a validation error and 'Customer Id' could not be found then the API response would be as follows:
-<br\>{"status" : "401", "message":"CustomerId not found","code": 10013, "more 
-info": "https://github.com/webgility/connect-v1.0/wiki/error-codes#10010"}
+<br\>{"code":"10013","message":"CustomerId not found.","moreInfo":"https://developer.webgility.com/documentation/errors/10013"}
 
 The details of all the possible Internal Error Codes is as given below.
 
 ## 10010
 **Message** <br/> No Account found.
 <br/><br/> **Possible causes** 
-<br/> You have provided an invalid Account
+<br/> You have provided an invalid Account Id field
 <br/><br/> **Possible solutions**
-<br/> Check the Account field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Account Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10011
 **Message** <br/> AccountId not found.
@@ -29,9 +28,9 @@ The details of all the possible Internal Error Codes is as given below.
 ## 10012
 **Message** <br/> No Customer found.
 <br/><br/> **Possible causes** 
-<br/> You have provided an invalid Customer
+<br/> You have provided an invalid Customer Id
 <br/><br/> **Possible solutions**
-<br/> Check the Customer field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the Customer Id field. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10013
 **Message** <br/> CustomerId not found.
@@ -136,71 +135,34 @@ The details of all the possible Internal Error Codes is as given below.
 
 ## 10029
 **Message** <br/> JournalDate can not be empty.
---->
 
 ## 10030
 **Message** <br/> Invalid date format. Supported date format is 'yyyy-MM-ddTHH:mm:ssZ'.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10031
 **Message** <br/> JournalLines can not be empty.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10032
 **Message** <br/> Atleast two JournalLines are required.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10033
 **Message** <br/> Invalid ManualJournalId. ManualJournalId should be a valid number for QuickBooks Online.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10034
 **Message** <br/> Invalid ManualJournalId. ManualJournalId should always be 36 charater long for Xero.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10035
 **Message** <br/> Invalid Journal LineAmountTypes. This must be either 'EXCLUSIVE', 'INCLUSIVE' or 'NOTAX'.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10036
 **Message** <br/> LineAmount can not be empty.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10037
 **Message** <br/> AccountCode can not be empty.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10038
 **Message** <br/> Invalid request. Amount on debits not equal to credits. Please balance your debits and credits.
-<br/><br/> **Possible causes** 
-<br/> There is no account existing in Accounting System with the mentioned matching criteria
-<br/><br/> **Possible solutions**
-<br/> Change the matching criteria for the account or create a new account in the Accounting system before you proceed. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
-
+--->
 ## 10039
 **Message** <br/> Updating more than one customer is not yet supported.
 <br/><br/> **Possible causes** 
