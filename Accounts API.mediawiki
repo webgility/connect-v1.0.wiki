@@ -125,7 +125,7 @@ The API interaction is used to get an account by AccountCode from an Accounting 
  HTTP/1.1 200 OK
   
   {
-    "Account":
+    "Accounts":
      { 
       "AccountId": "55",
       "Name": "Test QBO account",
