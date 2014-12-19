@@ -427,7 +427,7 @@ The API interaction is used to get an invoice by InvoiceId field from an Account
  HTTP/1.1 200 OK
   
   {
-   "Invoice": [
+   "Invoices": [
      {
       "InvoiceId": "3047f972-b6d9-485d-adbc-adcb3a8ebeb4",
       "InvoiceNumber": "INV-0001",
