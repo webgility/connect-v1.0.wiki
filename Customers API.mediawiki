@@ -358,11 +358,31 @@ If Customer is already existing in Accounting System, then an error message is r
    "CompanyName": "Webgility1",
    "ParentId": "3",
    "IsActive": false,
-   "Phones": {
-   "Phone": [{
-   "PhoneType": "Mobile",
-   "FullPhoneNumber": "9999999999"
-    }]
+   "Phones": 
+    {
+     "Phone": 
+      [
+       {
+       "PhoneType": "PrimaryPhone",
+       "FullPhoneNumber": "999999999"
+       },
+       {
+        "PhoneType": "DDI",
+        "FullPhoneNumber": "0755444"
+       },
+       {
+        "PhoneType": "Fax",
+        "FullPhoneNumber": "07314444"
+       },
+       {
+        "PhoneType": "Mobile",
+        "FullPhoneNumber": "9893205737"
+       },
+       {
+        "PhoneType": "AlternatePhone",
+        "FullPhoneNumber": "9893205737"
+       }
+     ]
    },
    "EmailAddress": "sumitg@webgility.com",
    "BankAccountNumber": "BA001122",
@@ -407,16 +427,32 @@ If Customer is already existing in Accounting System, then an error message is r
        "CompanyName": "Webgility1",
        "ParentId": "3",
        "IsActive": true,
-       "Phones": {
-       "Phone": [
-       {
-       "PhoneType": "Mobile",
-       "FullPhoneNumber": "9999999999"
-       }
-       ]       
+       "Phones":{
+       "Phone":[
+        {
+       "PhoneType": "PrimaryPhone",
+       "FullPhoneNumber": "999999999"
+         },
+        {
+        "PhoneType": "DDI",
+        "FullPhoneNumber": "0755444"
+         },
+        {
+        "PhoneType": "Fax",
+        "FullPhoneNumber": "07314444"
+         },
+        {
+        "PhoneType": "Mobile",
+        "FullPhoneNumber": "9893205737"
+        },
+        {
+        "PhoneType": "AlternatePhone",
+        "FullPhoneNumber": "9893205737"
+         }
+        ]
        },
        "EmailAddress": "sumitg@webgility.com",
-       "Website": "http://www.webgility.com",
+       "BankAccountNumber": "BA001122",
        "Addresses": [
        {
        "AddressType": "BillingAddress",
@@ -438,8 +474,8 @@ If Customer is already existing in Accounting System, then an error message is r
        }
       ],
        "Notes": "My Notes",
-       "Balance": 10,
        "IsTaxable": false,
+       "TaxId": "123456789",
        "ResponseAt": "2014-09-03T13:31:35.355Z",
        "UpdatedAt": "2014-09-03T13:30:41Z",
        "CreatedAt": "2014-09-03T13:30:41Z"
@@ -530,6 +566,7 @@ PUT Customers updates customers ONLY if CustomerId is existing in Accounting Sys
        },
        "EmailAddress": "sumitg@webgility.com",
        "Website": "http://www.webgility.com",
+       "BankAccountNumber": "BA001122",
        "Addresses": [
        {
        "AddressType": "BillingAddress",
@@ -553,6 +590,7 @@ PUT Customers updates customers ONLY if CustomerId is existing in Accounting Sys
        "Notes": "My Notes",
        "Balance": 10,
        "IsTaxable": false,
+       "TaxId": "123456789",
        "ResponseAt": "2014-09-03T13:31:35.355Z",
        "UpdatedAt": "2014-09-03T13:30:41Z",
        "CreatedAt": "2014-09-03T13:30:41Z"
