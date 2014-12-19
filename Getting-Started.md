@@ -33,7 +33,7 @@ You can use GET method of Init API to know the configuration status of an end-us
 
 [Click here](https://github.com/webgility/connect-v1.0/wiki/code-samples) to see the sample code for GET _`[API Name]`_.
 
-You can use GET method of [[AppUserAccountingConnection API]] to know the configuration status of an end-user. [Click here](https://github.com/webgility/connect-v1.0/wiki/code-samples)for sample code of GET _`[API Name]`_.
+You can use GET method of [[AppUserAccountingConnection API]] to know the configuration status of an end-user. [Click here](https://github.com/webgility/connect-v1.0/wiki/code-samples) for sample code of GET _`[API Name]`_.
 
 **d) Config Widget:**
 <br\>Place this link anywhere in your App to enable the end user to change their accounting sync settings: https://connect.webgility.com/order/ConnectToaccounting?AccessToken= [User’s Access Token]
