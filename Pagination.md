@@ -26,13 +26,13 @@ Orderby is supported for ONLY below fields with respect to each API.
 
 |API name | Fields that can be used for 'orderby' clause |
 |:--------|:---------------------------------------------|
-|Accounts | ACCOUNTID, ACCOUNTCODE, NAME| 
-|Customers| CUSTOMERID, CUSTOMERNAME, FIRSTNAME, LASTNAME, COMPANYNAME, EMAILADDRESS |
-|Invoices | INVOICEID, INVOICENUMBER, INVOICEDATE, DUEDATE, AMOUNTDUE, STATUS, TOTAL |
-|Items |ITEMID |
-|ManualJournals |MANUALJOURNALID, JOURNALDATE |
-|SalesTransactions |CUSTOMERNAME, EMAILADDRESS, CUSTOMERID |
-|Vendors |VENDORID, FIRSTNAME, LASTNAME, COMPANYNAME, EMAILADDRESS |
+|Accounts | AccountId, AccountCode, Name| 
+|Customers| CustomerId, CustomerName, FirstName, Lastname, CompanyName, EmailAddress |
+|Invoices | InvoiceId, InvoiceNumber, InvoiceDate, DueDate, AmountDue, Status, Total|
+|Items |ItemId |
+|ManualJournals |ManualJournalId, JournalDate |
+|SalesTransactions |CustomerId, CustomerName, EmailAddress |
+|Vendors |VendorId, FirstName, Lastname, CompanyName, EmailAddress |
 
 **4. desc**
 ------------------
