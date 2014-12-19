@@ -283,7 +283,7 @@ The API interaction is used to get a customer by CustomerId field from an Accoun
  HTTP/1.1 200 OK
   
   {
-    "Customer":
+    "Customers":
      { 
       "CustomerId": "15",
       "CustomerName": "John Williams",
@@ -411,7 +411,7 @@ If Customer is already existing in Accounting System, then an error message is r
  HTTP/1.1 200 OK
   
   {
-    "Customer": [
+    "Customers": [
       {
        "CustomerId": "10",
        "CustomerName": "Sumit1242 Gehlot1242",
@@ -524,7 +524,7 @@ PUT Customers updates customers ONLY if CustomerId is existing in Accounting Sys
  HTTP/1.1 200 OK
   
   {
-    "Customer": [
+    "Customers": [
       {
        "CustomerId": "10",
        "CustomerName": "Shiv Gehlot1242",
