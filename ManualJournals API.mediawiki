@@ -186,7 +186,7 @@ The API interaction is used to get a manual journal by ManualJournalId field fro
  HTTP/1.1 200 OK
   
   {
-    "ManualJournal":
+    "ManualJournals":
      {"ManualJournalId": "842",
       "JournalDate": "2013-06-29T00:00:00", 
       "Description": "General Journal", 
