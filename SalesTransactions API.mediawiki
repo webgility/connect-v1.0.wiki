@@ -113,7 +113,6 @@ OR
       "SubTotal": 837.12,
       "TotalTax": 77.43,
       "Total": 914.55,
-      "ResponseAt": "2014-08-21T09:12:37.6891163Z"
     },
     {
       "TransactionId": "364343d3-1cd6-41ab-8a04-d1084cd1ca91",
