@@ -368,119 +368,107 @@ The details of all the possible Internal Error Codes is as given below.
 <br/> The item is created in Xero Organization after the last data download in Connect
 <br/><br/> **Possible solutions**
 <br/> Refresh Xero Sync Settings so as latest data is downloaded in Connect and try again to post the order. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
------------
+
 ## 10069
 **Message** <br/> This Invoice # is already created in Xero. To post this order, you can change the option under 'Invoice # in Xero should be assigned by' to Xero sync settings.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> You are trying to create an Invoice with ID that is already created in Xero
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Change the option under 'Invoice # in Xero should be assigned by' to Xero sync settings. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10070
 **Message** <br/> An error occurred in Xero as character limit for one or more order fields exceeded. Update the order data on store and then click Refresh button in Errors tab to sync again or contact Webgility Support team at developersupport@webgility.com.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> Character limit for one or more order fields exceeded
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Update the order data on store and then click Refresh button in Errors tab to sync again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10071
 **Message** <br/> Unable to process. Please try again or contact Support: developersupport@webgility.com or (877) 753-5373
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> Unable to process
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Re-connect to your Accounting file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10072
 **Message** <br/> {0} Please contact Support: developersupport@webgility.com or (877) 753-5373
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> Some issue has occurred at Accounting System end
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Re-connect to your Accounting file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10073
 **Message** <br/> A customer already exists in Accounting system with same CustomerName. Please use a different CustomerName
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> A customer already exists in Accounting system with same CustomerName
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Please use a different CustomerName in Request data. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10074
 **Message** <br/> Customer not found for CustomerId
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> Customer not found for CustomerId
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Please use a different CustomerId in Request data. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10075
 **Message** <br/> Your Xero Organization seems to be disconnected. Re-connect your Xero Organization and then try again.
- **Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> Your Xero Organization file is disconnected
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Re-connect to your Xero Organization file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10076
 **Message** <br/> Order already posted to {0}.
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> You are trying to post an order that is already posted to Accounting system
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> You can not re-post an order that is already posted to an Accounting System. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10077
 **Message** <br/> Error while creating new customer: QB Sync failed. The order can not be posted to QuickBooks as the Customer billing name is sent empty. You can either edit the Customer billing name in store or change your QB Sync settings for creating new customers.
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> You have provided blank Customer billing name
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Either edit the Customer billing name in store or change your QB Sync settings for creating new customers. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10078
 **Message** <br/> Error while creating new contact: Xero Sync failed. The order can not be posted to Xero as the Customer billing name is sent empty. You can either edit the Customer billing name in store or change your Xero Sync settings for creating new contacts.
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> You have provided blank Customer billing name
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Either edit the Customer billing name in store or change your Xero Sync settings for creating new contacts. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10079
 **Message** <br/> Unable to create item because of invalid char (:)
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> You have used an invalid character in one of the Item fields
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the format and value in fields for Item. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10080
 **Message** <br/> Order rejected because item(s) {0} was not found in QuickBooks.
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> One of the Items listed in your order is not available in the Accounting System
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the order details sent in Request data or update the Sync Settings for Items and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10081
 **Message** <br/> Value of {0} field is invalid.
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> You have used an invalid field in the Request data 
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Check the format and value of the specified field in Request data. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 10990
 **Message** <br/> Message is displayed same as received from Accounting System.
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
+<br/> Some issue has occurred at Accounting System's end
 <br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
+<br/> Usually the error messages received from Accounting System are self-explanatory and include possible solution in the error message itself. Please follow the instructions given in the error message. If there is no instruction given in the error message or if the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
 
 ## 20061
 **Message** <br/> Unable to find your Connect Cloud account. Please contact Support: developersupport@webgility.com or (877) 753-5373
-**Message** <br/> Your QuickBooks seems to be disconnected. Re-connect to your QuickBooks company file and then try again.
 <br/><br/> **Possible causes** 
 <br/> Your QuickBooks company file is disconnected
 <br/><br/> **Possible solutions**
