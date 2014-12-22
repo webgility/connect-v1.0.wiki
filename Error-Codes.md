@@ -469,7 +469,3 @@ The details of all the possible Internal Error Codes is as given below.
 
 ## 20061
 **Message** <br/> Unable to find your Connect Cloud account. Please contact Support: developersupport@webgility.com or (877) 753-5373
-<br/><br/> **Possible causes** 
-<br/> Your QuickBooks company file is disconnected
-<br/><br/> **Possible solutions**
-<br/> Re-connect to your QuickBooks company file and then try again. If the error persists, please contact us to figure out what has happened and how to fix it! Note the time of the error and what you were trying to do when it occurred!
