@@ -349,14 +349,6 @@ API response returns the details of accounting transaction for all the orders in
 | datetime
 | UTC timestamp when the response is sent by the server
 |-
-| <code>CreatedAt</code>
-| datetime
-| UTC timestamp of created date of transaction
-|-
-| <code>UpdatedAt</code>
-| datetime
-| UTC timestamp of last update to transaction
-|-
 |} 
 
 <br/>The <code>Transactions</code> field: <code>Transactions</code> lists all the transactions that are created in Accounting System and has following properties:
@@ -380,36 +372,17 @@ API response returns the details of accounting transaction for all the orders in
 | string
 | Type of transaction created in the Accounting System. Valid values: Invoice, SalesReceipt, Payment, CreditMemo
 |-
-|}
-
-<br/>The <code>Items</code> field: <code>Items</code> gives details of all the items that are sent in POST request to Accounting System and has following properties:
-<br/>
-
-{| class="wikitable"
+| <code>UpdatedAt</code>
+| datetime
+| UTC timestamp of last update to transaction
 |-
-| Field Name
-| Type
-| Description
-|-
-|<code>SKU</code>
-| string
-| SKU of the item sent in POST request that is a unique identifier 
-|-
-|<code>Name</code>
-| string
-| Name of the item sent in POST request
-|-
-|<code>ItemId</code>
-| integer
-| Identifer of the item in Accounting
-|-
-|<code>ItemStatus</code>
-| string
-| MATCHED, MAPPED, CREATED
+| <code>CreatedAt</code>
+| datetime
+| UTC timestamp of created date of transaction
 |-
 |}
 
-<br/>The <code>Customers</code> field: <code>Customers</code> gives details of all the customers that are sent in POST request to Accounting System and has following properties:
+<br/>The <code>Customer</code> field: <code>Customer</code> gives details of all the customers that are sent in POST request to Accounting System and has following properties:
 <br/>
 
 {| class="wikitable"
@@ -437,6 +410,34 @@ API response returns the details of accounting transaction for all the orders in
 | <code>CustomerStatus</code>
 | string
 | Customer status. Valid values = MATCHED, CREATED
+|-
+|}
+
+
+<br/>The <code>Items</code> field: <code>Items</code> gives details of all the items that are sent in POST request to Accounting System and has following properties:
+<br/>
+
+{| class="wikitable"
+|-
+| Field Name
+| Type
+| Description
+|-
+|<code>SKU</code>
+| string
+| SKU of the item sent in POST request that is a unique identifier 
+|-
+|<code>Name</code>
+| string
+| Name of the item sent in POST request
+|-
+|<code>ItemId</code>
+| integer
+| Identifer of the item in Accounting
+|-
+|<code>ItemStatus</code>
+| string
+| MATCHED, MAPPED, CREATED
 |-
 |}
 
@@ -530,6 +531,16 @@ The API interaction is used to post one of more orders to an Accounting System.
           "TransactionId": "69",
           "TransactionNumber": "INV-0042",
           "Type": "Invoice"
+          "UpdatedAt": "2013-12-26T01:04:21.707"
+          "CreatedAt": "2009-05-14T01:44:26.747",   
+          },
+      "Customer":
+         {
+         "CustomerId": "1",
+         "FirstName": "John",
+         "LastName": "Williams",
+         "CompanyName": "ABC Pvt Ltd",
+         "CustomerStatus": "CREATED"
           },
        "Items":
          {
@@ -538,17 +549,7 @@ The API interaction is used to post one of more orders to an Accounting System.
           "ItemId": "238",
           "ItemStatus": "CREATED"
           },
-      "Customers":
-         {
-         "CustomerId": "1",
-         "FirstName": "John",
-         "LastName": "Williams",
-         "CompanyName": "ABC Pvt Ltd",
-         "CustomerStatus": "CREATED"
-          },
       "ResponseAt": "2014-02-28T16:15:14.261",
-      "CreatedAt": "2009-05-14T01:44:26.747",
-      "UpdatedAt": "2013-12-26T01:04:21.707"
        }
   }
   
